@@ -72,6 +72,9 @@ def build(out, content_dir=CONTENT, site_dir=SITE, functions_url=None, site_url=
     if gaps:
         lines = [f"{lang}: {path}" for lang, paths in gaps.items() for path in paths]
         raise BuildError("missing content keys:\n  " + "\n  ".join(lines))
+    basic_all = {lang: c["preview_basic"] for lang, c in langs.items()}
+    for c in langs.values():
+        c["_basic_all"] = basic_all
 
     warnings = []
     missing = [w["image"] for w in shared["work"] if not (site_dir / w["image"]).is_file()]

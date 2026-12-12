@@ -242,10 +242,43 @@ html.js [data-nojs] { display: none !important; }
 .pv-phone .pd-bar, .pv-phone .pd-art { display: none; }
 .pv-phone .pd-hero, .pv-phone .pd-items { grid-template-columns: minmax(0, 1fr); }
 .pv-bottom { gap: var(--s-4); }
-.pv-result { display: grid; place-items: center; padding: clamp(20px, 3vw, 48px); border-radius: var(--r-lg); background: var(--ground-bg); container-type: size; }
+.pv-result { display: grid; grid-template-columns: minmax(0, 1fr); place-items: center; padding: clamp(20px, 3vw, 48px); border-radius: var(--r-lg); background: var(--ground-bg); container-type: size; }
 /* the desktop is as wide as the screen's height lets its picture stand (the art is square, so width sets height) */
 .pv-desk { width: min(100%, 150cqh); }
 .pv-desk > .pd { --pd-fs: clamp(10px, min(1.36cqi, 2.04cqh), 18px); width: 100%; box-shadow: 0 1px 2px rgb(0 0 0 / .06), 0 24px 48px -24px rgb(0 0 0 / .3); }
+/* a live result takes its product's frame (preview.js sets data-frame): the site as above, the app on a
+   laptop screen (16:10), the poster, the square post and the slide as large as the box's height lets them
+   stand (heights from their widths: 1.25, 1.46 and .67), the flow on a wide panel (upright below 1024px). --W is the picture's
+   width and its type scales with it, by the same factors as the service cards. */
+.pv-desk[data-frame] { width: var(--W, min(100%, 150cqh)); }
+.pv-desk[data-frame="laptop"] { --W: min(100cqw, 160cqh); }
+.pv-desk[data-frame="laptop"] > .pd { --pd-fs: clamp(10px, calc(var(--W) * .017), 18px); min-height: calc(var(--W) * .625); }
+.pv-desk[data-frame="poster"] { --W: min(100cqw, 80cqh, 560px); }
+.pv-desk[data-frame="poster"] > .pd { --pd-fs: calc(var(--W) * .0446); }
+.pv-desk[data-frame="square"] { --W: min(100cqw, 68cqh, 480px); }
+.pv-desk[data-frame="square"] > .pd { --pd-fs: calc(var(--W) * .0508); }
+.pv-desk[data-frame="slide"] { --W: min(100cqw, 148cqh, 1000px); }
+.pv-desk[data-frame="slide"] > .pd { --pd-fs: calc(var(--W) * .031); }
+.pv-desk[data-frame="panel"] { --W: min(100cqw, 1000px); }
+.pv-desk[data-frame="panel"] > .pd { --pd-fs: clamp(12px, calc(var(--W) * .0165), 17px); }
+/* long copy in a live result: any text up to its schema's length (40, 60, 120 characters) keeps the product's
+   shape. Each part keeps its lines and ends in an ellipsis, so nothing runs out of the picture or under its
+   edge. Live results only ([data-frame]): the built pictures carry short copy and keep their own line breaks. */
+:is(.pv-desk, .pv-phone)[data-frame] .pd [data-slot] { min-width: 0; overflow-wrap: break-word; }
+:is(.pv-desk, .pv-phone)[data-frame] .pd :is(.pd-page, .pd-banner, .pd-hero__text, .pd-main, .pd-flow, .pd-square, .pd-slide) { grid-template-columns: minmax(0, 1fr); }   /* a one-line part never widens its column */
+:is(.pv-desk, .pv-phone)[data-frame] .pd :is(.pd-h, .pd-sub, .pd-items li > span, .pd-tiles li > span, .pd-thumbs li > b, .pd-strip li > b,
+  .pd-stats li > span, .pd-nodes li > span):not(:empty) { display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 2; overflow: hidden; }
+:is(.pv-desk, .pv-phone)[data-frame] :is(.pd--site, .pd--social) :is(.pd-h, .pd-sub):not(:empty) { -webkit-line-clamp: 3; }
+:is(.pv-desk, .pv-phone)[data-frame] .pd--flyer .pd-h:not(:empty) { -webkit-line-clamp: 3; }
+:is(.pv-desk, .pv-phone)[data-frame] .pd :is(.pd-items li > b, .pd-tiles li > b, .pd-stats li > b, .pd-nodes li > b, .pd-logo > span,
+  .pd-post__head > b, .pd-links > span) { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+:is(.pv-desk, .pv-phone)[data-frame] .pd :is(.pd-links, .pd-logo, .pd-items li) { min-width: 0; }
+:is(.pv-desk, .pv-phone)[data-frame] .pd--flyer .pd-sheet > :not(.pd-art) { flex-shrink: 0; }   /* the art gives way, never half a line */
+:is(.pv-desk, .pv-phone)[data-frame] .pd--flyer .pd-items li > b { flex: 0 1 auto; max-width: 45%; }
+:is(.pv-desk, .pv-phone)[data-frame] .pd--flyer .pd-items li > span:not(:empty) { flex: 1 1 0; display: block; white-space: nowrap; text-overflow: ellipsis; }
+:is(.pv-desk, .pv-phone)[data-frame] .pd :is(.pd-cta, .pd-badge, .pd-status) { flex: none; max-width: 100%; overflow: hidden; }
+:is(.pv-desk, .pv-phone)[data-frame] .pd :is(.pd-main__head, .pd-flow__head) > div { flex: 1 1 0; min-width: 0; }   /* the text gives way, the button keeps its words */
+:is(.pv-desk, .pv-phone)[data-frame] .pd .pd-badge--burst { overflow-wrap: anywhere; }
 .pv-note { margin: 0; color: var(--muted); font-size: var(--t-small); max-width: 72ch; }
 /* a phone stacks the result at its own height (over the kit's .group > .fill), and the section grows to it */
 @media (max-width: 639px) { #preview .group > .pv-result { flex: none; min-height: 0; } #preview { --hm: 1; } }
@@ -256,7 +289,21 @@ html.js [data-nojs] { display: none !important; }
   .pv-result { container-type: inline-size; min-height: 360px; }
   .pv-desk { width: 100%; }
   .pv-desk > .pd { --pd-fs: clamp(10px, 1.36cqi, 16px); }
+  /* the box grows with its picture here, so the frames are bound by its width alone */
+  .pv-desk[data-frame="laptop-phone"] { --W: 100%; }
+  .pv-desk[data-frame="laptop"] { --W: 100cqw; }
+  .pv-desk[data-frame="laptop"] > .pd { min-height: 0; }
+  .pv-desk[data-frame="poster"], .pv-desk[data-frame="square"] { --W: min(100cqw, 400px); }
+  .pv-desk[data-frame="slide"] { --W: 100cqw; }
+  /* the flow stands up, as in the service card, where the box grows with it */
+  .pv-desk[data-frame="panel"] { --W: min(100cqw, 560px); }
+  .pv-desk[data-frame="panel"] > .pd { --pd-fs: min(calc(var(--W) * .0433), 16px); }
+  .pv-desk[data-frame="panel"] .pd-nodes { grid-auto-flow: row; grid-auto-columns: auto; gap: .9em; }
+  .pv-desk[data-frame="panel"] .pd-nodes li { grid-template-columns: auto minmax(0, 1fr); column-gap: .7em; align-items: center; }
+  .pv-desk[data-frame="panel"] .pd-node__icon { grid-row: span 2; margin: 0; }
+  .pv-desk[data-frame="panel"] .pd-nodes li:not(:last-child)::after { inset-block-start: 100%; inset-inline-start: calc(.8em + 1.1em - 1px); width: 2px; height: calc(.9em / .75); }
 }
+@media (max-width: 639px) { .pv-desk[data-frame="laptop"] .pd-stats { grid-template-columns: repeat(2, minmax(0, 1fr)); } }   /* four counts as two by two, not three and one */
 
 /* ---------- #process: the steps' drawn windows on the lit ground */
 /* a phone at rest: the three steps fill two whole screens (the moment's own rest height is its content's,

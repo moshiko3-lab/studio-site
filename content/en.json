@@ -163,6 +163,160 @@
     "too_long": "Up to {preview_max} characters. Shorten it a little and try again.",
     "nojs": "The live preview needs JavaScript. You can send us the request on WhatsApp directly."
   },
+  "preview_basic": {
+    "business": "Your business",
+    "types": {
+      "landing": {
+        "headline": "Your business, clear on one page",
+        "cta": "Contact us",
+        "badge": "New",
+        "items": [
+          {
+            "title": "What we offer",
+            "text": "Your services and prices"
+          },
+          {
+            "title": "Why us",
+            "text": "What sets you apart"
+          },
+          {
+            "title": "Contact",
+            "text": "WhatsApp, phone and address"
+          }
+        ]
+      },
+      "website": {
+        "headline": "What customers ask, answered on your site",
+        "cta": "Get in touch",
+        "badge": "6 pages",
+        "items": [
+          {
+            "title": "Services",
+            "text": "What you do, a page for each"
+          },
+          {
+            "title": "About",
+            "text": "Who is behind the business"
+          },
+          {
+            "title": "Contact",
+            "text": "A form and WhatsApp"
+          }
+        ]
+      },
+      "flyer": {
+        "headline": "News for our customers",
+        "cta": "Come by",
+        "badge": "This week",
+        "items": [
+          {
+            "title": "When",
+            "text": "Date and hours"
+          },
+          {
+            "title": "Where",
+            "text": "Your address"
+          },
+          {
+            "title": "The offer",
+            "text": "What customers get"
+          }
+        ]
+      },
+      "social": {
+        "headline": "Something new this week",
+        "cta": "Learn more",
+        "badge": "New",
+        "items": [
+          {
+            "title": "This week",
+            "text": ""
+          },
+          {
+            "title": "New in",
+            "text": ""
+          },
+          {
+            "title": "Last chance",
+            "text": ""
+          }
+        ]
+      },
+      "deck": {
+        "headline": "Who we are and what we offer",
+        "cta": "Slide 1 of 5",
+        "badge": "Proposal",
+        "items": [
+          {
+            "title": "The problem",
+            "text": ""
+          },
+          {
+            "title": "Our solution",
+            "text": ""
+          },
+          {
+            "title": "How it works",
+            "text": ""
+          },
+          {
+            "title": "Prices",
+            "text": ""
+          },
+          {
+            "title": "Next steps",
+            "text": ""
+          }
+        ]
+      },
+      "app": {
+        "headline": "Today",
+        "cta": "Add new",
+        "badge": "Up to date",
+        "items": [
+          {
+            "title": "Bookings today",
+            "text": "12"
+          },
+          {
+            "title": "New customers",
+            "text": "4"
+          },
+          {
+            "title": "Open payments",
+            "text": "3"
+          },
+          {
+            "title": "Messages",
+            "text": "7"
+          }
+        ]
+      },
+      "automation": {
+        "headline": "A request that handles itself",
+        "cta": "Running",
+        "badge": "Automatic",
+        "items": [
+          {
+            "title": "A form is sent",
+            "text": "From the site or WhatsApp"
+          },
+          {
+            "title": "The details are saved",
+            "text": "In a shared sheet"
+          },
+          {
+            "title": "A reply goes out",
+            "text": "To the customer, within a minute"
+          },
+          {
+            "title": "You get a message",
+            "text": "With everything in one place"
+          }
+        ]
+      }
+    }
+  },
   "process": {
     "h2": "Three steps from the request to the files",
     "steps": [

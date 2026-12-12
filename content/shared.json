@@ -332,6 +332,47 @@
     "wrench",
     "zap"
   ],
+  "basic_icons": {
+    "landing": [
+      "star",
+      "badge-check",
+      "message-circle"
+    ],
+    "website": [
+      "layout-grid",
+      "users",
+      "mail"
+    ],
+    "flyer": [
+      "calendar",
+      "map-pin",
+      "gift"
+    ],
+    "social": [
+      "sparkles",
+      "star",
+      "clock"
+    ],
+    "deck": [
+      "target",
+      "zap",
+      "layout-grid",
+      "wallet",
+      "trending-up"
+    ],
+    "app": [
+      "calendar",
+      "users",
+      "wallet",
+      "message-circle"
+    ],
+    "automation": [
+      "file-text",
+      "table",
+      "mail",
+      "bell"
+    ]
+  },
   "brand_icons": [
     "whatsapp"
   ]

@@ -164,6 +164,160 @@
     "too_long": "Hasta {preview_max} caracteres. Acórtelo un poco e inténtelo de nuevo.",
     "nojs": "La vista previa necesita JavaScript. Puede enviarnos el pedido directamente por WhatsApp."
   },
+  "preview_basic": {
+    "business": "Su negocio",
+    "types": {
+      "landing": {
+        "headline": "Su negocio, claro en una página",
+        "cta": "Contáctenos",
+        "badge": "Nuevo",
+        "items": [
+          {
+            "title": "Qué ofrecemos",
+            "text": "Sus servicios y precios"
+          },
+          {
+            "title": "Por qué nosotros",
+            "text": "Lo que lo hace distinto"
+          },
+          {
+            "title": "Contacto",
+            "text": "WhatsApp, teléfono y dirección"
+          }
+        ]
+      },
+      "website": {
+        "headline": "Lo que preguntan sus clientes, en su sitio",
+        "cta": "Hable con nosotros",
+        "badge": "6 páginas",
+        "items": [
+          {
+            "title": "Servicios",
+            "text": "Qué hace, una página por servicio"
+          },
+          {
+            "title": "Quiénes somos",
+            "text": "Quién está detrás del negocio"
+          },
+          {
+            "title": "Contacto",
+            "text": "Un formulario y WhatsApp"
+          }
+        ]
+      },
+      "flyer": {
+        "headline": "Noticias para nuestros clientes",
+        "cta": "Visítenos",
+        "badge": "Esta semana",
+        "items": [
+          {
+            "title": "Cuándo",
+            "text": "Fecha y horario"
+          },
+          {
+            "title": "Dónde",
+            "text": "Su dirección"
+          },
+          {
+            "title": "La oferta",
+            "text": "Lo que reciben los clientes"
+          }
+        ]
+      },
+      "social": {
+        "headline": "Algo nuevo esta semana",
+        "cta": "Más información",
+        "badge": "Nuevo",
+        "items": [
+          {
+            "title": "Esta semana",
+            "text": ""
+          },
+          {
+            "title": "Lo nuevo",
+            "text": ""
+          },
+          {
+            "title": "Última oportunidad",
+            "text": ""
+          }
+        ]
+      },
+      "deck": {
+        "headline": "Quiénes somos y qué ofrecemos",
+        "cta": "Diapositiva 1 de 5",
+        "badge": "Propuesta",
+        "items": [
+          {
+            "title": "El reto",
+            "text": ""
+          },
+          {
+            "title": "Nuestra solución",
+            "text": ""
+          },
+          {
+            "title": "Cómo funciona",
+            "text": ""
+          },
+          {
+            "title": "Precios",
+            "text": ""
+          },
+          {
+            "title": "Próximos pasos",
+            "text": ""
+          }
+        ]
+      },
+      "app": {
+        "headline": "Hoy",
+        "cta": "Agregar",
+        "badge": "Al día",
+        "items": [
+          {
+            "title": "Reservas hoy",
+            "text": "12"
+          },
+          {
+            "title": "Clientes nuevos",
+            "text": "4"
+          },
+          {
+            "title": "Pagos pendientes",
+            "text": "3"
+          },
+          {
+            "title": "Mensajes",
+            "text": "7"
+          }
+        ]
+      },
+      "automation": {
+        "headline": "Una solicitud que se atiende sola",
+        "cta": "Activa",
+        "badge": "Automático",
+        "items": [
+          {
+            "title": "Se envía un formulario",
+            "text": "Desde el sitio o WhatsApp"
+          },
+          {
+            "title": "Los datos se guardan",
+            "text": "En una hoja compartida"
+          },
+          {
+            "title": "Sale una respuesta",
+            "text": "Al cliente, en un minuto"
+          },
+          {
+            "title": "Usted recibe un aviso",
+            "text": "Con todo en un solo lugar"
+          }
+        ]
+      }
+    }
+  },
   "process": {
     "h2": "Tres pasos del pedido a los archivos",
     "steps": [

@@ -57,6 +57,7 @@ SLOT = re.compile(r'(<([a-z0-9]+)\b[^>]*?\bdata-slot="([a-z_]+)"[^>]*>)(</\2>)')
 EACH = re.compile(r'<template data-each="items">(.*?)</template>', re.S)
 ICON = re.compile(r'<use data-icon="icon"></use>')
 PRODUCT_TYPES = ("landing", "website", "flyer", "social", "deck", "app", "automation", "chat")
+PREVIEW_TYPES = PRODUCT_TYPES[:7]   # the live preview draws these; the bot is shown, not previewed
 
 
 class Products:
@@ -413,7 +414,14 @@ def render_preview(p):
         '      </div>\n'
         f'      <p class="pv-note">{p.t(v["disclaimer"])}</p>\n'
         '    </div>\n'
-        '  </div>\n</section>')
+        '  </div>\n'
+        f'{product_templates(p)}\n'
+        '</section>')
+
+
+def product_templates(p):
+    """The seven product templates, unfilled, for preview.js to fill in the browser (site/products/README.md)."""
+    return "\n".join(f'<template data-product="{t}">{p.products.templates[t]}</template>' for t in PREVIEW_TYPES)
 
 
 def process_visual(p, i, step):
@@ -606,6 +614,10 @@ def page_data(p):
         "demos": demos,
         "heroCycle": shared["hero_cycle"],
         "sceneDemo": shared["scene_demo"],
+        "iconSprite": f"{p.base}assets/icons.svg",
+        # the basic preview answers in the visitor's language, which may not be the page's
+        "basic": c["_basic_all"],
+        "basicIcons": shared["basic_icons"],
     }
     return f'<script type="application/json" id="site-data">{script_json(data)}</script>'
 
