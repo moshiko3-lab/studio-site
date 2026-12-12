@@ -13,6 +13,8 @@ The design skills are not committed. To restore them in a new session:
     npx skills install                      # taste-skill and emil-design-eng, from skills-lock.json
     npx impeccable install -y --providers=claude --scope=project --no-hooks
     npx skills add greensock/gsap-skills -a claude-code -g
+    npx skills add vercel-labs/agent-skills --skill web-design-guidelines -a claude-code -g
+    npx skills add anthropics/skills --skill webapp-testing -a claude-code -g
 
 `impeccable` downloads from impeccable.style, which must be on the
 environment's network allowlist.

@@ -32,7 +32,7 @@
 | פלט מובנה מ-Claude | הסכמה שנשלחת ל-API בלי מגבלות אורך או כמות. המגבלות כתובות בתיאורי השדות ונאכפות בשרת: מחרוזת ארוכה נקצצת בגבול מילה עם "…"; פחות מ-3 פריטים או ערך מחוץ לרשימה = דחייה; יותר מ-6 פריטים = חיתוך ל-6 | לפי מה שאני יודע, הפלט המובנה של Anthropic לא תומך ב-`maxLength`/`maxItems`. אבדוק בתיעוד בזמן הבנייה; כך זה עובד בכל מקרה |
 | אימות JWT בפונקציות | `verify_jwt = false` בשתיהן | נקודות קצה ציבוריות עם הגבלת קצב משלהן. ייבדק מול תיעוד Supabase לפני פריסה |
 | הסקילים במאגר | נשמר `skills-lock.json`; תיקיות הסקילים ב-`.gitignore`; `npx skills install` משחזר אותן | taste-skill שוקל 40MB |
-| חלוקת תפקידים בין הסקילים | **taste-skill**: מבנה, סעיפים, סצנה, רגעים ושער האיכות. **impeccable**: ביקורת בלבד (`detect`, `critique`, `audit`), בלי מסלול "עבודה חדשה" ובלי hooks. **emil-design-eng**: ליטוש הרכיבים שלנו וסקירת "לפני / אחרי / למה". **GSAP**: core בלבד, לשני צירי זמן (פתיחה ותצוגה) | כדי שארבעה כלים לא ימשכו לכיוונים שונים. בסתירה: האפיון ← taste-skill ← השאר |
+| חלוקת תפקידים בין הסקילים | **taste-skill**: מבנה, סעיפים, סצנה, רגעים ושער האיכות. **impeccable**: ביקורת בלבד (`detect`, `critique`, `audit`), בלי מסלול "עבודה חדשה" ובלי hooks. **emil-design-eng**: ליטוש הרכיבים שלנו וסקירת "לפני / אחרי / למה". **GSAP**: core בלבד, לשני צירי זמן (פתיחה ותצוגה). **web-design-guidelines** (Vercel): עוד מעבר ביקורת בשלב 8. **webapp-testing** (Anthropic): בדיקות חד-פעמיות בלבד; חבילת הבדיקות נשארת Playwright ב-Node. **threejs-webgl, react-three-fiber, motion-framer, babylonjs-engine**: מותקנים, לא בשימוש. האתר בלי React, ו-taste-skill מתיר תלת-ממד רק כשהבריף מבקש אותו במפורש | כדי שארבעה כלים לא ימשכו לכיוונים שונים. בסתירה: האפיון ← taste-skill ← השאר |
 | שחזור הסקילים בסשן חדש | `npx skills install` (taste-skill, emil, לפי `skills-lock.json`); `npx impeccable install -y --providers=claude --scope=project --no-hooks`; ההתקנות הגלובליות (`-g`) נמחקות כשהסביבה נסגרת | נכתב ב-README |
 | בדיקות | Python `unittest` לבנייה; `@playwright/test@1.63.0` (אותה גרסה כמו ה-Chromium המותקן); Deno 2 לפונקציות | בלי תלות בגרסת דפדפן אחרת |
 
@@ -495,6 +495,9 @@ node $S/scripts/gate.mjs dist/en/index.html
 - `/impeccable critique` על שלושת העמודים, ו-`/impeccable audit` לנגישות וביצועים.
 - סוכן `impeccable-motion-reviewer` עובר על התנועה (פתיחה, סצנה, תצוגה) מתוך הצילומים.
 - כשהממצא סותר את taste-skill או את האפיון, הם קובעים, והסתירה מתועדת.
+
+### משימה 8.1ב: ביקורת לפי Web Interface Guidelines של Vercel
+- הסקיל `web-design-guidelines` על `site/template.html`, `styles.css`, `rtl.css`, `app.js` ו-`preview.js`. ממצאים בפורמט `file:line`, ותיקון.
 
 ### משימה 8.2: סקירת ליטוש לפי Emil
 - עוברים על `styles.css`, `app.js` ו-`preview.js`.
