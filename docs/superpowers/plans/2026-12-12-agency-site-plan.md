@@ -32,6 +32,8 @@
 | פלט מובנה מ-Claude | הסכמה שנשלחת ל-API בלי מגבלות אורך או כמות. המגבלות כתובות בתיאורי השדות ונאכפות בשרת: מחרוזת ארוכה נקצצת בגבול מילה עם "…"; פחות מ-3 פריטים או ערך מחוץ לרשימה = דחייה; יותר מ-6 פריטים = חיתוך ל-6 | לפי מה שאני יודע, הפלט המובנה של Anthropic לא תומך ב-`maxLength`/`maxItems`. אבדוק בתיעוד בזמן הבנייה; כך זה עובד בכל מקרה |
 | אימות JWT בפונקציות | `verify_jwt = false` בשתיהן | נקודות קצה ציבוריות עם הגבלת קצב משלהן. ייבדק מול תיעוד Supabase לפני פריסה |
 | הסקילים במאגר | נשמר `skills-lock.json`; תיקיות הסקילים ב-`.gitignore`; `npx skills install` משחזר אותן | taste-skill שוקל 40MB |
+| חלוקת תפקידים בין הסקילים | **taste-skill**: מבנה, סעיפים, סצנה, רגעים ושער האיכות. **impeccable**: ביקורת בלבד (`detect`, `critique`, `audit`), בלי מסלול "עבודה חדשה" ובלי hooks. **emil-design-eng**: ליטוש הרכיבים שלנו וסקירת "לפני / אחרי / למה". **GSAP**: core בלבד, לשני צירי זמן (פתיחה ותצוגה) | כדי שארבעה כלים לא ימשכו לכיוונים שונים. בסתירה: האפיון ← taste-skill ← השאר |
+| שחזור הסקילים בסשן חדש | `npx skills install` (taste-skill, emil, לפי `skills-lock.json`); `npx impeccable install -y --providers=claude --scope=project --no-hooks`; ההתקנות הגלובליות (`-g`) נמחקות כשהסביבה נסגרת | נכתב ב-README |
 | בדיקות | Python `unittest` לבנייה; `@playwright/test@1.63.0` (אותה גרסה כמו ה-Chromium המותקן); Deno 2 לפונקציות | בלי תלות בגרסת דפדפן אחרת |
 
 ---
@@ -43,7 +45,7 @@
 
 1. `.gitignore`:
    - `dist/`, `node_modules/`, `test-results/`, `playwright-report/`
-   - `.claude/skills/design-taste-frontend/`, `.claude/skills/emil-design-eng/`
+   - `.claude/skills/design-taste-frontend/`, `.claude/skills/emil-design-eng/`, `.claude/skills/impeccable/`, `.claude/agents/impeccable-*`
    - `.taste-skill/chrome-*`, `shots/`
 2. `package.json` עם `@playwright/test` בגרסה `1.63.0` בדיוק.
    - סקריפטים: `build` (`python3 build.py`), `test:unit` (`python3 -m unittest discover -s tests/build`), `test:e2e` (`playwright test --trace off`), `test:fn` (`deno test -A supabase/functions`).
@@ -55,7 +57,12 @@
 5. **בדיקה:** `npx playwright --version` מדפיס 1.63.0; `deno --version` עובד.
 6. commit: `chore: tooling for build, browser and function tests`
 
-### משימה 0.2: גופנים
+### משימה 0.2: GSAP core מקומי
+- `npm pack gsap@3.15.1`, ואז העתקה של `dist/gsap.min.js` ל-`site/vendor/gsap.min.js`, יחד עם קובץ הרישיון שבחבילה.
+- גרסה נעולה ורשומה ב-README.
+- commit: `vendor: GSAP core, self-hosted`
+
+### משימה 0.3: גופנים
 **קבצים:** `tools/fetch_fonts.py`, `site/fonts/*.woff2`, `site/fonts/OFL.txt`
 
 1. סקריפט שמוריד את קובצי ה-woff2 מ-`fonts.googleapis.com/css2` (מותר ברשת), בתתי-הקבוצות hebrew, latin ו-latin-ext:
@@ -138,6 +145,12 @@ node $S/scripts/moments.mjs pick --page software --count 2 --fits section,statem
    - העברית נכתבת ראשונה, ואז אנגלית וספרדית. הספרדית מסומנת "לבדיקת דובר ילידי".
 4. **בדיקה:** `copy-lint.mjs` על טיוטת האנגלית (`content/en.md` שנוצר מה-JSON). כל FAIL מתוקן; כל WARN מתוקן או מוסבר.
 5. commit: `content: copy in Hebrew, English and Spanish`
+
+### משימה 2.1א: `PRODUCT.md` ו-`DESIGN.md` דרך impeccable
+- `/impeccable init`: מתעד את המוצר (מי הקהל, מה נמכר, טון) ואת מערכת העיצוב שכבר נקבעה ("נייר ודיו", הגופנים, החלוקה של taste-skill).
+- תיעוד בלבד. לא בוחרים "עולם" חדש.
+- זה נותן לגלאי ולביקורת של impeccable הקשר נכון בהמשך.
+- commit: `docs: product and design notes for the review tools`
 
 ### משימה 2.2: `build.py`
 **קבצים:** `build.py`, `tests/build/test_build.py`
@@ -316,6 +329,8 @@ commit: `pages: accessibility and privacy statements` + מחיקת `spike/`
 
 ### משימה 5.1: מחזור המוצרים בפתיחה
 - בריף מוקלד, ואז הרכבה בשכבות: רקע → איור → כותרת → פרטים → תג, בכניסות מדורגות של 30–80ms.
+- ציר זמן אחד של GSAP (`gsap.timeline`) לכל מחזור, לפי `gsap-timeline` ו-`gsap-performance`: רק `transform`/`opacity`. `gsap.matchMedia()` מכבה את התנועה ב"הפחתת תנועה".
+- אם GSAP לא נטען, מוצג הפלייר הגמור.
 - 5 מוצרים, 2.5–4 שניות לכל אחד, וכפתור השהיה (`aria-pressed`).
 - הכרטיסייה מוסתרת: המחזור נעצר (`visibilitychange`).
 - **בדיקה 10:** תחת `reducedMotion: 'reduce'` מוצג פלייר גמור, אין `animation` פעילה, ואין הקלדה.
@@ -335,7 +350,7 @@ commit: `pages: accessibility and privacy statements` + מחיקת `spike/`
 
 ### משימה 5.4: זרימת התצוגה החיה
 - **ולידציה:** 3–300 תווים, הודעה ליד השדה, בלי קריאה לשרת.
-- **בזמן ההמתנה:** שלד ההרכבה + שורת סטטוס מתחלפת. אם התצוגה מגיעה תוך פחות מ-400ms, השלד לא מהבהב.
+- **בזמן ההמתנה:** שלד ההרכבה (אותו ציר זמן של GSAP כמו בפתיחה, בלולאה עד שהתשובה מגיעה) + שורת סטטוס מתחלפת. אם התצוגה מגיעה תוך פחות מ-400ms, השלד לא מהבהב.
 - **כתובת פונקציות ריקה, או 429/503/500/20 שניות:** `basicPreview` + השורה המתאימה ("תצוגה בסיסית", ובמקרה של 429 גם "אפשר לנסות שוב בעוד כמה דקות").
 - **הודעת סיום** דרך `aria-live`.
 - **"שלחו לנו":** ממלא את האשף (שירות, שם עסק, תיאור) וגולל אליו. **"נסו ניסוח אחר":** מחזיר את הפוקוס לשדה.
@@ -474,6 +489,12 @@ node $S/scripts/gate.mjs dist/en/index.html
 - כל FAIL מתוקן. FAIL שהוא שגוי לדעתי נרשם ב-`.taste-skill/waivers.json` עם הסיבה, לא "מסתדר" מול הבודק.
 - עד שלושה סבבים של `gate.mjs`, עד `GATE: PASS` או `GATE: OPEN`.
 - כל FAIL שנשאר מדווח לבעלים.
+
+### משימה 8.1א: ביקורת impeccable
+- `.claude/skills/impeccable/scripts/impeccable detect dist/`: כל ממצא מתוקן, או מסומן כחריגה צרה עם סיבה (`hooks ignore-value … --reason`).
+- `/impeccable critique` על שלושת העמודים, ו-`/impeccable audit` לנגישות וביצועים.
+- סוכן `impeccable-motion-reviewer` עובר על התנועה (פתיחה, סצנה, תצוגה) מתוך הצילומים.
+- כשהממצא סותר את taste-skill או את האפיון, הם קובעים, והסתירה מתועדת.
 
 ### משימה 8.2: סקירת ליטוש לפי Emil
 - עוברים על `styles.css`, `app.js` ו-`preview.js`.
