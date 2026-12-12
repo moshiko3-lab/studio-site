@@ -1,0 +1,742 @@
+{
+  "_voice": "Facts only (copy-registers.md 1), one move from 12: the studio as 'nosotros', the reader as 'usted'. Prices and days as numbers. No virtue words. One admission: the preview is an automatic draft; a person does the real work.",
+  "_review": "Spanish written by Claude. A native speaker (Panama) should read it before launch.",
+  "meta": {
+    "title": "Estudio de IA para webs, flyers y presentaciones | {brand}",
+    "description": "Webs, landing pages, flyers, presentaciones y apps para negocios. La IA hace el borrador y una persona revisa cada trabajo. Landing page desde {price:landing}.",
+    "og_alt": "{brand}: webs, flyers y presentaciones con IA para negocios"
+  },
+  "a11y": {
+    "skip": "Saltar al contenido",
+    "menu_open": "Abrir el menú",
+    "menu_close": "Cerrar el menú",
+    "lang_switch": "Elegir idioma",
+    "new_window": "se abre en una ventana nueva",
+    "play": "Reproducir la animación",
+    "pause": "Pausar la animación",
+    "show_links": "Mostrar los enlaces de {name}",
+    "pause_glow": "Pausar la luz alrededor del campo",
+    "play_glow": "Reproducir la luz alrededor del campo",
+    "home": "{brand}, página de inicio"
+  },
+  "nav": {
+    "how": "Cómo funciona",
+    "services": "Servicios",
+    "work": "Trabajos",
+    "preview": "Vista previa",
+    "faq": "Preguntas",
+    "order": "Pedido",
+    "cta": "Pedir por WhatsApp"
+  },
+  "hero": {
+    "fact": "Landing page desde {price:landing}, lista en {days:landing}",
+    "h1": "Webs, flyers y presentaciones con IA para negocios",
+    "sub": "Cuéntenos en pocas palabras qué necesita su negocio y reciba el trabajo terminado: una web, un flyer, una presentación o una app. La IA hace el borrador; nosotros revisamos cada detalle antes de entregar.",
+    "cta_secondary": "Probar la vista previa",
+    "window_label": "Vista previa",
+    "sr_cycle": "Cinco ejemplos de trabajos hechos a partir de un pedido corto: un flyer para una panadería, una landing page para un curso de fotografía, una diapositiva de una presentación trimestral, una pantalla de una app de catering y el diagrama de una automatización de consultas."
+  },
+  "how": {
+    "h2": "De una frase a una landing page",
+    "steps": [
+      "Escriba una frase sobre el negocio",
+      "Elija lo que necesita: una landing page",
+      "La IA elige los colores y las fuentes",
+      "La vista previa se arma por capas",
+      "Nos la envía con un clic"
+    ],
+    "close": "Una persona hace y pule la versión real, y seguimos con usted por WhatsApp",
+    "screen": {
+      "title": "Pedido nuevo",
+      "tab": "Vista previa",
+      "font_sample": "Aa Ññ",
+      "action": "Empezar un pedido",
+      "state": "Vista previa lista"
+    }
+  },
+  "services": {
+    "h2": "Servicios y precios",
+    "lead": "Precios iniciales en dólares. Los trabajos de diseño incluyen dos rondas de cambios.",
+    "from": "desde {price}",
+    "delivery_label": "Entrega",
+    "monthly": "+ costo mensual",
+    "items": {
+      "landing": {
+        "name": "Landing page",
+        "includes": "Una página con hasta 6 secciones, adaptada al celular, con botón de WhatsApp.",
+        "delivery": "3–5 días hábiles"
+      },
+      "website": {
+        "name": "Sitio web de empresa",
+        "includes": "Hasta 6 páginas, adaptadas al celular, con formulario o WhatsApp.",
+        "delivery": "7–10 días hábiles"
+      },
+      "flyer": {
+        "name": "Flyer o post",
+        "includes": "Un diseño en dos tamaños, para imprimir y para redes.",
+        "delivery": "1–2 días hábiles"
+      },
+      "posts10": {
+        "name": "Paquete de 10 posts",
+        "includes": "10 diseños con el mismo estilo, para Instagram y Facebook.",
+        "delivery": "3–5 días hábiles"
+      },
+      "deck": {
+        "name": "Presentación",
+        "includes": "Hasta 10 diapositivas, en PowerPoint y PDF.",
+        "delivery": "3–5 días hábiles"
+      },
+      "app": {
+        "name": "App o sistema de gestión",
+        "includes": "Una especificación corta y una primera versión con hasta 3 pantallas principales.",
+        "delivery": "3–6 semanas"
+      },
+      "automation": {
+        "name": "Automatización",
+        "includes": "Un proceso entre hasta 3 sistemas: un formulario, una hoja, WhatsApp.",
+        "delivery": "3–7 días hábiles"
+      },
+      "bot": {
+        "name": "Bot de WhatsApp o de IA",
+        "includes": "Un guion de conversación en el número de WhatsApp del negocio. El costo mensual del servicio corre por su cuenta.",
+        "delivery": "5–10 días hábiles"
+      }
+    }
+  },
+  "statement": {
+    "h2": "IA para la rapidez, una persona para la calidad",
+    "lead": "Una persona revisa cada trabajo antes de entregarlo: el texto, los colores, cómo se ve en el celular y los enlaces."
+  },
+  "work": {
+    "h2": "Proyectos en uso hoy",
+    "lead": "Dos sitios web en línea, y el sistema de gestión de una escuela de surf.",
+    "items": {
+      "romy": {
+        "title": "romyhovav.com",
+        "text": "Sitio web para un estudio de cejas y pestañas.",
+        "alt": "Captura del sitio romyhovav.com en un celular"
+      },
+      "shokogi": {
+        "title": "shokogi.com",
+        "text": "Sitio web para una escuela de surf en Playa Venao, Panamá: clases, campamentos, foil y alquiler de tablas.",
+        "alt": "Captura del sitio shokogi.com en una laptop"
+      },
+      "manager": {
+        "title": "El sistema de gestión de SHOKOGI",
+        "text": "Caja, tablero de clases, alquileres y tabla de mareas. Un sistema interno, mostrado con datos de demostración.",
+        "alt": "Captura del sistema de gestión de SHOKOGI, con el tablero de clases y la caja"
+      }
+    }
+  },
+  "preview": {
+    "h2": "Dígalo. Aparece.",
+    "lead": "Escriba en español, inglés o hebreo. La vista previa se arma en el idioma en que escribió, en pocos segundos.",
+    "label": "El trabajo que necesita, en una o dos frases",
+    "placeholder": "Por ejemplo: landing page para un estudio de pilates en Ciudad de Panamá, colores suaves",
+    "counter": "{count} de {preview_max}",
+    "ideas_label": "Ideas para empezar",
+    "ideas": [
+      "Flyer para la venta de fin de temporada de una tienda de ropa",
+      "Web para un taller mecánico en David",
+      "Presentación para inversionistas de una app de fitness",
+      "App para reservar citas en una barbería"
+    ],
+    "submit": "Ver una vista previa",
+    "statuses": [
+      "Leyendo el pedido…",
+      "Eligiendo colores…",
+      "Armando la página…"
+    ],
+    "result_label": "Su vista previa",
+    "order": "Pedir la versión real",
+    "retry": "Probar otra redacción",
+    "disclaimer": "Una vista previa automática para mostrar la idea. El trabajo real lo hace y lo pule una persona.",
+    "basic": "Una vista básica hecha con plantillas, porque la IA no está disponible en este momento.",
+    "limit": "Vista básica: ya hizo {previews_per_hour} vistas en esta hora. Puede intentarlo de nuevo en una hora.",
+    "too_short": "Escriba al menos {preview_min} caracteres: qué es el negocio y qué necesita.",
+    "too_long": "Hasta {preview_max} caracteres. Acórtelo un poco e inténtelo de nuevo.",
+    "nojs": "La vista previa necesita JavaScript. Puede enviarnos el pedido directamente por WhatsApp."
+  },
+  "process": {
+    "h2": "Del pedido a los archivos",
+    "steps": [
+      {
+        "title": "Envíe un pedido por WhatsApp",
+        "text": "Escriba a qué se dedica el negocio y qué necesita. Si hizo una vista previa aquí en el sitio, va con el pedido.",
+        "visual": {
+          "label": "WhatsApp",
+          "out": "Hola, necesito una landing page para un estudio de pilates en Ciudad de Panamá.",
+          "in": "Recibido. La primera versión estará lista para revisar en {days:landing}."
+        }
+      },
+      {
+        "title": "Reciba el borrador y comente",
+        "text": "Una landing page está lista para revisar en {days:landing}. Dos rondas de cambios están incluidas en el precio.",
+        "visual": {
+          "label": "Borrador 1",
+          "note": "Cambiar la foto principal y agrandar el botón"
+        }
+      },
+      {
+        "title": "Reciba todos los archivos",
+        "text": "Con el pago completo, los archivos son suyos, incluidos los archivos fuente. 50% al empezar y 50% en la entrega.",
+        "visual": {
+          "label": "Entrega",
+          "files": [
+            "Sitio listo para subir",
+            "Archivos fuente",
+            "PDF para imprimir"
+          ]
+        }
+      }
+    ]
+  },
+  "faq": {
+    "h2": "Preguntas frecuentes",
+    "items": [
+      {
+        "q": "¿Todo lo hace la IA?",
+        "a": "La IA hace el primer borrador. Una persona responsable del resultado revisa y corrige cada trabajo antes de que usted lo vea."
+      },
+      {
+        "q": "¿La vista previa del sitio es lo que voy a recibir?",
+        "a": "No. La vista previa se hace de forma automática, para mostrar la idea. El trabajo real se diseña para su negocio, con sus fotos, sus textos y sus cambios."
+      },
+      {
+        "q": "¿De quién son los archivos?",
+        "a": "Suyos, con el pago completo, incluidos los archivos fuente."
+      },
+      {
+        "q": "¿Cuántas rondas de cambios incluye?",
+        "a": "Dos rondas en cada trabajo de diseño. Los cambios adicionales se cobran por hora."
+      },
+      {
+        "q": "¿Cuánto tarda?",
+        "a": "Un flyer, {days:flyer}; una landing page, {days:landing}; un sitio web de empresa, {days:website}; y una app, {days:app}."
+      },
+      {
+        "q": "¿Cómo se paga?",
+        "a": "50% al empezar y 50% en la entrega."
+      },
+      {
+        "q": "¿El hosting y el dominio están incluidos?",
+        "a": "No. Le ayudamos a contratarlos, y usted le paga directamente al proveedor."
+      }
+    ]
+  },
+  "order": {
+    "h2": "Pedidos por WhatsApp o por formulario",
+    "lead": "Elija un servicio y escriba unas palabras sobre el negocio. El mensaje se abre en WhatsApp, listo para enviar.",
+    "wizard": {
+      "label": "Pedir por WhatsApp",
+      "service_legend": "Servicio",
+      "other": "Otra cosa",
+      "business_label": "Nombre del negocio",
+      "description_label": "A qué se dedica el negocio y qué necesita",
+      "when_legend": "Plazo",
+      "when": {
+        "week": "Esta semana",
+        "month": "Este mes",
+        "flexible": "Flexible"
+      },
+      "send": "Enviar el pedido por WhatsApp",
+      "hint": "WhatsApp se abre con el mensaje. Solo se envía cuando usted pulsa enviar allí.",
+      "phone_title": "{brand}",
+      "phone_empty": "Su mensaje aparece aquí.",
+      "errors": {
+        "service": "Elija un servicio, u 'Otra cosa'.",
+        "business": "Escriba el nombre del negocio, o su nombre si todavía no tiene uno.",
+        "description": "Escriba al menos una frase sobre lo que necesita."
+      }
+    },
+    "form": {
+      "h3": "Formulario de contacto",
+      "lead": "¿Prefiere no usar WhatsApp? Deje un teléfono o un correo y le respondemos allí.",
+      "name_label": "Nombre",
+      "contact_label": "Teléfono o correo",
+      "service_label": "Servicio",
+      "service_choose": "Elegir un servicio",
+      "message_label": "Mensaje",
+      "message_hint": "Opcional. Hasta {lead_message_max} caracteres.",
+      "honeypot_label": "Deje este campo vacío",
+      "submit": "Enviar mis datos",
+      "sending": "Enviando…",
+      "sent": "Recibimos sus datos. Le respondemos al teléfono o al correo que dejó.",
+      "failed": "El formulario no se pudo enviar. Puede mandar el mismo mensaje por WhatsApp.",
+      "privacy": "Sus datos se guardan solo para responderle.",
+      "privacy_link": "Declaración de privacidad",
+      "errors": {
+        "name": "Escriba un nombre, de al menos {lead_name_min} letras.",
+        "contact": "Escriba un teléfono o un correo donde podamos responderle.",
+        "service": "Elija un servicio.",
+        "message": "Hasta {lead_message_max} caracteres."
+      }
+    }
+  },
+  "close": {
+    "h2": "Landing page desde {price:landing}, lista en {days:landing}",
+    "lead": "Flyers desde {price:flyer}, presentaciones desde {price:deck}, sitios web de empresa desde {price:website}."
+  },
+  "footer": {
+    "line": "Webs, flyers, presentaciones y apps para negocios, hechos con IA y revisados por una persona.",
+    "nav_label": "Enlaces del pie de página",
+    "email": "Escribir un correo",
+    "accessibility": "Declaración de accesibilidad",
+    "privacy": "Declaración de privacidad",
+    "rights": "© {year} {brand}"
+  },
+  "types": {
+    "landing": "Landing page",
+    "website": "Sitio web",
+    "flyer": "Flyer",
+    "social": "Post",
+    "deck": "Presentación",
+    "app": "App",
+    "automation": "Automatización",
+    "chat": "Bot"
+  },
+  "demos": {
+    "h_flyer": {
+      "brief": "Flyer para la apertura de una panadería de barrio, 20% de descuento la primera semana",
+      "business": "Panadería de barrio",
+      "headline": "Abrimos una panadería en el barrio",
+      "sub": "Pan de masa madre y pan dulce, todos los días desde las 7:00",
+      "cta": "Venga a probar",
+      "badge": "20% la primera semana",
+      "items": [
+        {
+          "title": "Masa madre",
+          "text": "Horneada cada mañana"
+        },
+        {
+          "title": "Pan dulce",
+          "text": "Por encargo"
+        },
+        {
+          "title": "Café y pan",
+          "text": "También para llevar"
+        }
+      ]
+    },
+    "h_landing": {
+      "brief": "Landing page para un curso de fotografía con el celular, cuatro sesiones",
+      "business": "Curso de fotografía con celular",
+      "headline": "Fotografía con el celular en cuatro sesiones",
+      "sub": "Los martes en la noche, hasta 10 personas por grupo.",
+      "cta": "Reservar un cupo",
+      "badge": "Empieza en enero",
+      "items": [
+        {
+          "title": "Luz",
+          "text": "Dónde pararse y cuándo disparar"
+        },
+        {
+          "title": "Composición",
+          "text": "Qué entra en la foto"
+        },
+        {
+          "title": "Edición",
+          "text": "En el celular, sin otros programas"
+        }
+      ]
+    },
+    "h_deck": {
+      "brief": "Presentación para la reunión trimestral de una empresa de mudanzas",
+      "business": "Empresa de mudanzas",
+      "headline": "Resumen del tercer trimestre",
+      "sub": "Envíos, tiempos de entrega y metas para el próximo trimestre",
+      "cta": "Diapositiva 1 de 8",
+      "badge": "T3",
+      "items": [
+        {
+          "title": "Envíos del trimestre",
+          "text": "Por región"
+        },
+        {
+          "title": "Tiempos de entrega",
+          "text": "Promedio y pico"
+        },
+        {
+          "title": "Clientes nuevos",
+          "text": "De dónde llegaron"
+        },
+        {
+          "title": "Metas del próximo trimestre",
+          "text": "Tres metas"
+        },
+        {
+          "title": "Preguntas",
+          "text": "Resumen"
+        }
+      ]
+    },
+    "h_app": {
+      "brief": "Sistema para gestionar pedidos en un negocio de catering",
+      "business": "Catering para eventos",
+      "headline": "Pedidos de esta semana",
+      "sub": "Los próximos eventos, por fecha",
+      "cta": "Pedido nuevo",
+      "badge": "Actualizado 09:40",
+      "items": [
+        {
+          "title": "Eventos esta semana",
+          "text": "12"
+        },
+        {
+          "title": "Porciones por preparar",
+          "text": "640"
+        },
+        {
+          "title": "Por aprobar",
+          "text": "3"
+        },
+        {
+          "title": "Ingresos del mes",
+          "text": "$18,400"
+        }
+      ]
+    },
+    "h_automation": {
+      "brief": "Automatización que pasa cada consulta de la web a una hoja y a WhatsApp",
+      "business": "Agencia de seguros",
+      "headline": "Cada consulta llega a WhatsApp",
+      "sub": "Del formulario de la web a la hoja y al celular, sin copiar a mano",
+      "cta": "Activa",
+      "badge": "5 pasos",
+      "items": [
+        {
+          "title": "Formulario web",
+          "text": "Consulta nueva"
+        },
+        {
+          "title": "Revisar datos",
+          "text": "Teléfono y correo"
+        },
+        {
+          "title": "Fila en la hoja",
+          "text": "Con fecha y hora"
+        },
+        {
+          "title": "Mensaje de WhatsApp",
+          "text": "Al agente de turno"
+        },
+        {
+          "title": "Recordatorio",
+          "text": "Tras dos días sin respuesta"
+        }
+      ]
+    },
+    "s_pilates": {
+      "brief": "Landing page para un estudio de pilates en Ciudad de Panamá, colores suaves",
+      "business": "Estudio de pilates · Ciudad de Panamá",
+      "headline": "Clases de pilates en grupos pequeños",
+      "sub": "Hasta ocho personas por clase, en máquinas reformer.",
+      "cta": "Reservar una clase de prueba",
+      "badge": "Clase de prueba",
+      "items": [
+        {
+          "title": "Mañanas",
+          "text": "Clases desde las 7:00"
+        },
+        {
+          "title": "Noches",
+          "text": "Clases hasta las 21:00"
+        },
+        {
+          "title": "Membresía",
+          "text": "Clases ilimitadas"
+        }
+      ]
+    },
+    "svc_landing": {
+      "brief": "Landing page para una clínica dental",
+      "business": "Clínica dental",
+      "headline": "Chequeo y limpieza en una sola cita",
+      "sub": "Citas en la noche y los sábados en la mañana.",
+      "cta": "Reservar una cita",
+      "badge": "Citas esta semana",
+      "items": [
+        {
+          "title": "Citas",
+          "text": "También de noche"
+        },
+        {
+          "title": "Radiografía",
+          "text": "En la misma cita"
+        },
+        {
+          "title": "Estacionamiento",
+          "text": "Junto a la clínica"
+        }
+      ]
+    },
+    "svc_website": {
+      "brief": "Sitio web para un estudio de arquitectura",
+      "business": "Estudio de arquitectura",
+      "headline": "Diseño de casas particulares",
+      "sub": "Del primer boceto al permiso de construcción.",
+      "cta": "Ver los proyectos",
+      "badge": "6 páginas",
+      "items": [
+        {
+          "title": "Proyectos",
+          "text": "Casas que diseñamos"
+        },
+        {
+          "title": "Proceso",
+          "text": "Cuatro etapas"
+        },
+        {
+          "title": "Equipo",
+          "text": "Quién trabaja con usted"
+        }
+      ]
+    },
+    "svc_flyer": {
+      "brief": "Flyer para un taller de cerámica para parejas",
+      "business": "Taller de cerámica",
+      "headline": "Taller de cerámica para parejas",
+      "sub": "Tres horas en el torno, con todos los materiales incluidos.",
+      "cta": "Inscribirse por WhatsApp",
+      "badge": "Sábado 10:00",
+      "items": [
+        {
+          "title": "3 horas",
+          "text": "En el torno"
+        },
+        {
+          "title": "Parejas",
+          "text": "Hasta 6 parejas"
+        },
+        {
+          "title": "Horneado",
+          "text": "Piezas listas la semana siguiente"
+        }
+      ]
+    },
+    "svc_posts10": {
+      "brief": "10 posts de Instagram para un restaurante",
+      "business": "Restaurante de barrio",
+      "headline": "Plato de la semana",
+      "sub": "Corvina al ajillo con patacones",
+      "cta": "Reservar una mesa",
+      "badge": "Nuevo en el menú",
+      "items": [
+        {
+          "title": "Plato de la semana",
+          "text": "Corvina al ajillo"
+        },
+        {
+          "title": "Almuerzo ejecutivo",
+          "text": "Lun–vie, 12:00–15:00"
+        },
+        {
+          "title": "Cerrado por feriado",
+          "text": "Volvemos el martes"
+        }
+      ]
+    },
+    "svc_deck": {
+      "brief": "Presentación de ventas para una empresa de limpieza de oficinas",
+      "business": "Limpieza de oficinas",
+      "headline": "Limpieza de oficinas, dos veces por semana",
+      "sub": "Un equipo fijo, después del horario de trabajo",
+      "cta": "Diapositiva 1 de 10",
+      "badge": "Propuesta para empresas",
+      "items": [
+        {
+          "title": "Qué incluye",
+          "text": "Oficinas, cocina y baños"
+        },
+        {
+          "title": "Horario",
+          "text": "Dos veces por semana"
+        },
+        {
+          "title": "Precio",
+          "text": "Según la superficie"
+        }
+      ]
+    },
+    "svc_app": {
+      "brief": "Sistema para organizar clases de música",
+      "business": "Escuela de música",
+      "headline": "Clases de hoy",
+      "sub": "Por salón y profesor",
+      "cta": "Clase nueva",
+      "badge": "Martes",
+      "items": [
+        {
+          "title": "Alumnos activos",
+          "text": "86"
+        },
+        {
+          "title": "Clases hoy",
+          "text": "14"
+        },
+        {
+          "title": "Pagos pendientes",
+          "text": "5"
+        }
+      ]
+    },
+    "svc_automation": {
+      "brief": "Una factura que sale sola después de cada pago",
+      "business": "Tienda en línea",
+      "headline": "Una factura por cada pago",
+      "sub": "Llega al cliente por correo en menos de un minuto",
+      "cta": "Activa",
+      "badge": "3 pasos",
+      "items": [
+        {
+          "title": "Pago recibido",
+          "text": "Con tarjeta"
+        },
+        {
+          "title": "Factura creada",
+          "text": "En el programa contable"
+        },
+        {
+          "title": "Envío por correo",
+          "text": "Al cliente y al contador"
+        }
+      ]
+    },
+    "svc_bot": {
+      "brief": "Bot de WhatsApp para reservar citas en una barbería",
+      "business": "Barbería",
+      "headline": "Citas por WhatsApp",
+      "sub": "El bot responde también fuera de horario",
+      "cta": "Activo",
+      "badge": "En el número del negocio",
+      "items": [
+        {
+          "title": "Cliente",
+          "text": "¿Hay cita el martes?"
+        },
+        {
+          "title": "Bot",
+          "text": "Hay a las 10:30 y a las 16:00. ¿Cuál le queda mejor?"
+        },
+        {
+          "title": "Cliente",
+          "text": "16:00"
+        },
+        {
+          "title": "Bot",
+          "text": "Listo. Le enviamos un recordatorio un día antes."
+        }
+      ]
+    }
+  },
+  "pages": {
+    "back": "Volver a la página de inicio",
+    "accessibility": {
+      "title": "Declaración de accesibilidad | {brand}",
+      "description": "La declaración de accesibilidad del sitio: el nivel, qué se adaptó, los límites conocidos y cómo contactarnos.",
+      "h1": "Declaración de accesibilidad",
+      "sections": [
+        {
+          "h2": "Nivel de accesibilidad",
+          "body": [
+            "El sitio está hecho según la norma israelí SI 5568 y las pautas WCAG 2.1 en el nivel AA."
+          ]
+        },
+        {
+          "h2": "Qué se adaptó",
+          "list": [
+            "Navegación completa con el teclado, y un enlace para saltar al contenido al inicio de cada página.",
+            "Un marco de foco visible en cada enlace, botón y campo.",
+            "Contraste de colores en el nivel AA, y texto real que se puede ampliar hasta 200%.",
+            "Una descripción en texto para cada imagen.",
+            "Un botón de pausa para todo movimiento que dure más de 5 segundos. Si el dispositivo pide reducir el movimiento, la página se muestra sin movimiento.",
+            "Formularios con etiquetas visibles, y cada mensaje de error debajo de su campo.",
+            "La vista previa avisa a los lectores de pantalla cuando la vista previa está lista, y la vista previa está escrita como texto."
+          ]
+        },
+        {
+          "h2": "Límites conocidos",
+          "body": [
+            "Las capturas de nuestros trabajos son imágenes, así que el texto dentro de ellas no es accesible. La descripción de cada trabajo está escrita a su lado. Los sitios en sí pertenecen a los clientes."
+          ]
+        },
+        {
+          "h2": "Última revisión",
+          "body": [
+            "{accessibility_checked}: una revisión automática en el navegador Chromium y una revisión manual con el teclado."
+          ]
+        },
+        {
+          "h2": "Contacto sobre accesibilidad",
+          "body": [
+            "¿Encontró un problema en el sitio? Escríbanos por WhatsApp o por correo, y díganos en qué página y qué no funcionó."
+          ]
+        }
+      ]
+    },
+    "privacy": {
+      "title": "Declaración de privacidad | {brand}",
+      "description": "Qué datos recoge el sitio, para qué, dónde se guardan, por cuánto tiempo y cómo pedir que se borren.",
+      "h1": "Declaración de privacidad",
+      "sections": [
+        {
+          "h2": "Qué datos recogemos",
+          "body": [
+            "En el formulario de contacto: su nombre, teléfono o correo, el servicio y su mensaje. En la vista previa: el texto que escribió y la vista previa que se generó.",
+            "En los dos casos guardamos también un hash irreversible de su dirección IP, para limitar la cantidad de pedidos por hora. La dirección en sí no se guarda."
+          ]
+        },
+        {
+          "h2": "Para qué",
+          "body": [
+            "Para responder a su pedido, y para saber qué tipo de trabajos piden los negocios."
+          ]
+        },
+        {
+          "h2": "Dónde se guardan y quién los ve",
+          "body": [
+            "Los datos se guardan en una base de datos de Supabase, y solo el dueño del estudio los ve.",
+            "El texto que escribe en la vista previa se envía a Anthropic para hacer la vista previa. Según los términos comerciales de Anthropic, no entrena modelos con ese contenido.",
+            "El aviso de cada pedido nuevo llega al WhatsApp del dueño del estudio a través del servicio Green API."
+          ]
+        },
+        {
+          "h2": "Por cuánto tiempo",
+          "body": [
+            "Los pedidos del formulario se guardan hasta {leads_months} meses, y los textos de la vista previa hasta {previews_days} días. Después se borran."
+          ]
+        },
+        {
+          "h2": "WhatsApp",
+          "body": [
+            "Un mensaje que usted envía por WhatsApp pasa por WhatsApp y queda en el chat con nosotros, según la política de privacidad de WhatsApp."
+          ]
+        },
+        {
+          "h2": "Cookies y seguimiento",
+          "body": [
+            "El sitio no usa cookies ni herramientas de seguimiento o estadísticas. Las fuentes se cargan desde el propio sitio."
+          ]
+        },
+        {
+          "h2": "Acceso, corrección y borrado",
+          "body": [
+            "Puede pedir ver los datos que guardamos sobre usted, corregirlos o borrarlos. Escríbanos por WhatsApp o por correo."
+          ]
+        },
+        {
+          "h2": "Última actualización",
+          "body": [
+            "{privacy_updated}"
+          ]
+        }
+      ]
+    }
+  },
+  "wa": {
+    "generic": "Hola, los encontré en su sitio web y quisiera una cotización.",
+    "template": "Hola, quisiera una cotización.\nServicio: {service}\nNegocio: {business}\nQué necesito: {description}\nPlazo: {when}",
+    "from_preview": "\nLo que escribí en la vista previa del sitio: \"{prompt}\"",
+    "form_fallback": "Hola, intenté enviar el formulario de su sitio web.\nNombre: {name}\nTeléfono o correo: {contact}\nServicio: {service}\nMensaje: {message}"
+  }
+}

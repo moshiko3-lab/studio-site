@@ -16,3 +16,6 @@ __pycache__/
 # taste-skill browser profiles and scratch
 .taste-skill/chrome-*
 .taste-skill/*.tmp
+
+# lint drafts made from content/*.json by tools/content_md.py
+content/*.md
