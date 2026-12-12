@@ -20,10 +20,19 @@ html.js [data-nojs] { display: none !important; }
 @media (hover: hover) and (pointer: fine) { .lang a:hover { color: var(--ink); } }
 .lang--names { margin: 0; gap: var(--s-4); }
 .lang--names a { min-width: 0; padding: 0; font-size: var(--t-small); }
-/* a phone: the legal row on the link columns' two lines, the languages on the second */
+/* a phone: the three languages on one line of their own (in a link column they broke two and one), the
+   rights line under them */
 @media (max-width: 639px) {
-  .closing__links > .footer__legal { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); column-gap: var(--gutter, 12px); align-items: center; }
-  .footer__legal .lang--names { justify-content: flex-start; flex-wrap: wrap; column-gap: var(--s-4); row-gap: 0; }
+  .closing__links > .footer__legal { display: grid; grid-template-columns: minmax(0, 1fr); row-gap: var(--s-1); justify-items: start; }
+  .footer__legal .lang--names { order: -1; justify-content: flex-start; flex-wrap: nowrap; column-gap: var(--s-5); }
+}
+
+/* a narrow phone (320-379): a long button label ("Enviar el pedido por WhatsApp", 321px) breaks onto a
+   second line rather than widen its column and push the page sideways; the closing button takes 16px sides
+   in place of its 48px, so its two words stay on one line at 320 */
+@media (max-width: 379px) {
+  .btn { white-space: normal; text-wrap: balance; min-width: 0; text-align: center; }
+  .btn--xl { padding-inline: var(--s-4); }
 }
 
 /* ---------- a short desktop screen (a 1366x768 or 1280x800 laptop holds 576-608px of content a screen,
@@ -52,11 +61,18 @@ html.js [data-nojs] { display: none !important; }
 /* a phone: the brief alone in the pill (the label is the preview box's, shown in its own section), so it
    keeps two lines and the product keeps the rest of the panel */
 @media (max-width: 639px) {
-  .hero__media.hero__media--ui { gap: var(--s-3); }
+  /* 16px from the buttons, not the kit's 32: the Spanish lead's fifth line left the hero 1px past 844 */
+  .hero__media.hero__media--ui { gap: var(--s-3); margin-top: var(--s-4); }
   .hero-ask { font-size: 13px; line-height: 1.4; padding: 9px 14px; }
   .hero-ask__label { display: none; }
   /* the product is a picture of the whole sheet at this size, its type scaled with the panel */
   .hero-product > .pd { --pd-fs: clamp(3px, 2.3cqh, 16px); }
+  /* the flyer rises out of the panel's foot at two thirds of its width, so its art, kicker, headline and
+     sub read at twice the size a whole sheet in 264px would allow; its button is cut by the panel's edge */
+  .hero__media.hero__media--ui:has(> .hero-product > .pd--flyer) { overflow: hidden; padding-bottom: 0; }
+  .hero-product:has(> .pd--flyer) { place-items: start center; overflow: visible; }
+  .hero-product > .pd--flyer { --fw: min(66cqw, 240px); width: var(--fw); height: auto; --pd-fs: calc(var(--fw) * .0446); }
+  .hero-product > .pd--flyer .pd-sheet { height: auto; }
 }
 
 /* ---------- #how: the studio's request screen, as HTML, in the assembling scene */
@@ -88,27 +104,65 @@ html.js [data-nojs] { display: none !important; }
 .svc__monthly { font-weight: 400; color: var(--muted); font-size: var(--t-small); }
 .svc__days { font-size: var(--t-small); color: var(--muted); white-space: nowrap; }
 #services .panel { --p-h: 236px; --calm-k: 0%; }
-.svc__product { --ax: 24px; --ay: 24px; }
-.svc__product.at-rise { --ax: 18%; --ay: 56px; }   /* rising out of the panel's foot, cut by its right edge */
-.svc__product[data-type] > .pd { --pd-fs: 12px; }
-.svc__product[data-type="landing"], .svc__product[data-type="website"] { width: 440px; }
-.svc__product[data-type="app"] { width: 500px; }
-.svc__product[data-type="app"] > .pd { --pd-fs: 13.5px; }
+/* Each sample scales with its panel, so the same share of it shows at every width and the panel's edge
+   cuts through its picture side, never through its headline (a product's sizes are all in em).
+   --W: its width, the panel less its inset over --seen, the share in view; --k: its type size over its
+   design width (12px at 440px is .0273), so the type follows the width; --wmax stops it growing past
+   its design on a wide panel (768). --seen is the farthest its headline, sub and button reach in any of
+   the three languages (tools: reach.mjs), over .88, so they end before the fade of the panel's last 10%. */
+#services .stage { container-type: inline-size; }
+.svc__product { --ax: 20px; --ay: 22px; --seen: .7; --k: .0273; --wmax: 440px;
+  --W: min(calc((100cqw - var(--ax)) / var(--seen)), var(--wmax)); width: var(--W); }
+.svc__product > .pd { --pd-fs: calc(var(--W) * var(--k)); }
+.svc__product.at-rise { --ax: 12cqw; --ay: 48px; }   /* rising out of the panel's foot, cut by its far edge */
+.svc__product[data-type="landing"] { --seen: .62; --k: .0273; --wmax: 440px; }   /* reaches .53 */
+.svc__product[data-type="website"] { --seen: .7; --k: .0273; --wmax: 440px; }    /* reaches .6 with the banner text at 60% */
+.svc__product[data-type="website"] .pd-banner > :is(.pd-h, .pd-sub) { max-width: 60%; }
+.svc__product[data-type="deck"] { --seen: .65; --k: .031; --wmax: 420px; }       /* reaches .56 */
+.svc__product[data-type="app"] { --seen: .48; --k: .027; --wmax: 500px; }        /* reaches .40 */
+.svc__product[data-type="automation"] { --seen: .82; --k: .0433; --wmax: 300px; }  /* reaches .71 */
+.svc__product[data-type="social"] { --seen: .87; --k: .0508; --wmax: 236px; }    /* reaches .76 */
 /* in a card the flow stands up: its steps run down the panel, joined by the accent line */
-.svc__product[data-type="automation"] { width: 300px; }
-.svc__product[data-type="automation"] > .pd { --pd-fs: 13px; }
 .svc__product[data-type="automation"] .pd-nodes { grid-auto-flow: row; grid-auto-columns: auto; gap: .9em; }
 .svc__product[data-type="automation"] .pd-nodes li { grid-template-columns: auto minmax(0, 1fr); column-gap: .7em; align-items: center; }
 .svc__product[data-type="automation"] .pd-node__icon { grid-row: span 2; margin: 0; }
 .svc__product[data-type="automation"] .pd-nodes li:not(:last-child)::after { inset-block-start: 100%; inset-inline-start: calc(.8em + 1.1em - 1px); width: 2px; height: calc(.9em / .75); }
-.svc__product[data-type="deck"] { width: 420px; }
-.svc__product[data-type="deck"] > .pd { --pd-fs: 13px; }
-.svc__product[data-type="flyer"], .svc__product[data-type="social"] { width: 236px; }
-/* the flyer whole in the 236px panel: 12px in from its right, its type sized so the sheet holds the button */
-.svc__product.at-right[data-type="flyer"] { --ax: 12px; container-type: inline-size; }
-.svc__product[data-type="flyer"] > .pd { --pd-fs: 4.5cqi; }   /* 9.5px at its 210px, smaller as the panel narrows */
-.svc__product[data-type="chat"] { width: 280px; }
-.svc__product[data-type="chat"] > .pd { --pd-fs: 13px; }
+/* the flyer and the chat stand whole at the far side: the panel less both insets, the type with them */
+.svc__product.at-right { --seen: 1; }
+.svc__product[data-type="flyer"] { --ax: 12px; --W: min(calc(100cqw - 2 * var(--ax)), 236px); --k: .0446; }
+.svc__product[data-type="chat"] { --ax: 24px; --W: min(calc(100cqw - 2 * var(--ax)), 280px); --k: .0464; }
+/* the fade runs over the panel's last 10% on the side the sample is cut, in place of the stage's fixed
+   72px, which covered a third of a 236px panel; mirrored on the Hebrew page, where the cut is on the left */
+#services .stage--fade-br {
+  -webkit-mask: linear-gradient(to bottom, #000 calc(100% - var(--fade-h)), transparent calc(100% - 4px)), linear-gradient(to right, #000 90%, transparent 99%);
+  mask: linear-gradient(to bottom, #000 calc(100% - var(--fade-h)), transparent calc(100% - 4px)), linear-gradient(to right, #000 90%, transparent 99%);
+  -webkit-mask-composite: source-in; mask-composite: intersect; }
+[dir="rtl"] #services .stage--fade-br {
+  -webkit-mask: linear-gradient(to bottom, #000 calc(100% - var(--fade-h)), transparent calc(100% - 4px)), linear-gradient(to left, #000 90%, transparent 99%);
+  mask: linear-gradient(to bottom, #000 calc(100% - var(--fade-h)), transparent calc(100% - 4px)), linear-gradient(to left, #000 90%, transparent 99%); }
+/* 640-1023 the card lies down and its panel is a strip 106-145px tall: the sample is lifted by --skip (its
+   browser bar and menu, in widths) so its headline stands in the strip, and its width is held by the
+   strip's height too, so the headline (--span, in widths, from the skip to its foot) ends above the fade */
+@media (max-width: 1023px) and (min-width: 640px) {
+  #services .stage { container-type: size; --fade-h: 40px; }
+  #services .svc__product { --ay: 12px; --skip: 0; --span: 1;
+    --W: min(calc((100cqw - var(--ax)) / var(--seen)), calc((100cqh - var(--ay) - var(--fade-h)) / var(--span)), var(--wmax));
+    top: calc(var(--ay) - var(--skip) * var(--W)); }
+  #services .svc__product:is([data-type="landing"], [data-type="website"]) { --skip: .22; --span: .18; }
+  #services .svc__product[data-type="deck"] { --skip: .1; --span: .26; }
+  #services .svc__product[data-type="app"] { --skip: .06; --span: .1; }
+  #services .svc__product[data-type="automation"] { --skip: .02; --span: .19; }
+  #services .svc__product[data-type="social"] { --skip: .28; --span: .29; }
+  /* the flyer from its top edge: its round art and badge give way, so the strip holds the sheet's corner,
+     its kicker and its headline rather than a slice through two circles */
+  #services .svc__product[data-type="flyer"] .pd-sheet > :is(.pd-art, .pd-badge--burst) { display: none; }
+  #services .svc__product[data-type="flyer"] { --span: .52;
+    --W: min(calc(100cqw - 2 * var(--ax)), calc((100cqh - var(--ay) - var(--fade-h)) / var(--span)), 236px); }
+  /* the website whole across the strip: cut at its side, its dark banner smudged into the fade */
+  #services .svc__product[data-type="website"] { --seen: 1; }
+  #services .svc__product[data-type="website"] .pd-banner > :is(.pd-h, .pd-sub) { max-width: none; }
+  #services .svc__product[data-type="chat"] { --W: min(calc(100cqw - 2 * var(--ax)), 280px); }
+}
 /* 640-1279: the card lies down, its words beside its product, the words a step smaller, so four cards
    fit each of the two screens even at 1024x768 (576px of content a screen) */
 @media (max-width: 1279px) and (min-width: 640px) {
