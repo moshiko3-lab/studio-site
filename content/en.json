@@ -59,6 +59,7 @@
     "from": "from {price}",
     "delivery_label": "Delivery",
     "monthly": "+ monthly cost",
+    "order_link": "Order this",
     "items": {
       "landing": {
         "name": "Landing page",
@@ -107,23 +108,26 @@
     "lead": "A person checks every job before delivery: the text, the colors, the phone layout and the links."
   },
   "work": {
-    "h2": "Projects in use today",
+    "h2": "Websites and apps in use today",
     "lead": "Two live websites, and the management system of a surf school.",
     "items": {
       "romy": {
         "title": "romyhovav.com",
-        "text": "A website for a brow and lash studio.",
+        "heading": "Website for a brow and lash studio",
+        "text": "",
         "short": "A brow and lash studio",
         "alt": "Screenshot of the romyhovav.com website on a phone"
       },
       "shokogi": {
         "title": "shokogi.com",
-        "text": "A website for a surf school in Playa Venao, Panama: lessons, surf camps, foil surfing and board rental.",
+        "heading": "Website for a surf school in Panama",
+        "text": "Lessons, surf camps, foil surfing and board rental in Playa Venao.",
         "short": "A surf school in Playa Venao, Panama",
         "alt": "Screenshot of the shokogi.com website on a laptop"
       },
       "manager": {
         "title": "The SHOKOGI management system",
+        "heading": "Booking and sales system for the surf school",
         "text": "Point of sale, lesson board, rentals and a tide table. An internal system, shown with demo data.",
         "short": "Point of sale, lessons, rentals and tides",
         "alt": "Screenshot of the SHOKOGI management system, with its lesson board and point of sale"
@@ -160,10 +164,10 @@
     "nojs": "The live preview needs JavaScript. You can send us the request on WhatsApp directly."
   },
   "process": {
-    "h2": "From the request to the files",
+    "h2": "Three steps from the request to the files",
     "steps": [
       {
-        "title": "Send a request on WhatsApp",
+        "title": "Order on WhatsApp in a few lines",
         "text": "Write what the business does and what you need. A preview you made here on the site goes with the request.",
         "visual": {
           "label": "WhatsApp",
@@ -172,7 +176,7 @@
         }
       },
       {
-        "title": "Get a draft and comment",
+        "title": "A draft, then 2 rounds of changes",
         "text": "A landing page is ready to review in {days:landing}. Two rounds of changes are in the price.",
         "visual": {
           "label": "Draft 1",
@@ -180,7 +184,7 @@
         }
       },
       {
-        "title": "Get all the files",
+        "title": "All the files on delivery",
         "text": "Once paid in full, the files are yours, source files included. 50% up front and 50% on delivery.",
         "visual": {
           "label": "Delivery",

@@ -14,7 +14,8 @@ export default defineConfig({
     trace: 'off',
   },
   webServer: {
-    command: `python3 build.py --functions-url ${FUNCTIONS_URL} && python3 -m http.server 4173 --bind 127.0.0.1 -d dist`,
+    // --allow-missing-images until phase 7 brings the portfolio screenshots (tests/e2e/shell.spec.mjs, PENDING_IMAGES)
+    command: `python3 build.py --allow-missing-images --functions-url ${FUNCTIONS_URL} && python3 -m http.server 4173 --bind 127.0.0.1 -d dist`,
     url: 'http://127.0.0.1:4173/',
     reuseExistingServer: !process.env.CI,
     timeout: 60_000,

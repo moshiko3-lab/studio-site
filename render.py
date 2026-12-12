@@ -84,7 +84,9 @@ class Products:
 
         out = EACH.sub(each, self.templates[look["type"]])
         out = slots(icon(out, look["icon"]), words)
-        attrs = (f'data-palette="{esc(look["palette"])}" data-fonts="{esc(look["fonts"])}" role="img" '
+        # data-ui marks a drawn mock for the kit and its checker; it stays empty, because a name would
+        # make ui.js fetch assets/kit/ui/<name>/fragment.css, and the product's style is products.css
+        attrs = (f'data-ui="" data-palette="{esc(look["palette"])}" data-fonts="{esc(look["fonts"])}" role="img" '
                  f'aria-label="{esc(words["brief"])}"')
         return out.replace("data-look", attrs, 1)
 
@@ -128,8 +130,13 @@ class Page:
     def product(self, demo_id):
         return self.products.render(self, demo_id)
 
-    def cta(self, cls="btn btn--primary", arrow=True):
-        return f'<a class="{cls}" href="{self.wa()}">{self.t(self.c["nav"]["cta"])}{ARROW if arrow else ""}</a>'
+    def wa_mark(self):
+        """WhatsApp's own mark (simple-icons, in the sprite), before the words of a button that opens it."""
+        return f'<svg class="i i--wa" aria-hidden="true"><use href="{self.base}assets/icons.svg#i-whatsapp"></use></svg>'
+
+    def cta(self, cls="btn btn--primary", arrow=True, mark=True):
+        mark = self.wa_mark() if mark and "btn" in cls.split() else ""
+        return f'<a class="{cls}" href="{self.wa()}">{mark}{self.t(self.c["nav"]["cta"])}{ARROW if arrow else ""}</a>'
 
 
 # ---------------------------------------------------------------- shell: nav and footer
@@ -178,7 +185,7 @@ def render_nav(p):
         f'    <a class="skip-link" href="#top">{p.t(p.c["a11y"]["skip"])}</a>\n'
         f'    {logo(p)}\n'
         f'    <nav class="nav__links" aria-label="{p.t(p.c["footer"]["site"])}">{"".join(items)}</nav>\n'
-        f'    <div class="nav__actions">{lang_links(p, False, "lang")}{p.cta(arrow=False)}</div>\n'
+        f'    <div class="nav__actions">{lang_links(p, False, "lang")}{p.cta(arrow=False, mark=False)}</div>\n'
         f'    <button class="nav__toggle" type="button" aria-expanded="false" aria-label="{p.t(p.c["a11y"]["menu_open"])}">'
         '<svg width="18" height="18" viewBox="0 0 18 18" aria-hidden="true"><path d="M2 5h14M2 13h14" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg></button>\n'
         '  </div>\n</header>')
@@ -199,7 +206,8 @@ def render_footer(p):
         f'<li><a href="mailto:{esc(p.shared["email"])}">{p.t(f["email"])}</a></li>'
         f'<li><a href="{p.link(page="accessibility")}">{p.t(f["accessibility"])}</a></li>'
         f'<li><a href="{p.link(page="privacy")}">{p.t(f["privacy"])}</a></li>')
-    labelled = ' aria-labelledby="close-h"' if p.home else f' aria-label="{p.t(f["nav_label"])}"'
+    # off the home page the footer has no close above its links: it is as tall as they are
+    labelled = ' aria-labelledby="close-h"' if p.home else f' aria-label="{p.t(f["nav_label"])}" data-screen="free"'
     return (
         f'<footer class="footer closing footer--statement" id="contact"{labelled}>\n  <div class="wrap">\n' + close +
         '    <div class="closing__links">\n      <div class="grid">\n'
@@ -233,7 +241,7 @@ def render_hero(p):
         f'      <p class="hero__lead">{p.t(h["sub"])}</p>\n'
         f'      <div class="btn-row">{p.cta()}<a class="btn btn--secondary" href="#preview">{p.t(h["cta_secondary"])}</a></div>\n'
         '    </div>\n'
-        '    <div class="hero__media hero__media--ui span-6 start-7" data-visual data-hero-stage>\n'
+        '    <div class="hero__media hero__media--ui span-6 start-7" data-ui="" data-visual data-hero-stage>\n'
         f'      <p class="sr-only">{p.t(h["sr_cycle"])}</p>\n'
         f'      <div class="hero-ask" aria-hidden="true"><span class="hero-ask__label">{p.t(h["window_label"])}</span>'
         f'<span class="hero-ask__text" data-hero-brief>{esc(brief)}</span></div>\n'
@@ -279,6 +287,11 @@ def render_how(p):
 
 
 SERVICE_DEMO = {k: f"svc_{k}" for k in ("landing", "website", "flyer", "posts10", "deck", "app", "automation", "bot")}
+# where each product sits in its panel (ui/cards.css): a page, a deck or a flow cut by the corner like a
+# window, a page or an app rising out of the foot, the flyer and the chat whole from the top right (at-right
+# narrows them to the panel); three placements in each row of four
+SERVICE_PLACE = {"landing": "at-corner", "website": "at-rise", "flyer": "at-right", "posts10": "at-corner",
+                 "deck": "at-corner", "app": "at-rise", "automation": "at-corner", "bot": "at-right"}
 
 
 def render_services(p):
@@ -294,9 +307,11 @@ def render_services(p):
             f'<article class="card card--row span-3 m-nolift svc" id="svc-{key}">'
             f'<div class="svc__text"><h3>{p.t(item["name"])}</h3><p>{p.t(item["includes"])}</p>'
             f'<p class="svc__meta"><span class="svc__price">{price}</span>'
-            f'<span class="svc__days"><span class="sr-only">{p.t(s["delivery_label"])}: </span>{p.t(item["delivery"])}</span></p></div>'
+            f'<span class="svc__days"><span class="sr-only">{p.t(s["delivery_label"])}: </span>{p.t(item["delivery"])}</span></p>'
+            f'<p class="svc__order"><a class="link" href="#order" data-service="{esc(key)}">{p.t(s["order_link"])}'
+            f'<span class="sr-only">: {p.t(item["name"])}</span></a></p></div>'
             f'<div class="panel" data-visual><div class="stage stage--fade-br">'
-            f'<div class="at-corner svc__product" data-type="{esc(p.shared["demos"][demo]["type"])}">{p.product(demo)}</div>'
+            f'<div class="{SERVICE_PLACE[key]} svc__product" data-type="{esc(p.shared["demos"][demo]["type"])}">{p.product(demo)}</div>'
             '</div></div></article>')
     # two screens as two groups (system.css .g2): the heading and four cards, then four more; each row
     # runs to its screen's foot, so neither screen is a short row over an empty ground
@@ -306,6 +321,7 @@ def render_services(p):
         f'    <div class="group">{head(p, "services", s["h2"], s["lead"])}\n'
         f'    <div class="grid svc-grid">{"".join(cards[:half])}</div></div>\n'
         f'    <div class="grid svc-grid">{"".join(cards[half:])}</div>\n'
+        f'    <div class="btn-row svc-phone-cta">{p.cta("btn btn--primary")}</div>\n'
         '  </div>\n</section>')
 
 
@@ -315,11 +331,18 @@ def statement_vw(text):
     return round(min(12.6, 3 * 89 / (0.55 * max(len(text), 1))), 1)
 
 
+def statement_vw_phone(text):
+    """On a phone (wrap about 86vw) as large as the longest word allows at about .62em a letter, and
+    no more than about five lines of the whole line, so the type fills its screen."""
+    longest = max((len(w) for w in text.split()), default=1)
+    return round(min(20.0, 86 / (0.62 * longest), 86 * 5 / (0.55 * max(len(text), 1))), 1)
+
+
 def render_statement(p):
     st = p.c["statement"]
     return (
         '<section class="section statement" id="statement" aria-labelledby="statement-h">\n  <div class="wrap">\n'
-        f'    <h2 id="statement-h" class="mo-lt__type" data-moment="liquid-type" style="--lt-vw: {statement_vw(p.t(st["h2"]))}">{p.t(st["h2"])}</h2>\n'
+        f'    <h2 id="statement-h" class="mo-lt__type" data-moment="liquid-type" style="--lt-vw: {statement_vw(p.t(st["h2"]))}; --lt-vw-m: {statement_vw_phone(p.t(st["h2"]))}">{p.t(st["h2"])}</h2>\n'
         f'    <p class="t-lead measure statement__lead">{p.t(st["lead"])}</p>\n'
         '  </div>\n</section>')
 
@@ -329,13 +352,15 @@ def render_work(p):
     items = []
     for entry in p.shared["work"]:
         words = w["items"][entry["id"]]
-        title = p.t(words["title"])
+        # the heading names the work (a website, a system); the live address is a link of its own under it
+        link = ""
         if entry.get("url"):
-            title = (f'<a class="link" href="{esc(entry["url"])}" target="_blank" rel="noopener">{title}'
-                     f'<span class="sr-only"> ({p.t(p.c["a11y"]["new_window"])})</span></a>')
+            link = (f'<p class="work__link"><a class="link" href="{esc(entry["url"])}" target="_blank" rel="noopener">'
+                    f'{p.t(words["title"])}<span class="sr-only"> ({p.t(p.c["a11y"]["new_window"])})</span></a></p>')
+        text = f'<p>{p.t(words["text"])}</p>' if words.get("text") else ""
         items.append(
             f'<article class="card card--open span-4 m-nolift work" id="work-{esc(entry["id"])}">'
-            f'<h3>{title}</h3><p>{p.t(words["text"])}</p>'
+            f'<h3>{p.t(words["heading"])}</h3>{link}{text}'
             f'<div class="panel work__panel" data-visual><div class="device device--{esc(entry["frame"])}">'
             f'<img src="{p.base}assets/{esc(entry["image"])}" alt="{p.t(words["alt"])}" loading="lazy" decoding="async"></div></div>'
             '</article>')
@@ -358,7 +383,7 @@ def render_preview(p):
     return (
         '<section class="section g2" id="preview" aria-labelledby="preview-h">\n  <div class="wrap">\n'
         '    <div class="group"><div class="grid pv-top">\n'
-        '      <div class="span-7 pv-ask">\n'
+        '      <div class="span-6 pv-ask">\n'
         f'        {head(p, "preview", v["h2"], v["lead"])}\n'
         '        <form class="cx cx-prompt pv-form" data-cx-seed="3" data-preview-form data-js-only novalidate>\n'
         f'          <label class="pv-label" for="pv-input">{p.t(v["label"])}</label>\n'
@@ -380,11 +405,11 @@ def render_preview(p):
         f'<button class="btn btn--secondary" type="button" data-preview-retry>{p.t(v["retry"])}</button></div>\n'
         '        </div>\n'
         '      </div>\n'
-        f'      <div class="span-4 start-9 pv-phone-col"><div class="pv-phone" data-visual aria-hidden="true">{product}</div></div>\n'
+        f'      <div class="span-6 start-7 pv-phone-col"><div class="pv-phone" data-ui="" data-visual aria-hidden="true">{product}</div></div>\n'
         '    </div></div>\n'
         '    <div class="group pv-bottom">\n'
-        f'      <div class="fill pv-result" data-preview-result aria-label="{p.t(v["result_label"])}" role="region">\n'
-        f'        <div class="pv-desk" data-visual>{product}</div>\n'
+        f'      <div class="fill pv-result" data-visual data-preview-result aria-label="{p.t(v["result_label"])}" role="region">\n'
+        f'        <div class="pv-desk">{product}</div>\n'
         '      </div>\n'
         f'      <p class="pv-note">{p.t(v["disclaimer"])}</p>\n'
         '    </div>\n'
@@ -404,7 +429,7 @@ def process_visual(p, i, step):
         body = '<ul class="files">' + "".join(
             f'<li><span>{p.t(name)}</span><span>{exts[k] if k < len(exts) else ""}</span></li>' for k, name in enumerate(v["files"])) + "</ul>"
     label = fill(step["title"], p.c)
-    return (f'<figure class="mo-pc__visual mo-pc__visual--lit"><div class="win" role="img" aria-label="{esc(label)}">'
+    return (f'<figure class="mo-pc__visual mo-pc__visual--lit"><div class="win" data-ui="" role="img" aria-label="{esc(label)}">'
             f'{bar}<div class="win__body" aria-hidden="true">{body}</div></div></figure>')
 
 
@@ -426,9 +451,9 @@ def render_faq(p):
     items = "".join(f'<details open><summary>{p.t(i["q"])}</summary><p>{p.t(i["a"])}</p></details>' for i in q["items"])
     return (
         '<section class="section" id="faq" aria-labelledby="faq-h">\n  <div class="wrap"><div class="grid">\n'
-        f'    <div class="span-4 faq-head"><h2 id="faq-h">{p.t(q["h2"])}</h2>'
+        f'    <div class="span-5 faq-head"><h2 id="faq-h">{p.t(q["h2"])}</h2>'
         f'<p><a class="link" href="#order">{p.t(p.c["nav"]["cta"])}</a></p></div>\n'
-        f'    <div class="faq span-8 start-5">{items}</div>\n'
+        f'    <div class="faq span-6 start-7">{items}</div>\n'
         '  </div></div>\n</section>')
 
 
@@ -457,7 +482,7 @@ def render_order(p):
         '<section class="section g2" id="order" aria-labelledby="order-h">\n  <div class="wrap">\n'
         f'    <div class="group">{head(p, "order", o["h2"], o["lead"])}\n'
         '    <div class="grid order-grid">\n'
-        f'      <form class="span-7 wizard" data-wizard data-js-only novalidate aria-label="{p.t(wz["label"])}">\n'
+        f'      <form class="span-6 wizard" data-wizard data-js-only novalidate aria-label="{p.t(wz["label"])}">\n'
         f'        <fieldset class="wz-set"><legend>{p.t(wz["service_legend"])}</legend><div class="chips">{chips}</div>'
         f'{field_error("wz-service", wz["errors"]["service"], p)}</fieldset>\n'
         f'        <div class="field"><label for="wz-business">{p.t(wz["business_label"])}</label>'
@@ -467,31 +492,32 @@ def render_order(p):
         '<textarea id="wz-description" name="description" rows="2" maxlength="500" required aria-describedby="wz-description-err"></textarea>'
         f'{field_error("wz-description", wz["errors"]["description"], p)}</div>\n'
         f'        <fieldset class="wz-set"><legend>{p.t(wz["when_legend"])}</legend><div class="chips">{when}</div></fieldset>\n'
-        f'        <div class="btn-row wz-send"><button class="btn btn--primary" type="submit" aria-describedby="wz-hint">{p.t(wz["send"])}{ARROW}</button>'
+        f'        <div class="btn-row wz-send"><button class="btn btn--primary" type="submit" aria-describedby="wz-hint">{p.wa_mark()}{p.t(wz["send"])}{ARROW}</button>'
         f'<p class="t-small muted" id="wz-hint">{p.t(wz["hint"])}</p></div>\n'
         '      </form>\n'
-        f'      <p class="span-7 order-nojs" data-nojs>{p.cta("btn btn--primary")}</p>\n'
-        '      <div class="span-4 start-9 order-phone" data-visual aria-hidden="true">\n'
-        '        <div class="phone"><div class="phone__head"><span class="phone__avatar"><span class="mark" data-mark="dots"></span></span>'
+        f'      <p class="span-6 order-nojs" data-nojs>{p.cta("btn btn--primary")}</p>\n'
+        '      <div class="span-6 start-7 order-phone" data-visual aria-hidden="true">\n'
+        '        <div class="phone" data-ui=""><div class="phone__head"><span class="phone__avatar"><span class="mark" data-mark="dots"></span></span>'
         f'<b>{p.t(wz["phone_title"])}</b></div>'
         f'<div class="phone__chat"><p class="bub bub--me" data-wizard-preview>{p.t(wz["phone_empty"])}</p></div></div>\n'
         '      </div>\n'
         '    </div></div>\n'
         '    <div class="group"><div class="grid lead-grid">\n'
-        f'      <div class="span-4 lead-text"><h3>{p.t(fm["h3"])}</h3><p>{p.t(fm["lead"])}</p></div>\n'
-        f'      <form class="span-7 start-6 lead-form" action="mailto:{esc(p.shared["email"])}" method="post" enctype="text/plain" '
+        f'      <div class="span-5 lead-text"><h3>{p.t(fm["h3"])}</h3><p>{p.t(fm["lead"])}</p></div>\n'
+        f'      <form class="span-6 start-7 lead-form" action="mailto:{esc(p.shared["email"])}" method="post" enctype="text/plain" '
         f'data-lead data-endpoint="{esc(endpoint)}" data-sending="{p.t(fm["sending"])}" data-sent="{p.t(fm["sent"])}" '
         f'data-failed="{p.t(fm["failed"])}" novalidate>\n'
-        f'        <div class="field"><label for="lf-name">{p.t(fm["name_label"])}</label>'
+        '        <div class="field-row">'
+        f'<div class="field"><label for="lf-name">{p.t(fm["name_label"])}</label>'
         f'<input id="lf-name" name="name" type="text" autocomplete="name" minlength="{limits["lead_name_min"]}" '
         f'maxlength="{limits["lead_name_max"]}" required aria-describedby="lf-name-err">{field_error("lf-name", fm["errors"]["name"], p)}</div>\n'
         f'        <div class="field"><label for="lf-contact">{p.t(fm["contact_label"])}</label>'
         '<input id="lf-contact" name="contact" type="text" autocomplete="email" inputmode="email" required aria-describedby="lf-contact-err">'
-        f'{field_error("lf-contact", fm["errors"]["contact"], p)}</div>\n'
-        f'        <div class="field field--full"><label for="lf-service">{p.t(fm["service_label"])}</label>'
+        f'{field_error("lf-contact", fm["errors"]["contact"], p)}</div></div>\n'
+        f'        <div class="field"><label for="lf-service">{p.t(fm["service_label"])}</label>'
         f'<select id="lf-service" name="service" required aria-describedby="lf-service-err"><option value="">{p.t(fm["service_choose"])}</option>{options}</select>'
         f'{field_error("lf-service", fm["errors"]["service"], p)}</div>\n'
-        f'        <div class="field field--full"><label for="lf-message">{p.t(fm["message_label"])}</label>'
+        f'        <div class="field"><label for="lf-message">{p.t(fm["message_label"])}</label>'
         f'<textarea id="lf-message" name="message" rows="3" maxlength="{limits["lead_message_max"]}" aria-describedby="lf-message-hint lf-message-err"></textarea>'
         f'<p class="t-small muted" id="lf-message-hint">{message_hint}</p>{field_error("lf-message", fm["errors"]["message"], p)}</div>\n'
         f'        <div class="hp" aria-hidden="true"><label for="lf-website">{p.t(fm["honeypot_label"])}</label>'
@@ -510,7 +536,7 @@ HOME_SECTIONS = (render_hero, render_how, render_services, render_statement, ren
 
 def render_statement_page(p):
     page = p.c["pages"][p.page]
-    parts = [f'<section class="section legal" aria-labelledby="legal-h">\n  <div class="wrap">\n'
+    parts = [f'<section class="section legal" data-screen="free" aria-labelledby="legal-h">\n  <div class="wrap">\n'
              f'    <h1 id="legal-h">{p.t(page["h1"])}</h1>\n    <div class="legal__body">']
     for sec in page["sections"]:
         parts.append(f'      <h2>{p.t(sec["h2"])}</h2>')

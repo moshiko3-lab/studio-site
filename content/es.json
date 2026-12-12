@@ -60,6 +60,7 @@
     "from": "desde {price}",
     "delivery_label": "Entrega",
     "monthly": "+ costo mensual",
+    "order_link": "Pedir este",
     "items": {
       "landing": {
         "name": "Landing page",
@@ -108,23 +109,26 @@
     "lead": "Una persona revisa cada trabajo antes de entregarlo: el texto, los colores, cómo se ve en el celular y los enlaces."
   },
   "work": {
-    "h2": "Proyectos en uso hoy",
+    "h2": "Sitios web y apps en uso hoy",
     "lead": "Dos sitios web en línea, y el sistema de gestión de una escuela de surf.",
     "items": {
       "romy": {
         "title": "romyhovav.com",
-        "text": "Sitio web para un estudio de cejas y pestañas.",
+        "heading": "Sitio web para un estudio de cejas y pestañas",
+        "text": "",
         "short": "Un estudio de cejas y pestañas",
         "alt": "Captura del sitio romyhovav.com en un celular"
       },
       "shokogi": {
         "title": "shokogi.com",
-        "text": "Sitio web para una escuela de surf en Playa Venao, Panamá: clases, campamentos, foil y alquiler de tablas.",
+        "heading": "Sitio web para una escuela de surf en Panamá",
+        "text": "Clases, campamentos, foil y alquiler de tablas en Playa Venao.",
         "short": "Una escuela de surf en Playa Venao, Panamá",
         "alt": "Captura del sitio shokogi.com en una laptop"
       },
       "manager": {
         "title": "El sistema de gestión de SHOKOGI",
+        "heading": "Sistema de reservas y ventas para la escuela de surf",
         "text": "Caja, tablero de clases, alquileres y tabla de mareas. Un sistema interno, mostrado con datos de demostración.",
         "short": "Caja, clases, alquileres y mareas",
         "alt": "Captura del sistema de gestión de SHOKOGI, con el tablero de clases y la caja"
@@ -161,10 +165,10 @@
     "nojs": "La vista previa necesita JavaScript. Puede enviarnos el pedido directamente por WhatsApp."
   },
   "process": {
-    "h2": "Del pedido a los archivos",
+    "h2": "Tres pasos del pedido a los archivos",
     "steps": [
       {
-        "title": "Envíe un pedido por WhatsApp",
+        "title": "Pida por WhatsApp en pocas líneas",
         "text": "Escriba a qué se dedica el negocio y qué necesita. Si hizo una vista previa aquí en el sitio, va con el pedido.",
         "visual": {
           "label": "WhatsApp",
@@ -173,7 +177,7 @@
         }
       },
       {
-        "title": "Reciba el borrador y comente",
+        "title": "Un borrador y 2 rondas de cambios",
         "text": "Una landing page está lista para revisar en {days:landing}. Dos rondas de cambios están incluidas en el precio.",
         "visual": {
           "label": "Borrador 1",
@@ -181,7 +185,7 @@
         }
       },
       {
-        "title": "Reciba todos los archivos",
+        "title": "Todos los archivos en la entrega",
         "text": "Con el pago completo, los archivos son suyos, incluidos los archivos fuente. 50% al empezar y 50% en la entrega.",
         "visual": {
           "label": "Entrega",
