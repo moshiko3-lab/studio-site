@@ -5,9 +5,10 @@
   "scripts": {
     "build": "python3 build.py",
     "test:unit": "python3 -m unittest discover -s tests/build -v",
+    "test:js": "node --test tests/preview/*.test.mjs",
     "test:e2e": "playwright test --trace off",
     "test:fn": "deno test -A supabase/functions",
-    "test": "npm run test:unit && npm run test:e2e && npm run test:fn"
+    "test": "npm run test:unit && npm run test:js && npm run test:e2e && npm run test:fn"
   },
   "devDependencies": {
     "@playwright/test": "1.63.0",

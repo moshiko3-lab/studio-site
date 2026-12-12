@@ -132,3 +132,192 @@ export function renderPreview(data, mount, opts = {}) {
   mount.dataset.type = safe.type;
   return safe;
 }
+
+// ---------------------------------------------------------------- the basic preview
+
+// Words are compared folded: lower case, no accents or niqqud, no apostrophes or geresh, Hebrew final
+// letters as their plain forms. A Hebrew word may carry up to two of the prefixes ו ה ב ל מ ש כ.
+const FINALS = { 'ך': 'כ', 'ם': 'מ', 'ן': 'נ', 'ף': 'פ', 'ץ': 'צ' };
+const PREFIXES = 'והבלמשכ';
+const HEBREW = /[א-ת]/;
+
+export function fold(text) {
+  return String(text).normalize('NFD')
+    .replace(/[̀-֑ͯ-ׇֽֿׁׂׅׄ]/g, '')
+    .replace(/['’`׳״"״]/g, '')
+    .toLowerCase()
+    .replace(/[ךםןףץ]/g, ch => FINALS[ch]);
+}
+
+export const tokens = text => fold(text).split(/[^\p{L}\p{N}]+/u).filter(Boolean);
+
+function variants(token) {
+  const out = [token];
+  if (HEBREW.test(token)) {
+    for (let i = 0; i < 2 && PREFIXES.includes(token[i]) && token.length - i > 2; i++) out.push(token.slice(i + 1));
+  }
+  return out;
+}
+
+const SUFFIXES = ['s', 'es', 'ימ', 'ות'];   // ים and ות, folded
+
+function wordMatches(token, kw) {
+  return variants(token).some(t => t === kw ||
+    SUFFIXES.some(s => t === kw + s) ||
+    (/[הת]$/.test(kw) && t === kw.slice(0, -1) + 'ות') ||   // מצגת → מצגות, אפליקציה → אפליקציות
+    (kw.length >= 5 && !HEBREW.test(kw) && t.startsWith(kw)));
+}
+
+/** Each entry: [value, words...]; a word with a space is a phrase of consecutive words. */
+function compile(table) {
+  return table.flatMap(([value, ...words]) => words.map(w => ({ value, parts: tokens(w) })));
+}
+
+/** Every match in the text, earliest first; at one place the longer phrase, then the table's order. */
+function matches(toks, entries) {
+  const found = [];
+  entries.forEach((e, order) => {
+    for (let i = 0; i + e.parts.length <= toks.length; i++) {
+      if (e.parts.every((p, j) => wordMatches(toks[i + j], p))) found.push({ i, len: e.parts.length, order, value: e.value });
+    }
+  });
+  found.sort((x, y) => x.i - y.i || y.len - x.len || x.order - y.order);
+  // a word inside a longer phrase is part of it ("web" in "sitio web"), not a match of its own
+  return found.filter((m, k) => !found.some((n, j) => j < k && n.i <= m.i && m.i + m.len <= n.i + n.len));
+}
+
+const firstMatch = (toks, entries) => matches(toks, entries)[0]?.value;
+
+const TYPE_WORDS = compile([
+  ['landing', 'landing page', 'landing', 'one pager', 'דף נחיתה', 'דפי נחיתה', 'עמוד נחיתה', 'עמודי נחיתה', 'נחיתה',
+    'pagina de aterrizaje', 'landing page'],
+  ['deck', 'deck', 'presentation', 'slides', 'slide', 'pitch', 'powerpoint', 'keynote', 'מצגת', 'שקופיות', 'פיץ',
+    'presentacion', 'diapositivas'],
+  ['flyer', 'flyer', 'poster', 'leaflet', 'brochure', 'פלייר', 'עלון', 'פוסטר', 'ברושור', 'מודעה',
+    'volante', 'folleto', 'cartel', 'afiche'],
+  ['social', 'post', 'instagram', 'facebook', 'tiktok', 'story', 'stories', 'social media', 'פוסט', 'אינסטגרם', 'פייסבוק',
+    'טיקטוק', 'סטורי', 'סושיאל', 'רשתות חברתיות', 'ניהול רשתות', 'רשתות', 'publicacion', 'redes sociales', 'redes'],
+  ['automation', 'automat', 'workflow', 'zapier', 'bot', 'chatbot', 'reminder', 'reminders', 'אוטומציה', 'אוטומטי', 'אוטומטית',
+    'בוט', 'צאטבוט', 'תזכורת', 'תזכורות', 'flujo', 'recordatorio'],
+  ['app', 'web app', 'app', 'application', 'dashboard', 'crm', 'system', 'portal', 'אפליקציה', 'אפליקציית', 'מערכת',
+    'דשבורד', 'ניהול',
+    'aplicacion', 'sistema', 'panel', 'gestion'],
+  ['website', 'website', 'web site', 'site', 'web', 'online store', 'online shop', 'ecommerce', 'e commerce', 'אתר',
+    'חנות אינטרנטית', 'חנות אונליין', 'חנות וירטואלית', 'sitio web', 'sitio', 'pagina web', 'tienda online',
+    'tienda en linea', 'tienda virtual'],
+]);
+
+const ICON_WORDS = compile([
+  ['coffee', 'coffee', 'cafe', 'coffee shop', 'קפה', 'בית קפה', 'cafeteria'],
+  ['croissant', 'bakery', 'bread', 'croissant', 'מאפייה', 'מאפיה', 'לחם', 'panaderia'],
+  ['cake-slice', 'cake', 'pastry', 'patisserie', 'cupcake', 'עוגה', 'עוגות', 'קונדיטוריה', 'pasteleria', 'pastel', 'torta'],
+  ['pizza', 'pizza', 'pizzeria', 'פיצה', 'פיצריה'],
+  ['chef-hat', 'chef', 'שף', 'cocinero'],
+  ['utensils', 'restaurant', 'food', 'catering', 'מסעדה', 'אוכל', 'קייטרינג', 'restaurante', 'comida'],
+  ['wine', 'wine', 'winery', 'bar', 'pub', 'יין', 'יקב', 'פאב', 'vino', 'bodega'],
+  ['dumbbell', 'gym', 'fitness', 'crossfit', 'personal trainer', 'trainer', 'חדר כושר', 'כושר', 'מאמן', 'מאמנת',
+    'gimnasio', 'entrenador', 'entrenadora'],
+  ['activity', 'pilates', 'yoga', 'פילאטיס', 'יוגה'],
+  ['scissors', 'barber', 'hair', 'haircut', 'hairdresser', 'salon', 'מספרה', 'peluqueria', 'barberia'],
+  ['sparkles', 'beauty', 'cosmetics', 'nails', 'makeup', 'spa', 'יופי', 'קוסמטיקה', 'קוסמטיקאית', 'ציפורניים', 'איפור',
+    'belleza', 'estetica', 'unas', 'maquillaje'],
+  ['stethoscope', 'clinic', 'doctor', 'dentist', 'dental', 'מרפאה', 'רופא', 'רופאה', 'שיניים', 'clinica', 'medico',
+    'dentista'],
+  ['heart-pulse', 'health', 'therapy', 'therapist', 'physio', 'physiotherapy', 'wellness', 'בריאות', 'טיפול', 'מטפלת',
+    'מטפל', 'פיזיותרפיה', 'salud', 'terapia', 'fisioterapia'],
+  ['home', 'real estate', 'realtor', 'apartments', 'apartment', 'נדלן', 'דירות', 'דירה', 'inmobiliaria', 'departamentos'],
+  ['car', 'car', 'cars', 'garage', 'driving school', 'רכב', 'רכבים', 'מוסך', 'נהיגה', 'coche', 'autos'],
+  ['wrench', 'plumber', 'plumbing', 'repair', 'repairs', 'handyman', 'mechanic', 'אינסטלטור', 'תיקונים', 'fontanero',
+    'plomero', 'reparaciones'],
+  ['hammer', 'construction', 'renovation', 'renovations', 'carpenter', 'שיפוצים', 'שיפוץ', 'בנייה', 'נגר', 'נגרייה',
+    'construccion', 'reformas', 'carpintero'],
+  ['graduation-cap', 'school', 'course', 'courses', 'tutor', 'tutoring', 'lessons', 'academy', 'בית ספר', 'קורס',
+    'קורסים', 'שיעורים', 'שיעורי', 'מורה', 'escuela', 'cursos', 'curso', 'clases', 'academia'],
+  ['camera', 'photographer', 'photography', 'photo', 'צלם', 'צלמת', 'צילום', 'fotografo', 'fotografa', 'fotografia'],
+  ['waves', 'surf', 'surfing', 'swimming', 'pool', 'beach', 'גלישה', 'שחייה', 'בריכה', 'חוף', 'natacion', 'playa'],
+  ['music', 'music', 'band', 'dj', 'singer', 'concert', 'מוזיקה', 'להקה', 'זמר', 'זמרת', 'הופעה', 'musica', 'banda', 'cantante',
+    'concierto'],
+  ['dog', 'dog', 'dogs', 'pet', 'pets', 'vet', 'veterinary', 'כלב', 'כלבים', 'חיות', 'וטרינר', 'perro', 'perros',
+    'mascotas', 'veterinario', 'veterinaria'],
+  ['baby', 'baby', 'kids', 'children', 'kindergarten', 'daycare', 'תינוק', 'תינוקות', 'ילדים', 'גן ילדים', 'bebe',
+    'ninos', 'guarderia'],
+  ['flower-2', 'florist', 'flowers', 'flower', 'פרחים', 'flores', 'floristeria'],
+  ['leaf', 'garden', 'gardening', 'plants', 'גינון', 'גינה', 'צמחים', 'jardin', 'jardineria', 'plantas'],
+  ['shirt', 'fashion', 'clothing', 'clothes', 'אופנה', 'בגדים', 'moda', 'ropa'],
+  ['briefcase', 'lawyer', 'law firm', 'accountant', 'consulting', 'consultant', 'עורך דין', 'עורכת דין', 'עורכי דין', 'רואה חשבון',
+    'ייעוץ', 'יועץ', 'abogado', 'abogada', 'contador', 'consultoria'],
+  ['plane', 'travel', 'tours', 'tourism', 'נסיעות', 'טיולים', 'תיירות', 'viajes', 'turismo'],
+  ['sofa', 'furniture', 'interior design', 'רהיטים', 'עיצוב פנים', 'muebles'],
+  ['paintbrush', 'art', 'artist', 'painter', 'gallery', 'ceramics', 'pottery', 'אמנות', 'ציור', 'צייר', 'ציירת', 'גלריה',
+    'קרמיקה', 'arte', 'pintor', 'pintora', 'galeria', 'ceramica'],
+  ['laptop', 'software', 'tech', 'startup', 'saas', 'תוכנה', 'הייטק', 'סטארטאפ', 'tecnologia'],
+  ['truck', 'moving', 'movers', 'delivery', 'logistics', 'הובלות', 'הובלה', 'משלוחים', 'mudanzas', 'envios', 'logistica'],
+]);
+// a shop says less about the business than what it sells: it counts only when nothing else matched
+const SHOP_WORDS = compile([['shopping-bag', 'shop', 'store', 'boutique', 'חנות', 'בוטיק', 'tienda']]);
+
+const ES_WORDS = new Set(tokens('de la el los las para mi mis una un con que y en por del al es su sus nuestro nuestra ' +
+  'quiero necesito busco tienda negocio pagina sitio clinica panaderia'));
+const EN_WORDS = new Set(tokens('the an for my our and with of to in is i need want we shop business website page ' +
+  'store clinic bakery looking'));
+
+/** he when Hebrew words are at least as many as Latin ones; Spanish or English by accents and common words. */
+export function detectLang(text, pageLang = 'en') {
+  const words = String(text).split(/[^\p{L}]+/u).filter(Boolean);
+  const he = words.filter(w => HEBREW.test(w)).length;
+  const latin = words.filter(w => /[a-zA-ZÀ-ɏ]/.test(w)).length;
+  if (he && he >= latin) return 'he';
+  if (!latin) return pick(pageLang, LANGS, DEFAULTS.lang);
+  // ñ ¿ ¡ are Spanish only; an accented vowel also comes in English loanwords (café)
+  let es = (String(text).match(/[ñ¿¡]/gi) || []).length * 2 + (String(text).match(/[áéíóúü]/gi) || []).length;
+  let en = 0;
+  for (const t of tokens(text)) { if (ES_WORDS.has(t)) es++; if (EN_WORDS.has(t)) en++; }
+  if (es > en) return 'es';
+  if (en > es) return 'en';
+  return pageLang === 'es' || pageLang === 'en' ? pageLang : (pageLang === 'he' ? 'he' : DEFAULTS.lang);
+}
+
+// what the visitor already has is not what they ask for: "I have a website and need a bot" asks for the bot
+const HAVE = new Set(tokens('have has had already יש כבר tengo tenemos ya'));
+
+/** The product asked for: the earliest type word that does not follow "I have" by two words or less. */
+export function detectType(text) {
+  const toks = tokens(text);
+  const found = matches(toks, TYPE_WORDS);
+  const owned = m => toks.slice(Math.max(0, m.i - 2), m.i).some(t => HAVE.has(t));
+  return (found.find(m => !owned(m)) || found[0])?.value || DEFAULTS.type;
+}
+export const detectIcon = text => firstMatch(tokens(text), ICON_WORDS) || firstMatch(tokens(text), SHOP_WORDS) || DEFAULTS.icon;
+
+/** FNV-1a, 32 bits: the same text always gets the same colours. */
+export function hash(text) {
+  let h = 0x811c9dc5;
+  for (const ch of fold(text)) { h ^= ch.codePointAt(0); h = Math.imul(h, 0x01000193) >>> 0; }
+  return h >>> 0;
+}
+
+/**
+ * A preview from the visitor's own words, made in the browser: the type and the business's icon by
+ * keywords in three languages, colours by a hash of the text, the type's own words in the visitor's
+ * language, and their text as the subtitle. `opts`: { basic, basicIcons }.
+ */
+export function basicPreview(text, pageLang, opts = {}) {
+  const lang = detectLang(text, pageLang);
+  const type = detectType(text);
+  const h = hash(text);
+  const basic = opts.basic?.[lang] || {};
+  const base = basic.types?.[type] || {};
+  const icons = opts.basicIcons?.[type] || [];
+  const icon = detectIcon(text);
+  return {
+    type, lang, icon,
+    palette: PALETTES[h % PALETTES.length],
+    fonts: FONTS[(h >>> 3) % FONTS.length],
+    business: basic.business || '',
+    headline: base.headline || '',
+    sub: clip(text, LIMITS.sub),
+    cta: base.cta || '',
+    badge: base.badge || '',
+    items: (base.items || []).map((item, i) => ({ ...item, icon: icons[i] || icon })),
+  };
+}
