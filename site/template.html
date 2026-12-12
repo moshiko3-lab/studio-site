@@ -2,7 +2,7 @@
 <html lang="{{lang}}" dir="{{dir}}" data-type="software" data-radius="soft" data-ground="sage" data-buttons="solid" data-motion>
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="color-scheme" content="light">
 <meta name="theme-color" content="#ffffff">
 <title>{{title}}</title>
@@ -20,20 +20,42 @@
 <meta property="og:image" content="{{og_image}}">
 <meta property="og:image:alt" content="{{og_alt}}">
 <meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="{{base}}assets/favicon.svg" type="image/svg+xml">
+<link rel="preload" href="{{base}}assets/fonts/{{display_font}}" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="{{base}}assets/fonts/fonts.css">
+<!-- the kit (taste-skill 2.5.1, unchanged), in its own order -->
 <link rel="stylesheet" href="{{base}}assets/kit/system.css">
+<link rel="stylesheet" href="{{base}}assets/kit/ui/cards.css">
+<link rel="stylesheet" href="{{base}}assets/kit/motion/motion.css">
+<link rel="stylesheet" href="{{base}}assets/kit/backgrounds/backgrounds.css">
 <link rel="stylesheet" href="{{base}}assets/kit/layout/layout.css">
+<link rel="stylesheet" href="{{base}}assets/kit/icons/icon.css">
+<!-- the brand (Paper & Ink, start.mjs brand) and the fonts the owner approved -->
+<link rel="stylesheet" href="{{base}}assets/brand.css">
+<link rel="stylesheet" href="{{base}}assets/kit/components/base.css">
+<script>document.documentElement.classList.add('m-enter');setTimeout(()=>document.documentElement.classList.add('m-enter-done'),700)</script>
+<script src="{{base}}assets/kit/backgrounds/backgrounds.js"></script>
+<!--@head_home-->
 <!--@rtl_css-->
+<link rel="stylesheet" href="{{base}}assets/products.css">
+<link rel="stylesheet" href="{{base}}assets/styles.css">
 <!--@ld-->
 </head>
 <body>
-<a class="skip" href="#main">{{skip}}</a>
+<!-- type: software (an AI design studio with a live AI preview on the page)
+     deal: hero split, nav nav-cards (panel: the three portfolio screens), close close-type, footer footer-statement,
+           rhythm space, buttons solid, mark dots, ground sage
+     moments: pinned-chapters (#process), liquid-type (#statement)
+     scene: product-assembles-into-its-action (#how); effect: fx-prompt with edge-glow (#preview) -->
 <!--@nav-->
-<main id="main">
+<main id="top">
 <!--@main-->
 </main>
 <!--@footer-->
 <!--@data-->
 <script type="module" src="{{base}}assets/kit/system.js"></script>
+<script type="module" src="{{base}}assets/kit/motion/motion.js"></script>
+<script type="module" src="{{base}}assets/kit/layout/layout.js"></script>
+<!--@scripts-->
 </body>
 </html>

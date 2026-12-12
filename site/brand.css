@@ -1,0 +1,17 @@
+/* Paper & Ink, the owner's approved direction, as start.mjs brand prints it:
+   start.mjs brand --page software --bg #ffffff --ink #111111 --accent #1f3cff --muted #555555 --radius soft
+   The fonts are the approved Frank Ruhl Libre 900 and Heebo 400-600 (waiver: the skill's type library has no
+   Hebrew faces). Linked after the kit's stylesheets, before components/base.css, as the starter orders it. */
+:root {
+  --p-bg: #ffffff; --p-surface: #f1f1f1; --p-ink: #111111; --p-muted: #555555;
+  --p-accent: #1f3cff; --p-accent-ink: #ffffff; --p-action: #1f3cff; --p-action-ink: #ffffff;
+  --p-inv-bg: #111111; --p-inv-surface: #1e1e1e; --p-inv-ink: #ffffff; --p-inv-muted: #9a9a9a;
+  --p-inv-accent: #ffffff; --p-inv-accent-ink: #111111; --p-inv-action: #ffffff; --p-inv-action-ink: #111111;
+  --font-display: "Frank Ruhl Libre", "Times New Roman", serif;
+  --font-text: "Heebo", system-ui, sans-serif;
+  --font-mono: ui-monospace, "SFMono-Regular", Menlo, Consolas, monospace;
+  --display-weight: 900;
+  --display-tracking: -0.01em;
+  --display-tracking-xl: -0.015em;
+  --ly-scale: 0.98;
+}

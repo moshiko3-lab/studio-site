@@ -1,0 +1,653 @@
+"""Markup: every page's sections, built from one language's content and the kit's classes.
+
+Each section follows its recipe in the taste-skill section library (sections-library.md) and the kit's
+system.css: main > section, one .wrap, its h2 first, --h: 1 or 2. Text goes through Page.t(), which
+fills the build tokens and escapes for HTML; nothing from content is written raw.
+"""
+import html
+import json
+import pathlib
+import re
+import urllib.parse
+
+from content import BuildError, fill, filled, format_price
+
+PAGES = ("home", "accessibility", "privacy")
+FONT_PRELOAD = {"he": "frank-ruhl-libre-hebrew.woff2"}
+FONT_PRELOAD_DEFAULT = "frank-ruhl-libre-latin.woff2"
+
+
+# ---------------------------------------------------------------- addresses
+
+def page_path(lang, page, default):
+    """The page's folder under the site root: "", "en/", "accessibility/", "es/privacy/"."""
+    prefix = "" if lang == default else f"{lang}/"
+    return prefix if page == "home" else f"{prefix}{page}/"
+
+
+def relative(from_path, to_path):
+    """A link from one page folder to another, relative: "./", "../", "../es/"."""
+    if from_path == to_path:
+        return "./"
+    up = "../" * from_path.count("/")
+    return (up + to_path) or "./"
+
+
+def whatsapp_link(number, text):
+    return f"https://wa.me/{number}?text={urllib.parse.quote(text)}"
+
+
+def esc(value):
+    return html.escape(str(value), quote=True)
+
+
+ARROW = ('<svg class="m-arrow" viewBox="0 0 12 12" aria-hidden="true"><path class="m-arrow__stem" d="M1 6h8"/>'
+         '<path class="m-arrow__head" d="M4.5 2.5 8 6l-3.5 3.5"/></svg>')
+CHEV = ('<svg class="chev" viewBox="0 0 12 12" aria-hidden="true"><path d="M3 4.5l3 3 3-3" fill="none" stroke="currentColor"'
+        ' stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>')
+CHECK = ('<svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8.5 6.5 12 13 4.5" fill="none" stroke="currentColor"'
+         ' stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>')
+SEND = ('<svg viewBox="0 0 16 16" width="16" height="16" aria-hidden="true"><path d="M8 13V3.5M3.5 8 8 3.5 12.5 8" fill="none"'
+        ' stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>')
+
+
+# ---------------------------------------------------------------- products (site/products/*.html)
+
+SLOT = re.compile(r'(<([a-z0-9]+)\b[^>]*?\bdata-slot="([a-z_]+)"[^>]*>)(</\2>)')
+EACH = re.compile(r'<template data-each="items">(.*?)</template>', re.S)
+ICON = re.compile(r'<use data-icon="icon"></use>')
+PRODUCT_TYPES = ("landing", "website", "flyer", "social", "deck", "app", "automation", "chat")
+
+
+class Products:
+    """The product templates, filled the way site/products/README.md says (preview.js fills the same ones)."""
+
+    def __init__(self, site_dir):
+        folder = pathlib.Path(site_dir) / "products"
+        self.templates = {t: (folder / f"{t}.html").read_text(encoding="utf-8").strip() for t in PRODUCT_TYPES}
+
+    def render(self, p, demo_id):
+        look = p.shared["demos"][demo_id]
+        words = filled(p.c["demos"][demo_id], p.c)
+        href = f"{p.base}assets/icons.svg"
+        icons = look.get("item_icons", [])
+
+        def slots(text, values):
+            return SLOT.sub(lambda m: m.group(1) + esc(values.get(m.group(3), "")) + m.group(4), text)
+
+        def icon(text, name):
+            return ICON.sub(f'<use data-icon="icon" href="{href}#i-{esc(name)}"></use>', text)
+
+        def each(m):
+            return "".join(slots(icon(m.group(1), icons[i] if i < len(icons) else look["icon"]), item)
+                           for i, item in enumerate(words.get("items", [])))
+
+        out = EACH.sub(each, self.templates[look["type"]])
+        out = slots(icon(out, look["icon"]), words)
+        attrs = (f'data-palette="{esc(look["palette"])}" data-fonts="{esc(look["fonts"])}" role="img" '
+                 f'aria-label="{esc(words["brief"])}"')
+        return out.replace("data-look", attrs, 1)
+
+
+# ---------------------------------------------------------------- the page being built
+
+class Page:
+    """One page: its language content, its folder, and the helpers that need them."""
+
+    def __init__(self, c, page, site_url, functions_url, products):
+        self.c, self.page = c, page
+        self.shared = c["_shared"]
+        self.lang = c["_lang"]
+        self.default = self.shared["default_language"]
+        self.path = page_path(self.lang, page, self.default)
+        self.base = "../" * self.path.count("/")
+        self.site_url = site_url
+        self.functions_url = functions_url
+        self.products = products
+        self.home = page == "home"
+
+    def t(self, text):
+        """Fill the build tokens, then escape for HTML."""
+        return esc(fill(text, self.c))
+
+    def url(self, lang=None, page=None):
+        return self.site_url + page_path(lang or self.lang, page or self.page, self.default)
+
+    def link(self, lang=None, page=None):
+        return relative(self.path, page_path(lang or self.lang, page or self.page, self.default))
+
+    def anchor(self, name):
+        return f"#{name}" if self.home else f"{self.link(page='home')}#{name}"
+
+    def wa(self, text=None):
+        return esc(whatsapp_link(self.shared["whatsapp"], fill(text or self.c["wa"]["generic"], self.c)))
+
+    def price(self, key):
+        return format_price(self.c["_prices"][key])
+
+    def product(self, demo_id):
+        return self.products.render(self, demo_id)
+
+    def cta(self, cls="btn btn--primary", arrow=True):
+        return f'<a class="{cls}" href="{self.wa()}">{self.t(self.c["nav"]["cta"])}{ARROW if arrow else ""}</a>'
+
+
+# ---------------------------------------------------------------- shell: nav and footer
+
+NAV_ITEMS = ("how", "services", "work", "preview", "faq", "order")
+
+
+def lang_links(p, names, cls):
+    out = []
+    for lang in p.shared["languages"]:
+        current = ' aria-current="true"' if lang == p.lang else ""
+        label = esc(p.shared["language_names"][lang])
+        text = label if names else esc(p.shared["language_codes"][lang])
+        aria = "" if names else f' aria-label="{label}"'
+        out.append(f'<a href="{p.link(lang=lang)}" hreflang="{lang}" lang="{lang}"{aria}{current}>{text}</a>')
+    return f'<nav class="{cls}" aria-label="{p.t(p.c["a11y"]["lang_switch"])}">{"".join(out)}</nav>'
+
+
+def logo(p):
+    href = "#top" if p.home else p.link(page="home")
+    return (f'<a class="nav__logo" href="{href}" aria-label="{p.t(p.c["a11y"]["home"])}">'
+            f'<span class="mark" data-mark="dots" aria-hidden="true"></span>{esc(p.shared["brand"])}</a>')
+
+
+def work_menu(p):
+    cards = []
+    for entry in p.shared["work"]:
+        words = p.c["work"]["items"][entry["id"]]
+        cards.append(
+            f'<a class="menu-card span-4" href="{p.anchor("work-" + entry["id"])}">'
+            f'<div class="panel"><img class="frame__img" src="{p.base}assets/{esc(entry["image"])}" alt="" loading="lazy" decoding="async"></div>'
+            f'<span class="t-card">{p.t(words["title"])}</span><span class="t-small muted">{p.t(words["short"])}</span></a>')
+    return f'<div class="nav__menu"><div class="wrap grid">{"".join(cards)}</div></div>'
+
+
+def render_nav(p):
+    n = p.c["nav"]
+    items = []
+    for key in NAV_ITEMS:
+        if key == "work":
+            items.append(f'<div class="nav__item"><a class="nav__link" href="{p.anchor(key)}">{p.t(n[key])} {CHEV}</a>{work_menu(p)}</div>')
+        else:
+            items.append(f'<div class="nav__item"><a class="nav__link" href="{p.anchor(key)}">{p.t(n[key])}</a></div>')
+    return (
+        '<header class="nav">\n  <div class="wrap nav__bar">\n'
+        f'    <a class="skip-link" href="#top">{p.t(p.c["a11y"]["skip"])}</a>\n'
+        f'    {logo(p)}\n'
+        f'    <nav class="nav__links" aria-label="{p.t(p.c["footer"]["site"])}">{"".join(items)}</nav>\n'
+        f'    <div class="nav__actions">{lang_links(p, False, "lang")}{p.cta(arrow=False)}</div>\n'
+        f'    <button class="nav__toggle" type="button" aria-expanded="false" aria-label="{p.t(p.c["a11y"]["menu_open"])}">'
+        '<svg width="18" height="18" viewBox="0 0 18 18" aria-hidden="true"><path d="M2 5h14M2 13h14" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg></button>\n'
+        '  </div>\n</header>')
+
+
+def render_footer(p):
+    f, n = p.c["footer"], p.c["nav"]
+    close = ""
+    if p.home:
+        cl = p.c["close"]
+        close = (
+            '    <div class="closing__cta close--type">\n'
+            f'      <div class="section-head"><h2 id="close-h">{p.t(cl["h2"])}</h2><p>{p.t(cl["lead"])}</p></div>\n'
+            f'      {p.cta("btn btn--primary btn--xl btn--wide")}\n'
+            '    </div>\n')
+    site_links = "".join(f'<li><a href="{p.anchor(k)}">{p.t(n[k])}</a></li>' for k in NAV_ITEMS)
+    info_links = (
+        f'<li><a href="mailto:{esc(p.shared["email"])}">{p.t(f["email"])}</a></li>'
+        f'<li><a href="{p.link(page="accessibility")}">{p.t(f["accessibility"])}</a></li>'
+        f'<li><a href="{p.link(page="privacy")}">{p.t(f["privacy"])}</a></li>')
+    labelled = ' aria-labelledby="close-h"' if p.home else f' aria-label="{p.t(f["nav_label"])}"'
+    return (
+        f'<footer class="footer closing footer--statement" id="contact"{labelled}>\n  <div class="wrap">\n' + close +
+        '    <div class="closing__links">\n      <div class="grid">\n'
+        f'        <div class="span-4 stack-4">{logo(p)}<p class="footer__lede">{p.t(f["line"])}</p></div>\n'
+        f'        <div class="span-3 start-7 footer__col"><h3>{p.t(f["site"])}</h3><ul>{site_links}</ul></div>\n'
+        f'        <div class="span-3 footer__col"><h3>{p.t(f["info"])}</h3><ul>{info_links}</ul></div>\n'
+        '      </div>\n'
+        f'      <div class="footer__legal"><span>{p.t(f["rights"])}</span>{lang_links(p, True, "lang lang--names")}</div>\n'
+        '    </div>\n  </div>\n</footer>')
+
+
+# ---------------------------------------------------------------- home sections
+
+def head(p, sid, h2, lead=None, cls="section-head"):
+    lead_html = f'<p class="t-lead measure">{p.t(lead)}</p>' if lead else ""
+    return f'<div class="{cls}"><h2 id="{sid}-h">{p.t(h2)}</h2>{lead_html}</div>'
+
+
+def render_hero(p):
+    h = p.c["hero"]
+    demo = p.shared["hero_cycle"][0]
+    brief = fill(p.c["demos"][demo]["brief"], p.c)
+    return (
+        '<section class="hero hero--split" data-enter aria-labelledby="hero-h">\n'
+        '  <div class="wrap"><div class="hero-text grid hero__grid">\n'
+        # span-6, not the kit's span-5: Frank Ruhl Libre 900 sets wide, and at span-5 a 49-character h1 (the
+        # hero's maxChars) takes four lines in English and Spanish; at span-6 it takes three in all three languages
+        '    <div class="hero__text span-6">\n'
+        f'      <p class="hero__kicker"><span class="dot" aria-hidden="true"></span>{p.t(h["fact"])}</p>\n'
+        f'      <h1 id="hero-h">{p.t(h["h1"])}</h1>\n'
+        f'      <p class="hero__lead">{p.t(h["sub"])}</p>\n'
+        f'      <div class="btn-row">{p.cta()}<a class="btn btn--secondary" href="#preview">{p.t(h["cta_secondary"])}</a></div>\n'
+        '    </div>\n'
+        '    <div class="hero__media hero__media--ui span-6 start-7" data-visual data-hero-stage>\n'
+        f'      <p class="sr-only">{p.t(h["sr_cycle"])}</p>\n'
+        f'      <div class="hero-ask" aria-hidden="true"><span class="hero-ask__label">{p.t(h["window_label"])}</span>'
+        f'<span class="hero-ask__text" data-hero-brief>{esc(brief)}</span></div>\n'
+        f'      <div class="hero-product" data-hero-product>{p.product(demo)}</div>\n'
+        '    </div>\n'
+        '  </div></div>\n'
+        '</section>')
+
+
+def render_how(p):
+    w = p.c["how"]
+    s = w["screen"]
+    demo = p.shared["scene_demo"]
+    look = p.shared["demos"][demo]
+    brief = fill(p.c["demos"][demo]["brief"], p.c)
+    steps = "".join(f"<li>{p.t(x)}</li>" for x in w["steps"])
+    picked = ' class="is-picked"'
+    types = "".join(
+        f'<span{picked if t == look["type"] else ""}>{p.t(p.c["types"][t])}</span>'
+        for t in ("landing", "flyer", "deck", "app"))
+    return (
+        '<section class="sc" id="how" data-big-scene="product-assembles-into-its-action" data-big-scene-opts=\'{"hold":1}\' '
+        'style="--h: 1" aria-labelledby="how-h">\n'
+        '  <div class="sc__stage">\n'
+        '    <div class="pa__copy">\n'
+        f'      <h2 id="how-h">{p.t(w["h2"])}</h2>\n'
+        f'      <ol class="pa__steps">{steps}</ol>\n'
+        f'      <p class="pa__close">{p.t(w["close"])}</p>\n'
+        '    </div>\n'
+        '    <div class="pa__screen" data-ui>\n'
+        f'      <div class="pa__row rq-head"><span>{p.t(s["title"])}</span><span class="rq-tag">{p.t(s["tab"])}</span></div>\n'
+        f'      <div class="pa__row"><div class="rq-field">{esc(brief)}</div></div>\n'
+        f'      <div class="pa__row" data-at="2"><div class="rq-types">{types}</div></div>\n'
+        f'      <div class="pa__row" data-at="3"><div class="rq-look pd" data-palette="{esc(look["palette"])}" data-fonts="{esc(look["fonts"])}">'
+        f'<i class="rq-sw rq-sw--bg"></i><i class="rq-sw rq-sw--accent"></i><i class="rq-sw rq-sw--ink"></i>'
+        f'<em>{p.t(s["font_sample"])}</em></div></div>\n'
+        f'      <div class="pa__row rq-draft" data-at="4">{p.product(demo)}</div>\n'
+        f'      <div class="pa__row pa__row--action"><a href="#order" data-at="5" data-action>{p.t(s["action"])}</a> '
+        f'<span class="rq-state" data-at="5">{CHECK}{p.t(s["state"])}</span></div>\n'
+        '    </div>\n'
+        '  </div>\n'
+        '</section>')
+
+
+SERVICE_DEMO = {k: f"svc_{k}" for k in ("landing", "website", "flyer", "posts10", "deck", "app", "automation", "bot")}
+
+
+def render_services(p):
+    s = p.c["services"]
+    cards = []
+    for key in p.shared["services_order"]:
+        item = s["items"][key]
+        demo = SERVICE_DEMO[key]
+        price = p.t(s["from"]).replace("{price}", esc(p.price(key)))
+        if key == "bot":
+            price += f' <span class="svc__monthly">{p.t(s["monthly"])}</span>'
+        cards.append(
+            f'<article class="card card--row span-3 m-nolift svc" id="svc-{key}">'
+            f'<div class="svc__text"><h3>{p.t(item["name"])}</h3><p>{p.t(item["includes"])}</p>'
+            f'<p class="svc__meta"><span class="svc__price">{price}</span>'
+            f'<span class="svc__days"><span class="sr-only">{p.t(s["delivery_label"])}: </span>{p.t(item["delivery"])}</span></p></div>'
+            f'<div class="panel" data-visual><div class="stage stage--fade-br">'
+            f'<div class="at-corner svc__product" data-type="{esc(p.shared["demos"][demo]["type"])}">{p.product(demo)}</div>'
+            '</div></div></article>')
+    # two screens as two groups (system.css .g2): the heading and four cards, then four more; each row
+    # runs to its screen's foot, so neither screen is a short row over an empty ground
+    half = len(cards) // 2
+    return (
+        '<section class="section g2" id="services" aria-labelledby="services-h">\n  <div class="wrap">\n'
+        f'    <div class="group">{head(p, "services", s["h2"], s["lead"])}\n'
+        f'    <div class="grid svc-grid">{"".join(cards[:half])}</div></div>\n'
+        f'    <div class="grid svc-grid">{"".join(cards[half:])}</div>\n'
+        '  </div>\n</section>')
+
+
+def statement_vw(text):
+    """The statement's size in vw: as large as the type moment takes (12.6vw) while the line still sets
+    in three lines across the wrap (about 89vw), at about .55em a letter in the display face."""
+    return round(min(12.6, 3 * 89 / (0.55 * max(len(text), 1))), 1)
+
+
+def render_statement(p):
+    st = p.c["statement"]
+    return (
+        '<section class="section statement" id="statement" aria-labelledby="statement-h">\n  <div class="wrap">\n'
+        f'    <h2 id="statement-h" class="mo-lt__type" data-moment="liquid-type" style="--lt-vw: {statement_vw(p.t(st["h2"]))}">{p.t(st["h2"])}</h2>\n'
+        f'    <p class="t-lead measure statement__lead">{p.t(st["lead"])}</p>\n'
+        '  </div>\n</section>')
+
+
+def render_work(p):
+    w = p.c["work"]
+    items = []
+    for entry in p.shared["work"]:
+        words = w["items"][entry["id"]]
+        title = p.t(words["title"])
+        if entry.get("url"):
+            title = (f'<a class="link" href="{esc(entry["url"])}" target="_blank" rel="noopener">{title}'
+                     f'<span class="sr-only"> ({p.t(p.c["a11y"]["new_window"])})</span></a>')
+        items.append(
+            f'<article class="card card--open span-4 m-nolift work" id="work-{esc(entry["id"])}">'
+            f'<h3>{title}</h3><p>{p.t(words["text"])}</p>'
+            f'<div class="panel work__panel" data-visual><div class="device device--{esc(entry["frame"])}">'
+            f'<img src="{p.base}assets/{esc(entry["image"])}" alt="{p.t(words["alt"])}" loading="lazy" decoding="async"></div></div>'
+            '</article>')
+    return (
+        '<section class="section" id="work" aria-labelledby="work-h">\n  <div class="wrap">\n'
+        f'    {head(p, "work", w["h2"], w["lead"])}\n'
+        f'    <div class="grid work-grid">{"".join(items)}</div>\n'
+        '  </div>\n</section>')
+
+
+def render_preview(p):
+    v = p.c["preview"]
+    limits = p.shared["limits"]
+    demo = p.shared["scene_demo"]
+    ideas = "".join(f'<li><button type="button">{p.t(i)}</button></li>' for i in v["ideas"])
+    counter = p.t(v["counter"]).replace("{count}", "0")
+    product = p.product(demo)
+    # two screens as two groups (system.css .g2). Screen one: the box, with the phone beside it, so the
+    # visitor sees the result where they typed. Screen two: the same result on a desktop, filling it.
+    return (
+        '<section class="section g2" id="preview" aria-labelledby="preview-h">\n  <div class="wrap">\n'
+        '    <div class="group"><div class="grid pv-top">\n'
+        '      <div class="span-7 pv-ask">\n'
+        f'        {head(p, "preview", v["h2"], v["lead"])}\n'
+        '        <form class="cx cx-prompt pv-form" data-cx-seed="3" data-preview-form data-js-only novalidate>\n'
+        f'          <label class="pv-label" for="pv-input">{p.t(v["label"])}</label>\n'
+        '          <div class="cx-prompt__box">\n'
+        f'            <textarea id="pv-input" class="cx-prompt__input" name="text" rows="2" minlength="{limits["preview_min_chars"]}" '
+        f'maxlength="{limits["preview_max_chars"]}" placeholder="{p.t(v["placeholder"])}" aria-describedby="pv-count pv-error"></textarea>\n'
+        '            <div class="cx-prompt__bar">\n'
+        f'              <span class="cx-prompt__chip" id="pv-count"><span class="cx-prompt__dot" aria-hidden="true"></span>{counter}</span>\n'
+        f'              <button type="submit" class="cx-prompt__send" aria-label="{p.t(v["submit"])}">{SEND}</button>\n'
+        '            </div>\n'
+        '          </div>\n'
+        '          <p class="field__error pv-error" id="pv-error" hidden></p>\n'
+        f'          <ul class="cx-prompt__hints" aria-label="{p.t(v["ideas_label"])}">{ideas}</ul>\n'
+        '        </form>\n'
+        f'        <p class="pv-nojs" data-nojs>{p.t(v["nojs"])} {p.cta("link", arrow=False)}</p>\n'
+        '        <div class="pv-bar">\n'
+        '          <p class="pv-status" role="status" aria-live="polite" data-preview-status></p>\n'
+        f'          <div class="btn-row pv-actions" data-preview-actions hidden><a class="btn btn--secondary" href="#order" data-preview-order>{p.t(v["order"])}</a>'
+        f'<button class="btn btn--secondary" type="button" data-preview-retry>{p.t(v["retry"])}</button></div>\n'
+        '        </div>\n'
+        '      </div>\n'
+        f'      <div class="span-4 start-9 pv-phone-col"><div class="pv-phone" data-visual aria-hidden="true">{product}</div></div>\n'
+        '    </div></div>\n'
+        '    <div class="group pv-bottom">\n'
+        f'      <div class="fill pv-result" data-preview-result aria-label="{p.t(v["result_label"])}" role="region">\n'
+        f'        <div class="pv-desk" data-visual>{product}</div>\n'
+        '      </div>\n'
+        f'      <p class="pv-note">{p.t(v["disclaimer"])}</p>\n'
+        '    </div>\n'
+        '  </div>\n</section>')
+
+
+def process_visual(p, i, step):
+    v = step["visual"]
+    bar = f'<div class="win__bar" aria-hidden="true"><i></i><i></i><i></i><span>{p.t(v["label"])}</span></div>'
+    if i == 0:
+        body = f'<p class="bub bub--me">{p.t(v["out"])}</p><p class="bub">{p.t(v["in"])}</p>'
+    elif i == 1:
+        body = (f'<div class="pc-draft">{p.product(p.shared["scene_demo"])}</div>'
+                f'<p class="pc-note">{p.t(v["note"])}</p>')
+    else:
+        exts = ("HTML", "Figma", "PDF")
+        body = '<ul class="files">' + "".join(
+            f'<li><span>{p.t(name)}</span><span>{exts[k] if k < len(exts) else ""}</span></li>' for k, name in enumerate(v["files"])) + "</ul>"
+    label = fill(step["title"], p.c)
+    return (f'<figure class="mo-pc__visual mo-pc__visual--lit"><div class="win" role="img" aria-label="{esc(label)}">'
+            f'{bar}<div class="win__body" aria-hidden="true">{body}</div></div></figure>')
+
+
+def render_process(p):
+    pr = p.c["process"]
+    steps = "".join(
+        f'<li class="mo-pc__step"><h3>{p.t(s["title"])}</h3><p>{p.t(s["text"])}</p>{process_visual(p, i, s)}</li>'
+        for i, s in enumerate(pr["steps"]))
+    return (
+        '<section class="section" id="process" style="--h: 2" data-moment="pinned-chapters" aria-labelledby="process-h">\n'
+        '  <div class="wrap mo-pc__grid">\n'
+        f'    <div class="mo-pc__text"><h2 id="process-h">{p.t(pr["h2"])}</h2><ol class="mo-pc__steps">{steps}</ol></div>\n'
+        '    <div class="mo-pc__visuals frame"></div>\n'
+        '  </div>\n</section>')
+
+
+def render_faq(p):
+    q = p.c["faq"]
+    items = "".join(f'<details open><summary>{p.t(i["q"])}</summary><p>{p.t(i["a"])}</p></details>' for i in q["items"])
+    return (
+        '<section class="section" id="faq" aria-labelledby="faq-h">\n  <div class="wrap"><div class="grid">\n'
+        f'    <div class="span-4 faq-head"><h2 id="faq-h">{p.t(q["h2"])}</h2>'
+        f'<p><a class="link" href="#order">{p.t(p.c["nav"]["cta"])}</a></p></div>\n'
+        f'    <div class="faq span-8 start-5">{items}</div>\n'
+        '  </div></div>\n</section>')
+
+
+def field_error(fid, text, p):
+    return f'<p class="field__error" id="{fid}-err" hidden>{p.t(text)}</p>'
+
+
+def render_order(p):
+    o = p.c["order"]
+    wz, fm = o["wizard"], o["form"]
+    limits = p.shared["limits"]
+    names = p.c["services"]["items"]
+    chips = "".join(
+        f'<label class="chip"><input type="radio" name="service" value="{esc(k)}" required aria-describedby="wz-service-err">'
+        f'<span>{p.t(names[k]["name"])}</span></label>' for k in p.shared["services_order"])
+    chips += (f'<label class="chip"><input type="radio" name="service" value="other" aria-describedby="wz-service-err">'
+              f'<span>{p.t(wz["other"])}</span></label>')
+    when = "".join(
+        f'<label class="chip"><input type="radio" name="when" value="{esc(k)}"{" checked" if k == "flexible" else ""}>'
+        f'<span>{p.t(v)}</span></label>' for k, v in wz["when"].items())
+    options = "".join(f'<option value="{esc(k)}">{p.t(names[k]["name"])}</option>' for k in p.shared["services_order"])
+    endpoint = f"{p.functions_url}/lead" if p.functions_url else ""
+    message_hint = p.t(fm["message_hint"])
+    return (
+        # two screens as two groups (system.css .g2): the wizard beside the phone it writes on, then the form
+        '<section class="section g2" id="order" aria-labelledby="order-h">\n  <div class="wrap">\n'
+        f'    <div class="group">{head(p, "order", o["h2"], o["lead"])}\n'
+        '    <div class="grid order-grid">\n'
+        f'      <form class="span-7 wizard" data-wizard data-js-only novalidate aria-label="{p.t(wz["label"])}">\n'
+        f'        <fieldset class="wz-set"><legend>{p.t(wz["service_legend"])}</legend><div class="chips">{chips}</div>'
+        f'{field_error("wz-service", wz["errors"]["service"], p)}</fieldset>\n'
+        f'        <div class="field"><label for="wz-business">{p.t(wz["business_label"])}</label>'
+        '<input id="wz-business" name="business" type="text" autocomplete="organization" maxlength="80" required aria-describedby="wz-business-err">'
+        f'{field_error("wz-business", wz["errors"]["business"], p)}</div>\n'
+        f'        <div class="field"><label for="wz-description">{p.t(wz["description_label"])}</label>'
+        '<textarea id="wz-description" name="description" rows="2" maxlength="500" required aria-describedby="wz-description-err"></textarea>'
+        f'{field_error("wz-description", wz["errors"]["description"], p)}</div>\n'
+        f'        <fieldset class="wz-set"><legend>{p.t(wz["when_legend"])}</legend><div class="chips">{when}</div></fieldset>\n'
+        f'        <div class="btn-row wz-send"><button class="btn btn--primary" type="submit" aria-describedby="wz-hint">{p.t(wz["send"])}{ARROW}</button>'
+        f'<p class="t-small muted" id="wz-hint">{p.t(wz["hint"])}</p></div>\n'
+        '      </form>\n'
+        f'      <p class="span-7 order-nojs" data-nojs>{p.cta("btn btn--primary")}</p>\n'
+        '      <div class="span-4 start-9 order-phone" data-visual aria-hidden="true">\n'
+        '        <div class="phone"><div class="phone__head"><span class="phone__avatar"><span class="mark" data-mark="dots"></span></span>'
+        f'<b>{p.t(wz["phone_title"])}</b></div>'
+        f'<div class="phone__chat"><p class="bub bub--me" data-wizard-preview>{p.t(wz["phone_empty"])}</p></div></div>\n'
+        '      </div>\n'
+        '    </div></div>\n'
+        '    <div class="group"><div class="grid lead-grid">\n'
+        f'      <div class="span-4 lead-text"><h3>{p.t(fm["h3"])}</h3><p>{p.t(fm["lead"])}</p></div>\n'
+        f'      <form class="span-7 start-6 lead-form" action="mailto:{esc(p.shared["email"])}" method="post" enctype="text/plain" '
+        f'data-lead data-endpoint="{esc(endpoint)}" data-sending="{p.t(fm["sending"])}" data-sent="{p.t(fm["sent"])}" '
+        f'data-failed="{p.t(fm["failed"])}" novalidate>\n'
+        f'        <div class="field"><label for="lf-name">{p.t(fm["name_label"])}</label>'
+        f'<input id="lf-name" name="name" type="text" autocomplete="name" minlength="{limits["lead_name_min"]}" '
+        f'maxlength="{limits["lead_name_max"]}" required aria-describedby="lf-name-err">{field_error("lf-name", fm["errors"]["name"], p)}</div>\n'
+        f'        <div class="field"><label for="lf-contact">{p.t(fm["contact_label"])}</label>'
+        '<input id="lf-contact" name="contact" type="text" autocomplete="email" inputmode="email" required aria-describedby="lf-contact-err">'
+        f'{field_error("lf-contact", fm["errors"]["contact"], p)}</div>\n'
+        f'        <div class="field field--full"><label for="lf-service">{p.t(fm["service_label"])}</label>'
+        f'<select id="lf-service" name="service" required aria-describedby="lf-service-err"><option value="">{p.t(fm["service_choose"])}</option>{options}</select>'
+        f'{field_error("lf-service", fm["errors"]["service"], p)}</div>\n'
+        f'        <div class="field field--full"><label for="lf-message">{p.t(fm["message_label"])}</label>'
+        f'<textarea id="lf-message" name="message" rows="3" maxlength="{limits["lead_message_max"]}" aria-describedby="lf-message-hint lf-message-err"></textarea>'
+        f'<p class="t-small muted" id="lf-message-hint">{message_hint}</p>{field_error("lf-message", fm["errors"]["message"], p)}</div>\n'
+        f'        <div class="hp" aria-hidden="true"><label for="lf-website">{p.t(fm["honeypot_label"])}</label>'
+        '<input id="lf-website" name="website" type="text" tabindex="-1" autocomplete="off"></div>\n'
+        f'        <div class="btn-row"><button class="btn btn--secondary" type="submit">{p.t(fm["submit"])}</button></div>\n'
+        '        <p class="form__status" role="status" data-form-status></p>\n'
+        f'        <p class="t-small muted">{p.t(fm["privacy"])} <a class="link" href="{p.link(page="privacy")}">{p.t(fm["privacy_link"])}</a></p>\n'
+        '      </form>\n'
+        '    </div></div>\n'
+        '  </div>\n</section>')
+
+
+HOME_SECTIONS = (render_hero, render_how, render_services, render_statement, render_work, render_preview,
+                 render_process, render_faq, render_order)
+
+
+def render_statement_page(p):
+    page = p.c["pages"][p.page]
+    parts = [f'<section class="section legal" aria-labelledby="legal-h">\n  <div class="wrap">\n'
+             f'    <h1 id="legal-h">{p.t(page["h1"])}</h1>\n    <div class="legal__body">']
+    for sec in page["sections"]:
+        parts.append(f'      <h2>{p.t(sec["h2"])}</h2>')
+        parts += [f"      <p>{p.t(b)}</p>" for b in sec.get("body", [])]
+        if sec.get("list"):
+            parts.append("      <ul>" + "".join(f"<li>{p.t(li)}</li>" for li in sec["list"]) + "</ul>")
+    parts.append(f'      <p><a class="link" href="{p.link(page="home")}">{p.t(p.c["pages"]["back"])}</a></p>\n'
+                 '    </div>\n  </div>\n</section>')
+    return "\n".join(parts)
+
+
+# ---------------------------------------------------------------- head: alternates, structured data, page data
+
+def render_alternates(p):
+    out = [f'<link rel="alternate" hreflang="{lang}" href="{esc(p.url(lang=lang))}">' for lang in p.shared["languages"]]
+    out.append(f'<link rel="alternate" hreflang="x-default" href="{esc(p.url(lang=p.default))}">')
+    return "\n".join(out)
+
+
+def script_json(data):
+    """JSON safe inside a <script> element."""
+    return json.dumps(data, ensure_ascii=False, separators=(",", ":")).replace("</", "<\\/")
+
+
+def structured_data(p):
+    c, shared = p.c, p.shared
+    offers = [{
+        "@type": "Offer",
+        "itemOffered": {"@type": "Service", "name": fill(c["services"]["items"][key]["name"], c)},
+        "priceSpecification": {"@type": "PriceSpecification", "minPrice": c["_prices"][key], "priceCurrency": "USD"},
+    } for key in shared["services_order"]]
+    data = {
+        "@context": "https://schema.org",
+        "@type": "ProfessionalService",
+        "name": shared["brand"],
+        "url": p.url(page="home"),
+        "description": fill(c["meta"]["description"], c),
+        "inLanguage": p.lang,
+        "availableLanguage": shared["languages"],
+        "image": f"{p.site_url}assets/og-{p.lang}.png",
+        "makesOffer": offers,
+    }
+    return f'<script type="application/ld+json">{script_json(data)}</script>'
+
+
+def page_data(p):
+    """What the page's scripts read: texts, limits, demo products, the WhatsApp number."""
+    c, shared = p.c, p.shared
+    demos = {}
+    for key, look in shared["demos"].items():
+        words = filled(c["demos"][key], c)
+        icons = look.get("item_icons", [])
+        for i, item in enumerate(words["items"]):
+            item["icon"] = icons[i] if i < len(icons) else look["icon"]
+        demos[key] = {k: v for k, v in look.items() if k != "item_icons"}
+        demos[key].update(words, lang=p.lang)
+    data = {
+        "lang": p.lang,
+        "brand": shared["brand"],
+        "whatsapp": shared["whatsapp"],
+        "functionsUrl": p.functions_url,
+        "limits": shared["limits"],
+        "icons": shared["icons"],
+        "services": [{"id": k, "name": fill(c["services"]["items"][k]["name"], c), "price": p.price(k)}
+                     for k in shared["services_order"]],
+        "text": filled({k: c[k] for k in ("a11y", "preview", "order", "wa", "types", "how")}, c),
+        "demos": demos,
+        "heroCycle": shared["hero_cycle"],
+        "sceneDemo": shared["scene_demo"],
+    }
+    return f'<script type="application/json" id="site-data">{script_json(data)}</script>'
+
+
+def head_home(p):
+    b = p.base
+    return "\n".join([
+        "<script>document.documentElement.classList.add('js')</script>",
+        "<script>document.documentElement.classList.add('mo-js');setTimeout(()=>document.documentElement.classList.add('mo-safe'),2500)</script>",
+        f'<link rel="modulepreload" href="{b}assets/kit/moments/moments.js">',
+        f'<link rel="modulepreload" href="{b}assets/kit/moments/lib.js">',
+        f'<link rel="modulepreload" href="{b}assets/kit/moments/pinned-chapters/moment.js">',
+        f'<link rel="modulepreload" href="{b}assets/kit/moments/liquid-type/moment.js">',
+        "<script>document.documentElement.classList.add('sc-js');setTimeout(()=>document.documentElement.classList.add('sc-safe'),2500)</script>",
+        f'<link rel="stylesheet" href="{b}assets/kit/scenes/scenes.css">',
+        f'<link rel="stylesheet" href="{b}assets/kit/scenes/product-assembles-into-its-action/scene.css">',
+        f'<link rel="stylesheet" href="{b}assets/kit/components/fx-prompt/component.css">',
+    ])
+
+
+def scripts_home(p):
+    b = p.base
+    return "\n".join([
+        f'<script type="module" src="{b}assets/kit/scenes/scenes.js"></script>',
+        '<script type="module">',
+        f"  import init from '{b or './'}assets/kit/components/fx-prompt/component.js';",
+        "  const root = document.querySelector('.cx-prompt');",
+        "  if (root) init(root);",
+        "</script>",
+    ])
+
+
+# ---------------------------------------------------------------- one page
+
+LEFTOVER = re.compile(r"\{[a-z_]+(?::[a-z0-9_]+)?\}")
+DATA_SCRIPT = re.compile(r'<script type="application/json" id="site-data">.*?</script>', re.S)
+
+
+def render_page(template, c, page, site_url, functions_url, products):
+    p = Page(c, page, site_url, functions_url, products)
+    meta = c["meta"] if p.home else c["pages"][page]
+    values = {
+        "lang": p.lang,
+        "dir": "rtl" if p.lang == "he" else "ltr",
+        "title": fill(meta["title"], c),
+        "description": fill(meta["description"], c),
+        "canonical": p.url(),
+        "brand": p.shared["brand"],
+        "locale": p.shared["locales"][p.lang],
+        "og_image": f"{site_url}assets/og-{p.lang}.png",
+        "og_alt": fill(c["meta"]["og_alt"], c),
+        "base": p.base,
+        "display_font": FONT_PRELOAD.get(p.lang, FONT_PRELOAD_DEFAULT),
+    }
+    blocks = {
+        "alternates": render_alternates(p),
+        "head_home": head_home(p) if p.home else "<script>document.documentElement.classList.add('js')</script>",
+        "rtl_css": f'<link rel="stylesheet" href="{p.base}assets/rtl.css">' if values["dir"] == "rtl" else "",
+        "ld": structured_data(p) if p.home else "",
+        "nav": render_nav(p),
+        "main": "\n".join(fn(p) for fn in HOME_SECTIONS) if p.home else render_statement_page(p),
+        "footer": render_footer(p),
+        "data": page_data(p) if p.home else "",
+        "scripts": scripts_home(p) if p.home else "",
+    }
+    out = re.sub(r"\{\{(\w+)\}\}", lambda m: esc(values[m.group(1)]), template)
+    out = re.sub(r"<!--@(\w+)-->", lambda m: blocks[m.group(1)], out)
+    left = LEFTOVER.findall(DATA_SCRIPT.sub("", out))
+    if left:
+        raise BuildError(f"{p.lang} {page}: tokens left on the page: {', '.join(sorted(set(left)))}")
+    return p.path, out

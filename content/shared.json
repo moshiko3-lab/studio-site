@@ -6,11 +6,37 @@
   "email_is_demo": true,
   "site_url": "https://moshiko3-lab.github.io/studio-site/",
   "functions_url": "",
-  "languages": ["he", "en", "es"],
+  "languages": [
+    "he",
+    "en",
+    "es"
+  ],
   "default_language": "he",
-  "language_names": { "he": "עברית", "en": "English", "es": "Español" },
-  "locales": { "he": "he_IL", "en": "en_US", "es": "es_PA" },
-  "services_order": ["landing", "website", "flyer", "posts10", "deck", "app", "automation", "bot"],
+  "language_names": {
+    "he": "עברית",
+    "en": "English",
+    "es": "Español"
+  },
+  "language_codes": {
+    "he": "עב",
+    "en": "EN",
+    "es": "ES"
+  },
+  "locales": {
+    "he": "he_IL",
+    "en": "en_US",
+    "es": "es_PA"
+  },
+  "services_order": [
+    "landing",
+    "website",
+    "flyer",
+    "posts10",
+    "deck",
+    "app",
+    "automation",
+    "bot"
+  ],
   "prices": {
     "landing": 490,
     "website": 1200,
@@ -30,30 +56,280 @@
     "lead_message_max": 1000,
     "leads_per_hour": 5
   },
-  "retention": { "leads_months": 24, "previews_days": 90 },
+  "retention": {
+    "leads_months": 24,
+    "previews_days": 90
+  },
   "accessibility_checked": "2026-12",
   "privacy_updated": "2026-12",
   "work": [
-    { "id": "romy", "url": "https://romyhovav.com/", "domain": "romyhovav.com", "frame": "phone", "image": "portfolio/romy.webp" },
-    { "id": "shokogi", "url": "https://shokogi.com/", "domain": "shokogi.com", "frame": "laptop", "image": "portfolio/shokogi.webp" },
-    { "id": "manager", "url": "", "domain": "", "frame": "laptop", "image": "portfolio/manager.webp" }
+    {
+      "id": "romy",
+      "url": "https://romyhovav.com/",
+      "domain": "romyhovav.com",
+      "frame": "phone",
+      "image": "portfolio/romy.webp"
+    },
+    {
+      "id": "shokogi",
+      "url": "https://shokogi.com/",
+      "domain": "shokogi.com",
+      "frame": "laptop",
+      "image": "portfolio/shokogi.webp"
+    },
+    {
+      "id": "manager",
+      "url": "",
+      "domain": "",
+      "frame": "laptop",
+      "image": "portfolio/manager.webp"
+    }
   ],
-  "hero_cycle": ["h_flyer", "h_landing", "h_deck", "h_app", "h_automation"],
+  "hero_cycle": [
+    "h_flyer",
+    "h_landing",
+    "h_deck",
+    "h_app",
+    "h_automation"
+  ],
   "scene_demo": "s_pilates",
   "demos": {
-    "h_flyer": { "type": "flyer", "palette": "p3", "fonts": "f2", "icon": "croissant", "item_icons": ["wheat", "calendar", "coffee"] },
-    "h_landing": { "type": "landing", "palette": "p5", "fonts": "f1", "icon": "camera", "item_icons": ["sun", "layout-grid", "wand"] },
-    "h_deck": { "type": "deck", "palette": "p2", "fonts": "f3", "icon": "truck", "item_icons": ["package", "clock", "users", "target", "message-circle"] },
-    "h_app": { "type": "app", "palette": "p6", "fonts": "f4", "icon": "chef-hat", "item_icons": ["calendar", "utensils", "clock", "wallet"] },
-    "h_automation": { "type": "automation", "palette": "p1", "fonts": "f4", "icon": "zap", "item_icons": ["file-text", "check", "table", "message-circle", "bell"] },
-    "s_pilates": { "type": "landing", "palette": "p4", "fonts": "f1", "icon": "activity", "item_icons": ["sunrise", "moon", "ticket"] },
-    "svc_landing": { "type": "landing", "palette": "p7", "fonts": "f1", "icon": "smile", "item_icons": ["calendar", "shield-check", "map-pin"] },
-    "svc_website": { "type": "website", "palette": "p8", "fonts": "f3", "icon": "home", "item_icons": ["layout-grid", "ruler", "users"] },
-    "svc_flyer": { "type": "flyer", "palette": "p3", "fonts": "f2", "icon": "palette", "item_icons": ["clock", "users", "gift"] },
-    "svc_posts10": { "type": "social", "palette": "p5", "fonts": "f2", "icon": "utensils", "item_icons": ["star", "briefcase", "calendar"] },
-    "svc_deck": { "type": "deck", "palette": "p2", "fonts": "f3", "icon": "sparkles", "item_icons": ["building", "calendar", "badge-check"] },
-    "svc_app": { "type": "app", "palette": "p6", "fonts": "f4", "icon": "music", "item_icons": ["users", "calendar", "wallet"] },
-    "svc_automation": { "type": "automation", "palette": "p1", "fonts": "f4", "icon": "receipt", "item_icons": ["credit-card", "file-text", "mail"] },
-    "svc_bot": { "type": "chat", "palette": "p4", "fonts": "f4", "icon": "bot", "item_icons": ["user", "bot", "user", "bot"] }
-  }
+    "h_flyer": {
+      "type": "flyer",
+      "palette": "p3",
+      "fonts": "f2",
+      "icon": "croissant",
+      "item_icons": [
+        "wheat",
+        "calendar",
+        "coffee"
+      ]
+    },
+    "h_landing": {
+      "type": "landing",
+      "palette": "p5",
+      "fonts": "f1",
+      "icon": "camera",
+      "item_icons": [
+        "sun",
+        "layout-grid",
+        "wand"
+      ]
+    },
+    "h_deck": {
+      "type": "deck",
+      "palette": "p2",
+      "fonts": "f3",
+      "icon": "truck",
+      "item_icons": [
+        "package",
+        "clock",
+        "users",
+        "target",
+        "message-circle"
+      ]
+    },
+    "h_app": {
+      "type": "app",
+      "palette": "p6",
+      "fonts": "f4",
+      "icon": "chef-hat",
+      "item_icons": [
+        "calendar",
+        "utensils",
+        "clock",
+        "wallet"
+      ]
+    },
+    "h_automation": {
+      "type": "automation",
+      "palette": "p1",
+      "fonts": "f4",
+      "icon": "zap",
+      "item_icons": [
+        "file-text",
+        "check",
+        "table",
+        "message-circle",
+        "bell"
+      ]
+    },
+    "s_pilates": {
+      "type": "landing",
+      "palette": "p4",
+      "fonts": "f1",
+      "icon": "activity",
+      "item_icons": [
+        "sunrise",
+        "moon",
+        "ticket"
+      ]
+    },
+    "svc_landing": {
+      "type": "landing",
+      "palette": "p7",
+      "fonts": "f1",
+      "icon": "smile",
+      "item_icons": [
+        "calendar",
+        "shield-check",
+        "map-pin"
+      ]
+    },
+    "svc_website": {
+      "type": "website",
+      "palette": "p8",
+      "fonts": "f3",
+      "icon": "home",
+      "item_icons": [
+        "layout-grid",
+        "ruler",
+        "users"
+      ]
+    },
+    "svc_flyer": {
+      "type": "flyer",
+      "palette": "p3",
+      "fonts": "f2",
+      "icon": "palette",
+      "item_icons": [
+        "clock",
+        "users",
+        "gift"
+      ]
+    },
+    "svc_posts10": {
+      "type": "social",
+      "palette": "p5",
+      "fonts": "f2",
+      "icon": "utensils",
+      "item_icons": [
+        "star",
+        "briefcase",
+        "calendar"
+      ]
+    },
+    "svc_deck": {
+      "type": "deck",
+      "palette": "p2",
+      "fonts": "f3",
+      "icon": "sparkles",
+      "item_icons": [
+        "building",
+        "calendar",
+        "badge-check"
+      ]
+    },
+    "svc_app": {
+      "type": "app",
+      "palette": "p6",
+      "fonts": "f4",
+      "icon": "music",
+      "item_icons": [
+        "users",
+        "calendar",
+        "wallet"
+      ]
+    },
+    "svc_automation": {
+      "type": "automation",
+      "palette": "p1",
+      "fonts": "f4",
+      "icon": "receipt",
+      "item_icons": [
+        "credit-card",
+        "file-text",
+        "mail"
+      ]
+    },
+    "svc_bot": {
+      "type": "chat",
+      "palette": "p4",
+      "fonts": "f4",
+      "icon": "bot",
+      "item_icons": [
+        "user",
+        "bot",
+        "user",
+        "bot"
+      ]
+    }
+  },
+  "icons": [
+    "activity",
+    "baby",
+    "badge-check",
+    "bell",
+    "book-open",
+    "bot",
+    "briefcase",
+    "building",
+    "cake-slice",
+    "calendar",
+    "camera",
+    "car",
+    "chart-column",
+    "check",
+    "chef-hat",
+    "clock",
+    "coffee",
+    "credit-card",
+    "croissant",
+    "dog",
+    "dumbbell",
+    "file-text",
+    "flower-2",
+    "gift",
+    "globe",
+    "graduation-cap",
+    "hammer",
+    "heart-pulse",
+    "home",
+    "key",
+    "laptop",
+    "layout-grid",
+    "leaf",
+    "mail",
+    "map-pin",
+    "megaphone",
+    "message-circle",
+    "moon",
+    "music",
+    "package",
+    "paintbrush",
+    "palette",
+    "phone",
+    "pizza",
+    "plane",
+    "receipt",
+    "ruler",
+    "scissors",
+    "shield-check",
+    "shirt",
+    "shopping-bag",
+    "smile",
+    "sofa",
+    "sparkles",
+    "star",
+    "stethoscope",
+    "store",
+    "sun",
+    "sunrise",
+    "table",
+    "target",
+    "ticket",
+    "trending-up",
+    "truck",
+    "user",
+    "users",
+    "utensils",
+    "wallet",
+    "wand",
+    "wand-sparkles",
+    "waves",
+    "wheat",
+    "wine",
+    "wrench",
+    "zap"
+  ]
 }

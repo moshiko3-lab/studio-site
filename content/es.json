@@ -114,16 +114,19 @@
       "romy": {
         "title": "romyhovav.com",
         "text": "Sitio web para un estudio de cejas y pestañas.",
+        "short": "Un estudio de cejas y pestañas",
         "alt": "Captura del sitio romyhovav.com en un celular"
       },
       "shokogi": {
         "title": "shokogi.com",
         "text": "Sitio web para una escuela de surf en Playa Venao, Panamá: clases, campamentos, foil y alquiler de tablas.",
+        "short": "Una escuela de surf en Playa Venao, Panamá",
         "alt": "Captura del sitio shokogi.com en una laptop"
       },
       "manager": {
         "title": "El sistema de gestión de SHOKOGI",
         "text": "Caja, tablero de clases, alquileres y tabla de mareas. Un sistema interno, mostrado con datos de demostración.",
+        "short": "Caja, clases, alquileres y mareas",
         "alt": "Captura del sistema de gestión de SHOKOGI, con el tablero de clases y la caja"
       }
     }
@@ -279,6 +282,8 @@
   },
   "footer": {
     "line": "Webs, flyers, presentaciones y apps para negocios, hechos con IA y revisados por una persona.",
+    "site": "En esta página",
+    "info": "Contacto y legal",
     "nav_label": "Enlaces del pie de página",
     "email": "Escribir un correo",
     "accessibility": "Declaración de accesibilidad",
