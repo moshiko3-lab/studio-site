@@ -1,0 +1,18 @@
+# build and test output
+dist/
+node_modules/
+test-results/
+playwright-report/
+shots/
+__pycache__/
+
+# design skills: restored with the commands in README.md
+.claude/skills/design-taste-frontend/
+.claude/skills/emil-design-eng/
+.claude/skills/impeccable/
+.claude/agents/impeccable-*
+.impeccable/config.local.json
+
+# taste-skill browser profiles and scratch
+.taste-skill/chrome-*
+.taste-skill/*.tmp
