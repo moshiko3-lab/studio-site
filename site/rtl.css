@@ -1,4 +1,4 @@
-/* Right-to-left layer for the taste-skill kit (site/assets/*).
+/* Right-to-left layer for the taste-skill kit (site/kit/*).
    The kit lays out with CSS grid and flex, which mirror by themselves under dir="rtl", but it also
    sets physical sides (left, right, margin-left, border-left, translateX) in about seventy rules.
    This file restates, under [dir="rtl"], only the rules that change what a reader sees: the side a

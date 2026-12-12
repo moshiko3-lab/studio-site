@@ -86,7 +86,7 @@ components:
 
 **Creative North Star: "A print shop's proof sheet"**
 
-The owner approved the "Paper & Ink" direction: a white sheet, black ink, and one electric blue for actions and the live parts. The layout, components, motion and quality gate come from taste-skill 2.5.1, copied into `site/assets/` unchanged. Its deal for this page (`.taste-skill/plan.md`) is: split hero, nav-cards, close-type, footer-statement, the `space` rhythm, solid buttons, the `dots` mark and the sage lit ground. Right to left is a first-class layout through `site/rtl.css`, which mirrors the kit without editing it. Light only: the page sets `color-scheme: light`.
+The owner approved the "Paper & Ink" direction: a white sheet, black ink, and one electric blue for actions and the live parts. The layout, components, motion and quality gate come from taste-skill 2.5.1, copied into `site/kit/` unchanged. Its deal for this page (`.taste-skill/plan.md`) is: split hero, nav-cards, close-type, footer-statement, the `space` rhythm, solid buttons, the `dots` mark and the sage lit ground. Right to left is a first-class layout through `site/rtl.css`, which mirrors the kit without editing it. Light only: the page sets `color-scheme: light`.
 
 The product is the picture. Every section shows a real output: drawn HTML products (flyer, landing page, slide, dashboard, flow), the studio's request screen in the scene, real portfolio screenshots in device frames, and the live AI preview.
 
@@ -159,7 +159,7 @@ The kit's soft radius scale (`data-radius="soft"`): 8px small, 12px medium, 20px
 - **Do** gate hover effects behind `(hover: hover) and (pointer: fine)` and use `cubic-bezier(0.23, 1, 0.32, 1)` for our own UI motion, 300ms at most.
 
 ### Don't:
-- **Don't** edit the kit's files in `site/assets/`; overrides go in `site/rtl.css` or the page's own CSS.
+- **Don't** edit the kit's files in `site/kit/`; overrides go in `site/rtl.css` or the page's own CSS.
 - **Don't** add a dark mode, a second accent colour, violet, gradients or decorative blue.
 - **Don't** fade cards in on scroll, add parallax to text, carousels, tilt, or timed tabs.
 - **Don't** put a caption under a picture, or invent a testimonial, figure, client or award.

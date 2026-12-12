@@ -10,7 +10,7 @@ web
 
 ## Stack
 
-Static HTML/CSS/JS built by `build.py` (Python standard library) from `content/*.json` and `site/template.html`, hosted on GitHub Pages. Two Supabase Edge Functions (`lead`, `preview`) for the contact form and the live AI preview. One browser library: GSAP core, self-hosted. The design system is the taste-skill kit copied into `site/assets/`, unchanged, with our right-to-left layer in `site/rtl.css`.
+Static HTML/CSS/JS built by `build.py` (Python standard library) from `content/*.json` and `site/template.html`, hosted on GitHub Pages. Two Supabase Edge Functions (`lead`, `preview`) for the contact form and the live AI preview. One browser library: GSAP core, self-hosted. The design system is the taste-skill kit copied into `site/kit/`, unchanged, with our right-to-left layer in `site/rtl.css`.
 
 ## Users
 
