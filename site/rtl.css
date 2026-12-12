@@ -1,0 +1,97 @@
+/* Right-to-left layer for the taste-skill kit (site/assets/*).
+   The kit lays out with CSS grid and flex, which mirror by themselves under dir="rtl", but it also
+   sets physical sides (left, right, margin-left, border-left, translateX) in about seventy rules.
+   This file restates, under [dir="rtl"], only the rules that change what a reader sees: the side a
+   thing sits on, the side it grows from, and the way an arrow points or moves. The kit's own files
+   stay as the skill ships them. Load it after every kit stylesheet. */
+
+/* ---------- arrows point and move toward the reading end (left) */
+[dir="rtl"] .m-arrow { transform: scaleX(-1); margin-right: 0; margin-left: -2px; }
+[dir="rtl"] .link::after { content: "\2190"; }
+[dir="rtl"] .btn--arrow::after { content: "\2190"; }
+@media (hover: hover) and (pointer: fine) {
+  [dir="rtl"] .link:hover::after,
+  [dir="rtl"] .btn--arrow:hover::after,
+  html[dir="rtl"]:not([data-motion="off"]) :is(.btn--arrow, .link):hover::after { transform: translateX(-3px); }
+  [dir="rtl"] .card__link:hover svg { transform: scaleX(-1) translateX(2px); }
+}
+html[dir="rtl"]:not([data-motion="off"]) :is(.btn--arrow, .link):focus-visible::after { transform: translateX(-3px); }
+/* the dealt glyph of the pill and arrow button looks (a mask): flipped, so its own +3px reads as -3px */
+html[dir="rtl"][data-buttons="pill"] .btn--primary::after,
+html[dir="rtl"][data-buttons="arrow"] :is(.btn--primary, .btn--secondary)::after { margin-right: 0; margin-left: -2px; transform: scaleX(-1); }
+@media (hover: hover) and (pointer: fine) {
+  html[dir="rtl"]:is([data-buttons="pill"], [data-buttons="arrow"]) .btn:hover::after { transform: scaleX(-1) translateX(3px); }
+}
+[dir="rtl"] .card__link svg { transform: scaleX(-1); }
+
+/* ---------- nav */
+/* the hover line draws from the reading start (right) and leaves toward the end */
+[dir="rtl"] .nav__link::before { transform-origin: left; }
+[dir="rtl"] .nav__link:hover::before, [dir="rtl"] .nav__link:focus-visible::before,
+[dir="rtl"] .nav__item:hover > .nav__link::before, [dir="rtl"] .nav__item:focus-within > .nav__link::before { transform-origin: right; }
+[dir="rtl"] .footer__mark .mark, [dir="rtl"] .footer .nav__logo .mark { margin-right: 0; margin-left: 0.18em; }
+[dir="rtl"] .skip-link { left: auto; right: max(var(--gut), (100% - var(--container)) / 2); }
+@media (max-width: 1023px) {
+  [dir="rtl"] .nav__toggle { margin-left: 0; margin-right: auto; }
+  [dir="rtl"] .nav.is-open .nav__link[aria-current="page"]::after { left: auto; right: 0; }
+  [dir="rtl"] .nav:not(.is-open) .nav__actions { margin-left: 0; margin-right: auto; }
+  [dir="rtl"] .nav:not(.is-open) .nav__actions + .nav__toggle { margin-right: 0; }
+}
+@media (max-width: 639px) {
+  :root[dir="rtl"]:has(> body > nav.actionbar) .nav:not(.is-open) .nav__toggle { margin-left: 0; margin-right: auto; }
+}
+@media (scripting: none) and (max-width: 1023px) {
+  [dir="rtl"] .nav__links { margin-right: 0; margin-left: var(--s-3); padding-right: 0; padding-left: var(--s-2); border-right: 0; border-left: 1px solid var(--line); }
+}
+@media (min-width: 1024px) {
+  [dir="rtl"] .nav--split .nav__links > .nav__item:nth-child(1 of .nav__item) > .nav__link { padding-left: var(--s-3); padding-right: 0; }
+  [dir="rtl"] .nav--split .nav__links > .nav__item:nth-child(1 of .nav__item) > .nav__link::before,
+  [dir="rtl"] .nav--split .nav__links > .nav__item:nth-child(1 of .nav__item) > .nav__link[aria-current="page"]::after { left: var(--s-3); right: 0; }
+}
+
+/* ---------- text that the kit aligns to a physical side */
+[dir="rtl"] .section-head--center { text-align: right; }
+[dir="rtl"] .cta-type { text-align: right; }
+[dir="rtl"] .rows__value { text-align: left; }
+[dir="rtl"] .visit__rows > li > :last-child { text-align: left; }
+@media (max-width: 639px) { [dir="rtl"] .visit__rows > li > :last-child { text-align: right; } }
+[dir="rtl"] .hero__facts--col dd { text-align: left; }
+@media (max-width: 639px) { [dir="rtl"] .hero__facts--col dd { text-align: right; } }
+
+/* ---------- small marks beside words */
+[dir="rtl"] .card--plan h3 .badge { margin-left: 0; margin-right: var(--s-2); }
+[dir="rtl"] .hours dt.is-today::after { margin-left: 0; margin-right: var(--s-2); }
+[dir="rtl"] [data-peek-to] .rows__name::after { margin-left: 0; margin-right: var(--s-2); }
+[dir="rtl"] .field__error::before { margin-right: 0; margin-left: var(--s-2); }
+[dir="rtl"] .credits > summary::after { margin-left: 0; margin-right: var(--s-2); }
+[dir="rtl"] .footer__nav .socials { margin-left: 0; margin-right: auto; }
+[dir="rtl"] .pl-photo--end > img, [dir="rtl"] .pl-photo--end > picture > img { margin-left: 0; margin-right: auto; }
+[dir="rtl"] .stat__unit { margin-left: 0; margin-right: 0.2em; }
+[dir="rtl"] .result { padding-left: 0; border-left: 0; padding-right: 40px; border-right: 1px solid var(--c-border); }
+@media (max-width: 1023px) { [dir="rtl"] .result { padding: 28px 0 0; border-right: 0; } }
+
+/* ---------- controls that sit in a corner: the reading end's lower corner */
+[dir="rtl"] .loop-pause { right: auto; left: 12px; }
+[dir="rtl"] .cx-pause--br { right: auto; left: var(--cx-pause-in); }
+[dir="rtl"] .cx-pause--inline { margin-left: 0; margin-right: auto; }
+
+/* ---------- the hero's float card and the frame text */
+[dir="rtl"] .ly-float { left: auto; right: var(--s-5); }
+[dir="rtl"] .ly-float--tr { right: auto; left: var(--s-5); }
+[dir="rtl"] .frame--lit > .frame__text { margin-right: 0; margin-left: auto; }
+
+/* ---------- UI pieces placed on a stage */
+[dir="rtl"] .at-corner, [dir="rtl"] .at-rise { left: auto; right: var(--ax, 32px); }
+[dir="rtl"] .at-right, [dir="rtl"] .stage > .fit { right: auto; left: var(--ax, 32px); }
+[dir="rtl"] .at-over { right: auto; left: var(--bx, 24px); }
+[dir="rtl"] .at-over-l { left: auto; right: var(--bx, 24px); }
+
+/* ---------- moments and parts */
+[dir="rtl"] [data-moment="pinned-chapters"] .mo-pc__step { padding-left: 0; border-left: 0; padding-right: var(--s-5); border-right: 2px solid var(--line); }
+@media (min-width: 640px) {
+  [dir="rtl"] [data-moment="pinned-chapters"]:not(.is-live) .mo-pc__step { padding: var(--s-6) 0 0; border-right: 0; }
+}
+[dir="rtl"] [data-moment="pinned-chapters"].is-live .mo-pc__step { border-right-color: var(--line); transition: border-color 300ms ease; }
+[dir="rtl"] [data-moment="pinned-chapters"].is-live .mo-pc__step.is-on { border-right-color: var(--accent); }
+[dir="rtl"] .cx-prompt__send { margin-left: 0; margin-right: auto; }
+[dir="rtl"] .cx-prompt > .cx-pause { right: auto; left: 0; }
