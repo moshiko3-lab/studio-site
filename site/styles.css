@@ -247,12 +247,12 @@ html.js [data-nojs] { display: none !important; }
 .pv-desk { width: min(100%, 150cqh); }
 .pv-desk > .pd { --pd-fs: clamp(10px, min(1.36cqi, 2.04cqh), 18px); width: 100%; box-shadow: 0 1px 2px rgb(0 0 0 / .06), 0 24px 48px -24px rgb(0 0 0 / .3); }
 /* a live result takes its product's frame (preview.js sets data-frame): the site as above, the app on a
-   laptop screen (16:10), the poster, the square post and the slide as large as the box's height lets them
+   laptop screen (16:9), the poster, the square post and the slide as large as the box's height lets them
    stand (heights from their widths: 1.25, 1.46 and .67), the flow on a wide panel (upright below 1024px). --W is the picture's
    width and its type scales with it, by the same factors as the service cards. */
 .pv-desk[data-frame] { width: var(--W, min(100%, 150cqh)); }
-.pv-desk[data-frame="laptop"] { --W: min(100cqw, 160cqh); }
-.pv-desk[data-frame="laptop"] > .pd { --pd-fs: clamp(10px, calc(var(--W) * .017), 18px); min-height: calc(var(--W) * .625); }
+.pv-desk[data-frame="laptop"] { --W: min(100cqw, 177cqh); }
+.pv-desk[data-frame="laptop"] > .pd { --pd-fs: clamp(10px, calc(var(--W) * .017), 18px); min-height: calc(var(--W) * .5625); }
 .pv-desk[data-frame="poster"] { --W: min(100cqw, 80cqh, 560px); }
 .pv-desk[data-frame="poster"] > .pd { --pd-fs: calc(var(--W) * .0446); }
 .pv-desk[data-frame="square"] { --W: min(100cqw, 68cqh, 480px); }
@@ -266,16 +266,16 @@ html.js [data-nojs] { display: none !important; }
    edge. Live results only ([data-frame]): the built pictures carry short copy and keep their own line breaks. */
 :is(.pv-desk, .pv-phone)[data-frame] .pd [data-slot] { min-width: 0; overflow-wrap: break-word; }
 :is(.pv-desk, .pv-phone)[data-frame] .pd :is(.pd-page, .pd-banner, .pd-hero__text, .pd-main, .pd-flow, .pd-square, .pd-slide) { grid-template-columns: minmax(0, 1fr); }   /* a one-line part never widens its column */
-:is(.pv-desk, .pv-phone)[data-frame] .pd :is(.pd-h, .pd-sub, .pd-items li > span, .pd-tiles li > span, .pd-thumbs li > b, .pd-strip li > b,
-  .pd-stats li > span, .pd-nodes li > span):not(:empty) { display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 2; overflow: hidden; }
+:is(.pv-desk, .pv-phone)[data-frame] .pd :is(.pd-h, .pd-sub, :is(.pd-items, .pd-tiles, .pd-stats, .pd-nodes) li > span[data-slot],
+  :is(.pd-thumbs, .pd-strip) li > b):not(:empty) { display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 2; overflow: hidden; }
 :is(.pv-desk, .pv-phone)[data-frame] :is(.pd--site, .pd--social) :is(.pd-h, .pd-sub):not(:empty) { -webkit-line-clamp: 3; }
 :is(.pv-desk, .pv-phone)[data-frame] .pd--flyer .pd-h:not(:empty) { -webkit-line-clamp: 3; }
-:is(.pv-desk, .pv-phone)[data-frame] .pd :is(.pd-items li > b, .pd-tiles li > b, .pd-stats li > b, .pd-nodes li > b, .pd-logo > span,
-  .pd-post__head > b, .pd-links > span) { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+:is(.pv-desk, .pv-phone)[data-frame] .pd :is(:is(.pd-items, .pd-tiles, .pd-stats, .pd-nodes) li > b, :is(.pd-logo, .pd-links) > span[data-slot],
+  .pd-post__head > b) { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
 :is(.pv-desk, .pv-phone)[data-frame] .pd :is(.pd-links, .pd-logo, .pd-items li) { min-width: 0; }
 :is(.pv-desk, .pv-phone)[data-frame] .pd--flyer .pd-sheet > :not(.pd-art) { flex-shrink: 0; }   /* the art gives way, never half a line */
 :is(.pv-desk, .pv-phone)[data-frame] .pd--flyer .pd-items li > b { flex: 0 1 auto; max-width: 45%; }
-:is(.pv-desk, .pv-phone)[data-frame] .pd--flyer .pd-items li > span:not(:empty) { flex: 1 1 0; display: block; white-space: nowrap; text-overflow: ellipsis; }
+:is(.pv-desk, .pv-phone)[data-frame] .pd--flyer .pd-items li > span[data-slot]:not(:empty) { flex: 1 1 0; display: block; white-space: nowrap; text-overflow: ellipsis; }
 :is(.pv-desk, .pv-phone)[data-frame] .pd :is(.pd-cta, .pd-badge, .pd-status) { flex: none; max-width: 100%; overflow: hidden; }
 :is(.pv-desk, .pv-phone)[data-frame] .pd :is(.pd-main__head, .pd-flow__head) > div { flex: 1 1 0; min-width: 0; }   /* the text gives way, the button keeps its words */
 :is(.pv-desk, .pv-phone)[data-frame] .pd .pd-badge--burst { overflow-wrap: anywhere; }
