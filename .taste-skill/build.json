@@ -1,0 +1,11 @@
+{
+ "page": "dist/en/index.html",
+ "url": null,
+ "root": "dist",
+ "kind": "software",
+ "category": "websites, landing pages, flyers, decks, apps and automations, made with AI and finished by a person",
+ "primary": "Order on WhatsApp",
+ "rounds": 3,
+ "start": "2026-12-12T16:59:15.505Z",
+ "by": "gate.mjs --start"
+}

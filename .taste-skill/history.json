@@ -1,0 +1,21 @@
+{
+ "palettes": [],
+ "types": [],
+ "dealt": [
+  "funnel",
+  "instrument",
+  "schibsted"
+ ],
+ "moments": [
+  {
+   "id": "pinned-chapters",
+   "at": "2026-12-12T17:00:56.634Z",
+   "seed": "3284eced"
+  },
+  {
+   "id": "liquid-type",
+   "at": "2026-12-12T17:00:56.634Z",
+   "seed": "3284eced"
+  }
+ ]
+}
