@@ -150,6 +150,27 @@ class BuiltSite(unittest.TestCase):
         robots = (self.out / "robots.txt").read_text(encoding="utf-8")
         self.assertIn(f"Sitemap: {SITE_URL}sitemap.xml", robots)
 
+    def test_share_picture_and_touch_icon_are_there(self):
+        for lang, rel in (("he", "index.html"), ("en", "en/index.html"), ("es", "es/index.html")):
+            page = parse(self.out / rel)
+            image = page.find("meta", property="og:image")[0]["content"]
+            self.assertEqual(image, f"{SITE_URL}assets/og-{lang}.png", rel)
+            self.assertTrue((self.out / "assets" / f"og-{lang}.png").is_file(), rel)
+            self.assertEqual(page.find("meta", property="og:image:width")[0]["content"], "1200")
+            icon = page.find("link", rel="apple-touch-icon")[0]["href"]
+            self.assertTrue((self.out / rel).parent.joinpath(icon).resolve().is_file(), icon)
+
+    def test_not_found_page_stands_alone_in_three_languages(self):
+        page = parse(self.out / "404.html")
+        self.assertEqual(page.find("meta", name="robots")[0]["content"], "noindex")
+        homes = [a["href"] for a in page.find("a") if a.get("href") != SITE_URL] + [SITE_URL]
+        self.assertEqual(sorted(set(homes)), sorted({SITE_URL, SITE_URL + "en/", SITE_URL + "es/"}))
+        # every link and picture absolute: the host serves the page at any depth
+        for tag, attr in (("link", "href"), ("img", "src"), ("a", "href")):
+            for a in page.find(tag):
+                self.assertTrue(a[attr].startswith(SITE_URL), a[attr])
+        self.assertEqual({a["lang"] for a in page.find("section")}, {"he", "en", "es"})
+
     # 10
     def test_structured_data_is_a_professional_service(self):
         for lang, rel in (("he", "index.html"), ("en", "en/index.html")):

@@ -1108,5 +1108,10 @@
     "template": "Hi, I would like a quote.\nService: {service}\nBusiness: {business}\nWhat I need: {description}\nTiming: {when}",
     "from_preview": "\nWhat I wrote in the preview on the site: \"{prompt}\"",
     "form_fallback": "Hi, I tried to send the form on your website.\nName: {name}\nPhone or email: {contact}\nService: {service}\nMessage: {message}"
+  },
+  "not_found": {
+    "title": "Page not found",
+    "text": "The link may have changed. Everything else is on the home page.",
+    "home": "Go to the home page"
   }
 }

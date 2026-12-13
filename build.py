@@ -93,6 +93,48 @@ def robots(site_url):
     return f"User-agent: *\nAllow: /\nSitemap: {site_url}sitemap.xml\n"
 
 
+def not_found(site_url, langs, shared):
+    """404.html: the host serves it for any address the site does not have, at any depth, so it stands alone:
+    its styles inline, every link and picture absolute. One page in the three languages, each in its own
+    direction, each leading to its home page."""
+    blocks = []
+    for lang in shared["languages"]:
+        c = langs[lang]
+        nf = c["not_found"]
+        d = "rtl" if lang == "he" else "ltr"
+        home = site_url + page_path(lang, "home", shared["default_language"])
+        blocks.append(f'<section lang="{lang}" dir="{d}"><h1>{esc(nf["title"])}</h1><p>{esc(nf["text"])}</p>'
+                      f'<a href="{esc(home)}">{esc(nf["home"])}</a></section>')
+    default = langs[shared["default_language"]]["not_found"]["title"]
+    return f"""<!DOCTYPE html>
+<html lang="{shared["default_language"]}">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>{esc(default)} | {esc(shared["brand"])}</title>
+<link rel="icon" href="{site_url}assets/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="{site_url}assets/fonts/fonts.css">
+<style>
+html {{ background: #f4f0e8; color: #121211; font-family: "Rubik", system-ui, sans-serif; }}
+body {{ min-height: 100vh; margin: 0; display: grid; place-content: center; gap: 40px; padding: 48px 24px; box-sizing: border-box; }}
+.mark {{ display: block; width: 56px; height: 56px; }}
+section {{ max-width: 34rem; }}
+h1 {{ margin: 0 0 8px; font-size: clamp(26px, 4vw, 36px); font-weight: 600; letter-spacing: -.01em; }}
+p {{ margin: 0 0 14px; font-size: 17px; line-height: 1.55; color: #5f5a52; }}
+section a {{ display: inline-flex; align-items: center; min-height: 44px; padding: 0 20px; border-radius: 999px; background: #121211; color: #f4f0e8; text-decoration: none; font-weight: 500; }}
+section a:hover {{ background: #1d8fb8; color: #121211; }}
+a:focus-visible {{ outline: 2px solid #1d8fb8; outline-offset: 3px; }}
+</style>
+</head>
+<body>
+<a href="{esc(site_url)}" aria-label="{esc(shared["brand"])}"><img class="mark" src="{site_url}assets/mark.svg" alt="" width="56" height="56"></a>
+{chr(10).join(blocks)}
+</body>
+</html>
+"""
+
+
 def safe_to_replace(out):
     """Only a build folder is wiped: never the project, a parent of it, or a git checkout."""
     out = out.resolve()
@@ -151,6 +193,7 @@ def build(out, content_dir=CONTENT, site_dir=SITE, functions_url=None, site_url=
         target.write_text(text, encoding="utf-8")
     (out / "sitemap.xml").write_text(sitemap(site_url, shared), encoding="utf-8")
     (out / "robots.txt").write_text(robots(site_url), encoding="utf-8")
+    (out / "404.html").write_text(not_found(site_url, langs, shared), encoding="utf-8")
     return warnings
 
 

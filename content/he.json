@@ -1108,5 +1108,10 @@
     "template": "שלום, אשמח להצעת מחיר.\nשירות: {service}\nעסק: {business}\nמה צריך: {description}\nמועד: {when}",
     "from_preview": "\nהבקשה שכתבתי בתצוגה באתר: \"{prompt}\"",
     "form_fallback": "שלום, ניסיתי לשלוח את הטופס באתר.\nשם: {name}\nטלפון או אימייל: {contact}\nשירות: {service}\nהודעה: {message}"
+  },
+  "not_found": {
+    "title": "הדף לא נמצא",
+    "text": "אולי הקישור השתנה. כל השאר מחכה בעמוד הבית.",
+    "home": "לעמוד הבית"
   }
 }
