@@ -1,6 +1,6 @@
 // The page's own motion (the kit's motion layer does hover, press and the hero's entrance).
 //
-// The hero's gallery turns (heroCycle), the services play as a showreel (reel), and the small things
+// The hero's sample stands still (heroStage), the services play as a showreel (reel), and the small things
 // answer the pointer (polish). Every move is slow and even: long power3/expo eases, no bounce, no tilt,
 // transforms and opacity only, so nothing reflows.
 //
@@ -109,183 +109,18 @@ function pointerLight(gsap, hero) {
   hero.addEventListener('pointerleave', e => { if (e.pointerType !== 'touch') drift.resume(); });
 }
 
-/* The hero's gallery (styles.css, the hero as an atelier): three frames of one size, the piece on show in
-   front and its neighbours turned back on either side. Every few seconds the next request writes itself
-   into the bar, and the gallery turns: the next piece comes round to the front, the one on show steps
-   back to the other side, the last one leaves and a new one comes in where it will be next. Long, even
-   eases, transforms and opacity only. Below 1024px the neighbours are hidden and the piece on show gives
-   way to the next in place, a slow fade. */
-function heroCycle() {
-  const gsap = window.gsap;
+/* The hero's stage: one sample stands in the frame, still (the turning frames beside it are gone: the 360
+   gallery further down shows the rest). A light follows the pointer over it, and when a visitor's own page
+   is built there (live.js sends 'hero:hold') the frame grows so their page reads at full size (styles.css). */
+function heroStage() {
   const stage = document.querySelector('[data-hero-stage]');
-  if (!stage || !gsap || reduce.matches) return;
-  const ask = stage.querySelector('.hero-ask');
-  const brief = stage.querySelector('[data-hero-brief]');
-  const button = stage.querySelector('[data-hero-pause]');
-  const ids = (site.heroCycle || []).filter(id => site.demos?.[id]);
-  const slot = { centre: stage.querySelector('[data-hero-product]'), next: stage.querySelector('.hero-side--next'), prev: stage.querySelector('.hero-side--prev') };
-  if (!slot.centre || !slot.next || !slot.prev || !brief || ids.length < 3) return;
-
-  const opts = {
-    iconHref: site.iconSprite, icons: site.icons, lang: site.lang, basic: site.basic, basicIcons: site.basicIcons,
-    typeNames: site.text?.types, photos: site.photos, photoDir: site.photoDir, photoSizes: site.photoSizes,
-  };
-  const rtl = document.documentElement.dir === 'rtl';
-  const s = rtl ? -1 : 1;                                   // the side the next piece waits on: right, or left in Hebrew
-  const wide = matchMedia('(min-width: 1024px)');
-  const sideX = () => parseFloat(getComputedStyle(stage).getPropertyValue('--side-x')) || 72;
-  const DIM = 'brightness(.62) saturate(.8)', LIT = 'brightness(1) saturate(1)';
-  const at = {
-    // x: 0 always: GSAP reads the stylesheet's own translate as pixels, which would add to xPercent
-    centre: () => ({ x: 0, xPercent: 0, rotationY: 0, scale: 1, autoAlpha: 1, filter: LIT }),
-    next: () => ({ x: 0, xPercent: sideX() * s, rotationY: -28 * s, scale: .78, autoAlpha: .4, filter: DIM }),
-    prev: () => ({ x: 0, xPercent: -sideX() * s, rotationY: 28 * s, scale: .78, autoAlpha: .4, filter: DIM }),
-    gone: () => ({ x: 0, xPercent: -(sideX() + 44) * s, rotationY: 40 * s, scale: .6, autoAlpha: 0, filter: DIM }),
-    coming: () => ({ x: 0, xPercent: (sideX() + 44) * s, rotationY: -40 * s, scale: .6, autoAlpha: 0, filter: DIM }),
-  };
-  const place = () => { for (const role of ['centre', 'next', 'prev']) gsap.set(slot[role], at[role]()); };
-  // each frame takes the classes and the attributes of the place it now holds, so a resize, the styles and
-  // a screen reader agree with what shows
-  const assign = () => {
-    for (const [role, el] of Object.entries(slot)) {
-      el.classList.toggle('hero-side', role !== 'centre');
-      el.classList.toggle('hero-side--next', role === 'next');
-      el.classList.toggle('hero-side--prev', role === 'prev');
-      if (role === 'centre') { el.setAttribute('data-hero-product', ''); el.removeAttribute('aria-hidden'); el.style.zIndex = ''; }
-      else { el.removeAttribute('data-hero-product'); el.setAttribute('aria-hidden', 'true'); el.style.zIndex = ''; }
-    }
-  };
-
-  let held = false;        // the visitor pressed pause
-  let away = false;        // the tab is hidden, or the hero is off screen
-  let active = null;       // the timeline playing now
-  const stopped = () => held || away || reduce.matches;
-  const sync = () => { if (active) stopped() ? active.pause() : active.resume(); };
-  const play = tl => { active = tl; if (stopped()) tl.pause(); return tl; };
-
-  if (button) {
-    button.hidden = false;
-    button.addEventListener('click', () => {
-      held = !held;
-      button.setAttribute('aria-pressed', String(held));
-      button.setAttribute('aria-label', held ? button.dataset.labelPlay : button.dataset.labelPause);
-      sync();
-    });
-  }
-  let offscreen = false;
-  document.addEventListener('visibilitychange', () => { away = document.hidden || offscreen; sync(); });
-  new IntersectionObserver(([e]) => { offscreen = !e.isIntersecting; away = document.hidden || offscreen; sync(); }).observe(stage);
-  reduce.addEventListener('change', sync);
-
-  // the request writes itself: the last one runs back out, the next types in at an even pace
-  const write = (tl, text) => {
-    const old = brief.textContent;
-    const out = { n: old.length }, inn = { n: 0 };
-    tl.call(() => ask?.classList.add('is-typing'));
-    tl.to(out, { n: 0, duration: .22, ease: 'power1.in', onUpdate: () => { brief.textContent = old.slice(0, Math.round(out.n)); } });
-    tl.to(inn, { n: text.length, duration: Math.min(1.05, .25 + text.length * .012), ease: 'none',
-      onUpdate: () => { brief.textContent = text.slice(0, Math.round(inn.n)); } }, '>.08');
-    tl.call(() => { ask?.classList.remove('is-typing'); ask?.classList.add('is-thinking'); });
-  };
-
-  // a piece arriving at the front builds itself: a line of ocean light runs down the frame and its parts come
-  // up behind it, top to foot, as the visitor's own page does (live.js)
-  const scan = document.createElement('i');
-  scan.className = 'hero-scan';
-  scan.setAttribute('aria-hidden', 'true');
-  stage.append(scan);
-  const assemble = (tl, frame, at) => {
-    tl.call(() => {
-      const root = frame.firstElementChild;
-      if (!root) return;
-      const parts = root.querySelectorAll(':scope > *, :scope > * > *');
-      const s = stage.getBoundingClientRect();
-      const r = root.getBoundingClientRect();
-      gsap.set(scan, { left: r.left - s.left, width: r.width, top: r.top - s.top, autoAlpha: 0 });
-      gsap.timeline()
-        .to(scan, { autoAlpha: 1, duration: .12 })
-        .to(scan, { top: r.bottom - s.top, duration: .75, ease: 'power2.inOut' }, 0)
-        .to(scan, { autoAlpha: 0, duration: .25 }, .6);
-      gsap.fromTo(parts, { autoAlpha: 0, y: 14, filter: 'blur(4px)' },
-        { autoAlpha: 1, y: 0, filter: 'blur(0px)', duration: .6, ease: 'expo.out', stagger: { each: .028, from: 'start' },
-          clearProps: 'opacity,visibility,transform,filter' });
-    }, null, at);
-  };
-
-  const turn = (upcoming, text) => {
-    const tl = gsap.timeline();
-    write(tl, text);
-    tl.addLabel('turn', '>.25');
-    tl.call(() => document.dispatchEvent(new Event('hero:turn')), null, 'turn+=.3');
-    tl.call(() => ask?.classList.remove('is-thinking'), null, 'turn+=.45');
-    const { centre, next, prev } = slot;
-    if (wide.matches) {
-      // a quick, decided swing: the next piece sweeps to the front and builds itself there under a line of
-      // light, while the one on show swings back and the last one leaves
-      const D = 1.05, ease = 'expo.inOut';
-      tl.set(next, { zIndex: 3 }, 'turn');
-      tl.to(next, { ...at.centre(), duration: D, ease }, 'turn');
-      tl.to(centre, { ...at.prev(), duration: D, ease }, 'turn');
-      tl.to(prev, { ...at.gone(), duration: D * .6, ease: 'power3.in' }, 'turn');
-      assemble(tl, next, `turn+=${D * .62}`);
-      // the frame that left comes back round with the piece after next, from beyond the far side
-      tl.call(() => renderPreview(upcoming, prev, opts), null, `turn+=${D * .6}`);
-      tl.set(prev, at.coming(), `turn+=${D * .6}`);
-      tl.to(prev, { ...at.next(), duration: .9, ease: 'expo.out' }, `turn+=${D * .62}`);
-    } else {
-      tl.to(centre, { autoAlpha: 0, y: -12, duration: .45, ease: 'power2.in' }, 'turn');
-      tl.call(() => { renderPreview(upcoming, prev, opts); }, null, 'turn+=.45');
-      tl.set(next, { ...at.centre(), y: 18, autoAlpha: 0 }, 'turn+=.45');
-      tl.call(() => { slot.centre = next; slot.next = prev; slot.prev = centre; assign(); }, null, 'turn+=.45');
-      tl.to(next, { y: 0, autoAlpha: 1, duration: .8, ease: 'expo.out' }, 'turn+=.5');
-      assemble(tl, next, 'turn+=.5');
-      tl.set(centre, { ...at.prev(), y: 0 });
-      tl.set(prev, at.next());
-      return tl;
-    }
-    tl.call(() => { slot.centre = next; slot.next = prev; slot.prev = centre; assign(); });
-    return tl;
-  };
-
-  // a visitor's own page takes the front frame (live.js): the gallery stops for good where it stands
+  if (!stage) return;
   document.addEventListener('hero:hold', () => {
-    held = true;
-    active?.kill();
-    active = null;
-    place();
-    ask?.classList.remove('is-typing', 'is-thinking');
-    if (button) button.hidden = true;
-    // the visitor's page is the only one on show: the neighbours step away and the front frame grows (styles.css)
     stage.classList.add('is-yours');
-    if (wide.matches) {
-      gsap.to(slot.next, { ...at.coming(), duration: 1.1, ease: 'power3.inOut' });
-      gsap.to(slot.prev, { ...at.gone(), duration: 1.1, ease: 'power3.inOut' });
-    }
+    stage.querySelector('.hero-ask')?.classList.remove('is-typing', 'is-thinking');
   }, { once: true });
-
-  pointerLight(gsap, stage.closest('.hero'));
-  place();
-  wide.addEventListener('change', place);
-
-  const hold = sec => gsap.timeline().to({}, { duration: sec });
-  const preload = id => {
-    const name = site.demos[id]?.icon;
-    if (name && site.photos?.includes(name)) new Image().src = `${site.photoDir}${name}-720.webp`;
-  };
-
-  (async () => {
-    let i = 0;
-    preload(ids[2 % ids.length]);
-    await play(hold(2.2));                       // the gallery the build wrote has just entered with the page
-    for (;;) {
-      const nextId = ids[(i + 1) % ids.length];
-      const upcoming = site.demos[ids[(i + 2) % ids.length]];
-      await play(turn(upcoming, site.demos[nextId].brief || ''));
-      i = (i + 1) % ids.length;
-      preload(ids[(i + 2) % ids.length]);
-      await play(hold(2.4));
-    }
-  })();
+  const gsap = window.gsap;
+  if (gsap && !reduce.matches) pointerLight(gsap, stage.closest('.hero'));
 }
 
 /* The services as a showreel, from 1024px with motion (styles.css #services.is-reel): the section pins
@@ -484,8 +319,8 @@ function polish() {
   }
 }
 
-/* The effects a visitor notices: the headline's gleam (once after the hero enters, and each time the
-   gallery turns: heroCycle sends 'hero:turn'), and a champagne ring that follows the pointer a beat
+/* The effects a visitor notices: the headline's gleam (once after the hero enters, and again on any
+   'hero:turn'), and a champagne ring that follows the pointer a beat
    behind, opens over anything that can be pressed and closes on press. A touch screen and reduced
    motion get neither; the system pointer always stays. */
 function effects() {
@@ -534,7 +369,7 @@ function effects() {
   try { real = heroOcean(hero); } catch (e) { console.warn('ocean', e); }
   if (!real) try { heroSea(hero); } catch (e) { console.warn('sea', e); }
 }
-heroCycle();
+heroStage();
 live(site);
 let ball = false;
 try { ball = sphere(); } catch (e) { console.warn('app: sphere', e); }

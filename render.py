@@ -369,14 +369,12 @@ def render_hero(p):
         f'      <div class="btn-row hero__order" data-nojs>{p.cta("btn btn--secondary")}</div>\n'
         '    </div>\n'
         '    <div class="hero__media hero__media--ui span-6 start-7" data-ui="" data-visual data-hero-stage>\n'
-        f'      <p class="sr-only">{p.t(h["sr_cycle"])}</p>\n'
-        f'      <div class="hero-ask" aria-hidden="true"><span class="hero-ask__label">{p.t(h["window_label"])}</span>'
+        f'      <div class="hero-ask"><span class="hero-ask__label">{p.t(h["window_label"])}</span>'
         f'<span class="hero-ask__text" data-hero-brief>{esc(brief)}</span></div>\n'
         f'      <div class="hero-product" data-hero-product>{p.product(demo)}</div>\n'
-        # the gallery's neighbours, frames of the same size: the cycle's next and last products, turned back on
-        # either side (app.js turns the gallery; below 1024px they are hidden)
-        f'      <div class="hero-product hero-side hero-side--next" aria-hidden="true">{p.product(p.shared["hero_cycle"][1])}</div>\n'
-        f'      <div class="hero-product hero-side hero-side--prev" aria-hidden="true">{p.product(p.shared["hero_cycle"][-1])}</div>\n'
+        # one sample stands here, still (the client asked for the turning frames beside it to go): the 360
+        # gallery below shows the rest
+
         # under the visitor's own page, once it is built (live.js): what it is, and the two ways on from it,
         # the real one ordered on WhatsApp with their request in the message, or another wording
         '      <div class="hero-yours" data-hero-yours hidden>\n'
@@ -385,10 +383,6 @@ def render_hero(p):
         f'{p.wa_mark()}{p.t(v["order"])}{ARROW}</a>'
         f'<button class="btn btn--secondary" type="button" data-yours-again>{p.t(v["retry"])}</button></div>\n'
         '      </div>\n'
-        # app.js shows it once the cycle runs; with no script, or under reduced motion, the flyer stands still
-        f'      <button class="hero-pause" type="button" data-hero-pause aria-pressed="false" hidden'
-        f' data-label-pause="{p.t(p.c["a11y"]["pause"])}" data-label-play="{p.t(p.c["a11y"]["play"])}"'
-        f' aria-label="{p.t(p.c["a11y"]["pause"])}"><span aria-hidden="true"></span></button>\n'
         '    </div>\n'
         '  </div></div>\n'
         # the seven product templates, unfilled: the live preview (live.js) and the gallery draw from them
@@ -904,7 +898,6 @@ def page_data(p):
                      for k in shared["services_order"]],
         "text": filled({k: c[k] for k in ("a11y", "preview", "order", "wa", "types", "how")}, c),
         "demos": demos,
-        "heroCycle": shared["hero_cycle"],
         "sceneDemo": shared["scene_demo"],
         "iconSprite": f"{p.base}assets/icons.svg",
         # the live preview shows a business's photograph only by a name on this list

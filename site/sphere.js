@@ -8,7 +8,8 @@
 // -2048.webp on phones). Corners are rounded and smoothed per pixel; the edge of the screen falls into shade.
 //
 //   mouse: drag in any direction, a throw glides on; hover lifts a tile; a click opens the full screen
-//   touch: drag sideways (the page still scrolls up and down, and the wall rolls with the scroll)
+//   scroll: the section is held on screen for a while and the page's scroll turns the wall up and down
+//   touch: drag sideways; up and down is the scroll (in the full screen a finger turns it every way)
 //   keyboard (one Tab stop): the arrows turn it, Home brings it back, Escape leaves the full screen
 //   full screen: the wheel and the trackpad turn it in both directions
 // It drifts slowly while nobody touches it. Under reduced motion it neither drifts, glides nor rolls with
@@ -36,9 +37,8 @@ uniform vec3 uAccent;
 void main() {
   vec2 frag = vec2(gl_FragCoord.x, uRes.y - gl_FragCoord.y);
   vec2 c = 0.5 * uRes;
-  float R = 0.5 * length(uRes);
-  vec2 q = (frag - c) / R;
-  float r2 = dot(q, q);
+  vec2 q = (frag - c) / c;                         // each axis against its own half: the top and the foot
+  float r2 = 0.5 * dot(q, q);                      // bend as hard as the sides; the corners reach 1
   float warp = 1.0 + uK * r2;
   vec2 w = (frag - c) * warp / uTile + uOff;      // the wall, in tiles
   vec2 cell = floor(w);
@@ -66,7 +66,7 @@ void main() {
 
   vec3 o = mix(uBg, col, inside);
   // the wall turns away from you at the edges: it falls into shade
-  float r = sqrt(r2);
+  float r = sqrt(r2) * 1.2;
   o = mix(uBg * 0.7, o, 0.18 + 0.82 * smoothstep(1.12, 0.32, r));
   gl_FragColor = vec4(o, 1.0);
 }`;
@@ -107,6 +107,12 @@ export function sphere() {
   const accent = rgb(css.getPropertyValue('--accent')) || [0.11, 0.56, 0.72];
 
   root.prepend(canvas);
+  // the stage holds the heading, the wall and the close button on screen while the page scrolls through the
+  // section (fx.css makes the section taller and the stage sticky): that scroll turns the wall up and down
+  const stage = document.createElement('div');
+  stage.className = 'gallery__stage';
+  stage.append(...section.children);
+  section.append(stage);
   section.classList.add('is-sphere');
   root.classList.add('is-live');
 
@@ -117,6 +123,7 @@ export function sphere() {
   let visible = false, raf = 0, last = 0, idle = 0, immersive = false;
   const home = { x: ox, y: oy };
   const DRIFT = reduce ? 0 : (rtl ? -0.05 : 0.05);              // tiles a second
+  const K = 0.3;                                                // how hard the screen bends at its edges
 
   function size() {
     const r = root.getBoundingClientRect();
@@ -157,7 +164,7 @@ export function sphere() {
     gl.uniform2f(U.uRes, W, H);
     gl.uniform2f(U.uOff, ox, oy + sy);
     gl.uniform1f(U.uTile, tile);
-    gl.uniform1f(U.uK, W < H ? 0.24 : 0.34);
+    gl.uniform1f(U.uK, K);
     gl.uniform1f(U.uGap, 0.05);
     gl.uniform1f(U.uRad, 0.022);
     gl.uniform1f(U.uReady, ready);
@@ -170,9 +177,9 @@ export function sphere() {
 
   // the tile under a point of the screen: the shader's own sum, run once
   function cellAt(x, y) {
-    const cx = W / 2, cy = H / 2, R = 0.5 * Math.hypot(W, H);
+    const cx = W / 2, cy = H / 2;
     const px = x * dpr - cx, py = y * dpr - cy;
-    const warp = 1 + (W < H ? 0.24 : 0.34) * (px * px + py * py) / (R * R);
+    const warp = 1 + K * 0.5 * ((px / cx) ** 2 + (py / cy) ** 2);
     const wx = px * warp / tile + ox, wy = py * warp / tile + oy + sy;
     const fx = wx - Math.floor(wx), fy = wy - Math.floor(wy), g = 0.025;
     if (fx < g || fx > 1 - g || fy < g || fy > 1 - g) return null;
@@ -195,9 +202,12 @@ export function sphere() {
         if (!hover.on && !immersive) { ox += DRIFT * calm * dt; oy += DRIFT * 0.3 * calm * dt; }
       }
     }
-    if (!reduce && !immersive) {
+    if (!immersive) {
+      // while the stage is held, every pixel the page scrolls moves the wall one pixel up: before and after,
+      // the stage itself moves, so the wall goes on under the finger at one even speed the whole way
       const r = section.getBoundingClientRect();
-      sy = -r.top / (tile / dpr) * 0.3;                    // the wall rolls a little faster than the page
+      const held = Math.min(Math.max(-r.top, 0), Math.max(0, r.height - stage.offsetHeight));
+      sy = held * dpr / tile;
     }
     ready += (readyTo - ready) * Math.min(1, dt * 3);
     lift += (liftTo - lift) * Math.min(1, dt * 10);
@@ -221,7 +231,7 @@ export function sphere() {
     pointer = [e.clientX - r.left, e.clientY - r.top];
     if (drag && e.pointerId === drag.id) {
       const now = performance.now();
-      const dx = e.clientX - drag.x, dy = drag.type === 'touch' ? 0 : e.clientY - drag.y;
+      const dx = e.clientX - drag.x, dy = drag.type === 'touch' && !immersive ? 0 : e.clientY - drag.y;   // a finger's up and down scrolls the page, which turns the wall too
       const k = dpr / tile;
       ox -= dx * k; oy -= dy * k;
       const span = Math.max(8, now - drag.t) / 1000;
@@ -278,7 +288,7 @@ export function sphere() {
   const closeBtn = section.querySelector('[data-gallery-close]');
   function open() {
     if (immersive) return;
-    immersive = true; sy = 0;
+    immersive = true;
     section.classList.add('is-immersive');
     document.documentElement.classList.add('gal-open');
     if (closeBtn) closeBtn.hidden = false;
@@ -298,6 +308,7 @@ export function sphere() {
 
   // ---- size, sight and the picture
   new ResizeObserver(size).observe(root);
+  addEventListener('scroll', kick, { passive: true });
   new IntersectionObserver(([en]) => {
     visible = en.isIntersecting;
     if (visible) { load(); kick(); }
