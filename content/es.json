@@ -87,6 +87,7 @@
     "d_wa": "Hola, vi {business} ({service}) en la galería y me gustaría un trabajo así para mi negocio."
   },
   "pricing": {
+    "from_label": "desde",
     "h2": "Cuánto cuesta",
     "lead": "Tres puntos de partida: una página, un sitio y un sistema. Los demás servicios, justo debajo.",
     "all": "Todos los servicios y precios"

@@ -11,18 +11,21 @@ main > #process.proc { --ink: #f4f0e8; --muted: #b4afa6; --line: rgb(244 240 232
 .proc__pin { position: sticky; top: 0; height: 100vh; height: 100svh; display: flex; align-items: center;
   padding-block: calc(var(--nav) + clamp(16px, 3vh, 36px)) clamp(20px, 4vh, 44px); }
 .proc__pin > .wrap { height: 100%; }
-.proc__grid { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); gap: clamp(32px, 5vw, 88px); align-items: center; height: 100%; }
+/* on the page's twelve columns, so the stage starts on the line every other split on the page starts on */
+.proc__grid { display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); column-gap: var(--gutter); align-items: center; height: 100%; }
+.proc__text { grid-column: 1 / span 5; }
+.proc__stage { grid-column: 7 / -1; }
 .proc__text h2 { color: var(--ink); }
 .proc__steps { position: relative; display: grid; gap: clamp(20px, 3.4vh, 34px); margin: var(--head-gap) 0 0; padding: 0; padding-inline-start: 30px; list-style: none; }
 .proc__steps::before, .proc__steps::after { content: ""; position: absolute; inset-inline-start: 0; top: 4px; width: 1px; }
 .proc__steps::before { bottom: 4px; background: var(--line); }
 .proc__steps::after { height: calc((100% - 8px) * var(--proc-p, 1)); background: var(--accent); box-shadow: 0 0 12px var(--accent); }
-.proc__step { display: grid; grid-template-columns: auto minmax(0, 1fr); gap: 16px; transition: opacity .7s cubic-bezier(.22, 1, .36, 1); }
+.proc__step { display: grid; grid-template-columns: auto minmax(0, 1fr); gap: 16px; }
 .proc__no { padding-top: .3em; font: 400 12px/1.4 var(--font-mono); letter-spacing: .16em; color: var(--accent); }
 .proc__step h3 { margin: 0 0 6px; font-size: clamp(19px, 1.6vw, 24px); color: var(--ink); }
 .proc__step p { margin: 0; max-width: 44ch; font-size: 16.5px; line-height: 1.6; color: var(--muted); }
-.proc.is-live .proc__step { opacity: .5; }
-.proc.is-live .proc__step.is-on { opacity: 1; }
+.proc__step :is(h3, .proc__no) { transition: opacity .7s cubic-bezier(.22, 1, .36, 1); }
+.proc.is-live .proc__step:not(.is-on) :is(h3, .proc__no) { opacity: .5; }
 
 /* the stage: she sits on the stage's left in an armchair under a lamp, her phone up close on its right */
 .proc__stage { --pw: clamp(260px, 44%, 330px); position: relative; height: 100%; max-height: 820px; min-height: 0; }
@@ -129,7 +132,7 @@ main > #process.proc:not(.is-live) { height: auto; min-height: 100vh; min-height
 /* the laptops and landscape tablets: the list takes half the width, so its longest language keeps to the
    screen, and the phone narrows so she keeps her size beside it */
 @media (min-width: 900px) and (max-width: 1279px) {
-  .proc__grid { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: clamp(28px, 4vw, 56px); }
+  .proc__text { grid-column: 1 / span 6; }
   .proc__steps { gap: clamp(14px, 2.4vh, 26px); }
   .proc__step h3 { font-size: 19px; }
   .proc__step p { font-size: 15px; line-height: 1.5; }
@@ -141,6 +144,7 @@ main > #process.proc:not(.is-live) { height: auto; min-height: 100vh; min-height
 
 @media (max-width: 899px) {
   .proc__grid { grid-template-columns: minmax(0, 1fr); grid-template-rows: auto minmax(0, 1fr); gap: 16px; align-items: stretch; }
+  .proc__text, .proc__stage { grid-column: 1 / -1; }
   .proc__steps { margin-top: 16px; }
   .proc.is-live .proc__steps { padding-inline-start: 0; }
   .proc.is-live .proc__steps::before, .proc.is-live .proc__steps::after { display: none; }
@@ -212,6 +216,7 @@ main > #wall > .gallery__head { flex: none; height: auto; min-height: 0; display
 .gal:not(.is-live) .gal__card { position: relative; }
 @media (max-width: 639px) {
   main > #wall > .gallery__head { flex-direction: column; align-items: start; }
+  .gallery__hint { flex: 0 1 auto; max-width: 100%; line-height: 1.35; }   /* the hint wraps inside the page's edges */
   .gal { min-height: 380px; }
 }
 
@@ -248,7 +253,7 @@ main > #zoom > .zoom__head { flex: none; height: auto; min-height: 0; }
 /* ---------- the desk as a ball (sphere.js): the section is two and a half screens tall and its stage stays
    on screen through it, so the page's scroll turns the wall up and down; the canvas fills the stage, the
    heading lies over its foot on a shade, the full screen fixes the stage over the page */
-main > #wall.gallery.is-sphere { position: relative; display: block; height: 240svh; min-height: 0; padding: 0; overflow: clip; background: #0b0c0d; }
+main > #wall.gallery.is-sphere { position: relative; display: block; height: 200svh; min-height: 0; padding: 0; overflow: clip; background: #0b0c0d; }
 /* no edge between the first screen and the gallery: the first screen's own ground (its colour and grain) runs on
    over the top of the ball and thins out, so the pieces come up out of it. It lies at the section's top, not on
    the stage, so it scrolls away as the stage takes the screen */

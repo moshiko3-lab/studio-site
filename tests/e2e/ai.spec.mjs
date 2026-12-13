@@ -2,7 +2,7 @@
 // (the real one exists only inside a Claude viewer). What the visitor writes is sent with the brief, Claude's
 // answer is what gets drawn, its headline shows on the desk's screen while it streams, and a refusal or a
 // failure still ends in a page: the basic one, with the note only when the AI failed.
-import { test, expect } from '@playwright/test';
+import { test, expect } from './fixtures.mjs';
 
 const REPLY = {
   type: 'landing', lang: 'he', palette: 'p2', fonts: 'f1', icon: 'scissors',

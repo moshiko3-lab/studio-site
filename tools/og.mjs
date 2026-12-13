@@ -33,7 +33,7 @@ body::before, body::after { content: none !important; }
 const b = await chromium.launch();
 for (const [lang, url] of Object.entries(LANGS)) {
   const page = await (await b.newContext({ viewport: { width: 1200, height: 630 }, deviceScaleFactor: 1 })).newPage();
-  await page.addInitScript(() => { try { sessionStorage.setItem('marea-intro', '1'); } catch {} });
+  await page.addInitScript(() => { try { sessionStorage.setItem('mo-intro', '1'); } catch {} });
   await page.goto(BASE + url, { waitUntil: 'networkidle' });
   await page.evaluate(async ({ css, lang }) => {
     const rtl = document.documentElement.dir === 'rtl';

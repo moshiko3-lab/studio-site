@@ -1,7 +1,7 @@
 // The order section (order.js). Test 4: in every language the wizard opens WhatsApp with its message, in the
 // page's language, holding the service, the business, the description and the time. Test 9: the form against
 // the `lead` function, answered 200, 500, and not in time; and without a functions address it goes to WhatsApp.
-import { test, expect } from '@playwright/test';
+import { test, expect } from './fixtures.mjs';
 import { readFileSync } from 'node:fs';
 
 const text = lang => JSON.parse(readFileSync(new URL(`../../content/${lang}.json`, import.meta.url), 'utf8'));

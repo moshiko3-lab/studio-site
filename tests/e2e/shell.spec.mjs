@@ -1,6 +1,6 @@
 // The page shell in three languages: language and direction, the language switch, a clean console,
 // no sideways scroll, prices in dollars, and a keyboard that reaches every control with a visible ring.
-import { test, expect } from '@playwright/test';
+import { test, expect } from './fixtures.mjs';
 
 const LANGS = [
   { code: 'he', dir: 'rtl', base: '/' },

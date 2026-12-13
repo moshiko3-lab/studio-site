@@ -475,7 +475,8 @@ def render_prices(p):
     cards = []
     for key in PRICE_KEYS:
         item = s["items"][key]
-        amount = p.t(s["from"]).replace("{price}", f'<b class="price__n">{esc(p.price(key))}</b>')
+        # the label stands on its own line over the big number, so it is a word, not "from {price}"
+        amount = f'{p.t(pr["from_label"])} <b class="price__n">{esc(p.price(key))}</b>'
         cards.append(
             f'<article class="card price span-4 m-nolift"><h3>{p.t(item["name"])}</h3>'
             f'<p class="price__from svc__price">{amount}</p>'
@@ -706,7 +707,7 @@ def process_chat(p):
 def render_process(p):
     pr = p.c["process"]
     steps = "".join(
-        f'<li class="proc__step"><span class="proc__no" aria-hidden="true">{i + 1:02d}</span>'
+        f'<li class="proc__step{" is-on" if i == 0 else ""}"><span class="proc__no" aria-hidden="true">{i + 1:02d}</span>'
         f'<div><h3>{p.t(s["title"])}</h3><p>{p.t(s["text"])}</p></div></li>'
         for i, s in enumerate(pr["steps"]))
     return (
@@ -722,7 +723,7 @@ def render_faq(p):
     q = p.c["faq"]
     items = "".join(f'<details open><summary>{p.t(i["q"])}</summary><p>{p.t(i["a"])}</p></details>' for i in q["items"])
     return (
-        '<section class="section" id="faq" aria-labelledby="faq-h">\n  <div class="wrap"><div class="grid">\n'
+        '<section class="section" id="faq" aria-labelledby="faq-h">\n  <div class="wrap"><div class="grid faq-grid">\n'
         f'    <div class="span-5 faq-head"><h2 id="faq-h">{p.t(q["h2"])}</h2>'
         f'<p><a class="link" href="#order">{p.t(p.c["nav"]["cta"])}</a></p></div>\n'
         f'    <div class="faq span-6 start-7">{items}</div>\n'
@@ -1044,12 +1045,12 @@ def head_home(p):
     b = p.base
     return "\n".join([
         "<script>document.documentElement.classList.add('js')</script>",
-        # the entrance: once a session, never under reduced motion or saved data, nor for a test browser
-        # (navigator.webdriver: automated checks see the page itself), unless the address asks for it (?intro);
+        # the entrance: once a session, never under reduced motion or saved data, unless the address asks for
+        # it (?intro); a test that wants the page at once keeps 'mo-intro' in its session (tests/e2e/fixtures.mjs);
         # the gate's inline loader (GATE_LOADER) runs it. A browser that refuses storage still gets the gate.
         "<script>(function(){try{var d=document.documentElement,c=navigator.connection,seen=false,force=/[?&]intro\\b/.test(location.search);"
         "try{seen=!!sessionStorage.getItem('mo-intro')}catch(e){}"
-        "if(!force&&(seen||navigator.webdriver||matchMedia('(prefers-reduced-motion: reduce)').matches||(c&&c.saveData)))return;"
+        "if(!force&&(seen||matchMedia('(prefers-reduced-motion: reduce)').matches||(c&&c.saveData)))return;"
         "d.classList.add('intro-on')}catch(e){}})()</script>",
         "<script>document.documentElement.classList.add('mo-js');setTimeout(()=>document.documentElement.classList.add('mo-safe'),2500)</script>",
         f'<link rel="modulepreload" href="{b}assets/kit/moments/moments.js">',

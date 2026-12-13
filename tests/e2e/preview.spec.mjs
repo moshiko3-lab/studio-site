@@ -1,7 +1,7 @@
 // The preview renderer (site/preview.js): each of the seven product types is drawn from its own template into
 // its own frame, inside the result box and with no sideways scroll, at 1280 and at 390 (the two projects);
 // and text from the data stays text: markup in it never becomes an element and never runs.
-import { test, expect } from '@playwright/test';
+import { test, expect } from './fixtures.mjs';
 
 const TYPES = {
   landing: { cls: 'pd--landing', frame: 'laptop-phone', photo: true },

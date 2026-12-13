@@ -1,7 +1,7 @@
 // The screens reel in the hero: after the visitor writes, four screens of the product are built one after another,
 // with a tab for each. During the build the tabs wait and "show all" ends it; after it the tabs, the arrow keys and
 // the next button move between screens. Under reduced motion every screen is ready at once.
-import { test, expect } from '@playwright/test';
+import { test, expect } from './fixtures.mjs';
 
 // the test build names a functions URL that does not exist: refuse it at once, so the basic page is drawn
 async function ask(page, words, path = '/') {

@@ -1,27 +1,22 @@
 [
   {
-    "check": "sample-label",
-    "target": "article#work-manager > p",
-    "reason": "The SHOKOGI system is real and in use; its screenshot shows invented names because the client's crew and customer names may not be published (the spec's privacy rule). The note says so plainly instead of passing them off as real data."
+    "check": "focus-visible",
+    "target": "input#hero-try",
+    "reason": "The field and its button share one pill (.hero-try__box); focus draws the ring on that pill (:focus-within: a 1px accent line and a 4px accent halo), so the field does change on focus, one box out from where the check looks."
   },
   {
-    "check": "empty-area",
-    "target": "section#how",
-    "reason": "#how is the kit's product-assembles-into-its-action scene, its markup unchanged: the rows above its screen are the scene's own scroll runway while the screen assembles, not an empty block."
+    "check": "pinned",
+    "target": "section#process > div.proc__pin",
+    "reason": "The process is the page's scroll moment the client asked for: a person orders on her phone and the chat plays the three steps as the page scrolls. It is two screens, its stage held by CSS sticky; under reduced motion it rests with the whole chat written."
   },
   {
-    "check": "container-edges",
-    "target": "section#how",
-    "reason": "#how is the kit's scene markup (scenes/product-assembles-into-its-action), which builds its own stage instead of a .wrap; its words and its screen sit on the page's container lines."
+    "check": "pinned",
+    "target": "section#wall > div.gallery__stage",
+    "reason": "The 360 gallery the client asked for: its stage is held for one screen while the page's scroll turns the wall; the section is exactly two screens, and without WebGL a plain row of the same work stands in."
   },
   {
-    "check": "container-edges",
-    "target": "div.cx-prompt__box",
-    "reason": "fx-prompt draws its visible card 20px inside this box (component.css --inset), leaving the margin for the glow to bloom outward; the card itself runs 80-680px, on the container's left line."
-  },
-  {
-    "check": "off-grid",
-    "target": "span#pv-count",
-    "reason": "The counter chip sits 14px inside the prompt's card, which fx-prompt draws as the box's ::before at the 24px margin; the checker sees only the box at 4px (its glow margin), so it reads the card's padding as off the margin."
+    "check": "scroll-reveal",
+    "target": "section#process",
+    "reason": "Part of the same process moment: the step titles beside the chat light as the chat reaches their step (scroll-linked inside its own pinned section), the first lit from the start, every step's text at full contrast throughout."
   }
 ]

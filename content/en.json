@@ -86,6 +86,7 @@
     "d_wa": "Hi, I saw {business} ({service}) in your gallery and would like work like it for my business."
   },
   "pricing": {
+    "from_label": "from",
     "h2": "What it costs",
     "lead": "Three starting points: a page, a website and a system. The other services are listed underneath.",
     "all": "All services and prices"

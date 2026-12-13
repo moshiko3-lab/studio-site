@@ -16,6 +16,8 @@ body::before { content: ""; position: fixed; inset: 0; z-index: 94; pointer-even
 .nav { inset: calc(var(--frame-w) + 8px) var(--frame-w) auto; height: 56px; background: transparent; border-bottom: 0; }
 .nav::before { content: none; }
 .nav__bar { gap: 10px; }
+/* the header is inset by the frame, so its row keeps the page's edges by taking the frame back from its margin */
+.nav > .nav__bar { width: min(100% - 2 * (var(--gut) - var(--frame-w)), var(--container)); }
 .nav__logo, .nav__links, .nav .lang, .snd, .nav__toggle {
   background: rgb(26 26 24 / .82); border: 1px solid rgb(244 240 232 / .1); border-radius: 999px; color: var(--p-ink); }
 .nav__logo, .nav .lang, .snd, .nav__toggle { -webkit-backdrop-filter: blur(14px) saturate(130%); backdrop-filter: blur(14px) saturate(130%); }

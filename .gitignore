@@ -19,3 +19,4 @@ __pycache__/
 
 # lint drafts made from content/*.json by tools/content_md.py
 content/*.md
+.taste-skill/gate/
