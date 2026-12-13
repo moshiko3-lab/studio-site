@@ -80,13 +80,13 @@ export function live(site) {
       onComplete: () => { ask?.classList.remove('is-typing'); ask?.classList.add('is-thinking'); } });
   }
 
-  // the page builds: the frame comes up, then its parts one after another, top to foot
+  // the page builds: the frame pops up to the front, then its parts one after another, top to foot
   function build(mount) {
     const root = mount?.firstElementChild;
     const g = gsap();
     if (!root || !g) return;
     const parts = root.querySelectorAll(':scope > *, :scope > * > *');
-    g.fromTo(root, { autoAlpha: 0, y: 28, scale: .965 }, { autoAlpha: 1, y: 0, scale: 1, duration: 1, ease: 'expo.out', clearProps: 'transform,opacity,visibility' });
+    g.fromTo(root, { autoAlpha: 0, y: 46, scale: .82 }, { autoAlpha: 1, y: 0, scale: 1, duration: 1.05, ease: 'back.out(1.25)', clearProps: 'transform,opacity,visibility' });
     g.from(parts, { autoAlpha: 0, y: 18, duration: .8, ease: 'expo.out', stagger: .045, delay: .12, clearProps: 'transform,opacity,visibility' });
   }
 
@@ -127,19 +127,26 @@ export function live(site) {
     // the hero's own line stays for screen readers: on screen, the bar's light and the row under the page say it
     if (fromHero && stage) out?.classList.add('sr-only');
     if (section.actions) section.actions.hidden = true;
+    const centre = stage?.querySelector('[data-hero-product]');
     if (fromHero && stage) {
+      // another wording: the last page goes, so the man at the desk is back at work on the new one
+      if (centre?.firstElementChild) { centre.replaceChildren(); const row = stage.querySelector('[data-hero-yours]'); if (row) row.hidden = true; }
       document.dispatchEvent(new Event('hero:hold'));
-      // the gallery comes up under the bar, so the page builds where the visitor is looking
+      // the stage comes up under the bar if its foot is past the screen, so the page builds where they look
       const nav = document.querySelector('.nav, header')?.offsetHeight || 0;
-      const top = stage.getBoundingClientRect().top + scrollY - nav - 12;
-      if (top > scrollY + 40) scrollTo({ top, behavior: reduce.matches ? 'auto' : 'smooth' });
+      const r = stage.getBoundingClientRect();
+      if (r.bottom > innerHeight) scrollTo({ top: r.top + scrollY - nav - 12, behavior: reduce.matches ? 'auto' : 'smooth' });
       write(text);
     }
     const shown = statuses(out);
     const [result] = await Promise.all([answer(text), shown.min]);
     shown.stop();
+    // ready: the man leans back and the screen's light swells (desk.js), then the page comes up in front
+    if (fromHero && centre) {
+      document.dispatchEvent(new Event('hero:ready'));
+      if (!reduce.matches) await new Promise(r => setTimeout(r, 650));
+    }
 
-    const centre = stage?.querySelector('[data-hero-product]');
     try {
       if (fromHero && centre) {
         renderPreview(result.data, centre, opts);

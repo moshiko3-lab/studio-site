@@ -642,7 +642,7 @@ main > #services.is-reel > .wrap::before { content: ""; grid-area: stage; z-inde
 .hero.hero--split .hero__kicker { font-size: 13px; letter-spacing: .2em; text-transform: uppercase; color: var(--muted); }
 [lang="he"] .hero.hero--split .hero__kicker { letter-spacing: .04em; font-size: 14.5px; }
 .hero.hero--split .hero__kicker .dot { background: var(--accent); }
-.hero.hero--split h1 { font-weight: 500; font-size: clamp(30px, 3.5vw, 56px); line-height: 1.06; letter-spacing: -0.035em; color: var(--ink); margin-top: 22px; text-wrap: balance; }
+.hero.hero--split h1 { font-weight: 500; font-size: clamp(23px, 2.7vw, 42px); line-height: 1.06; letter-spacing: -0.035em; color: var(--ink); margin-top: 22px; text-wrap: balance; }
 [lang="he"] .hero.hero--split h1 { letter-spacing: -0.01em; }
 /* the client's closing line: its own line, in the sea's blue */
 .hero.hero--split h1 .hero__tail { display: block; margin-top: 0.18em; color: #5fc4e6; -webkit-text-fill-color: #5fc4e6; }
@@ -701,6 +701,13 @@ main > #services.is-reel > .wrap::before { content: ""; grid-area: stage; z-inde
 /* a narrower desktop: the neighbours closer in, mostly behind the piece on show */
 @media (min-width: 1024px) and (max-width: 1279px) { .hero.hero--split .hero__media.hero__media--ui { --side-x: 50; } }
 @media (max-width: 1023px) { .hero.hero--split .hero__media--ui > .hero-side { display: none; } }
+/* a phone: the panel takes its own height (the kit's flex: 1 1 0 left it the screen's remainder, 240px, and
+   the sample spilled out of the hero under the gallery), so the whole flyer shows and the hero grows to hold it */
+@media (max-width: 639px) {
+  .hero.hero--split .hero__media.hero__media--ui { flex: 0 0 auto; padding-bottom: 56px; }
+  .hero.hero--split .hero-product:has(> .pd--flyer) { height: auto; container-type: inline-size; }
+  .hero.hero--split .hero-product > .pd--flyer { --fw: min(64vw, 250px); }
+}
 @media (prefers-reduced-motion: reduce) { .hero.hero--split .hero-ask::before { animation: none; } }
 .nav .mark { background: #f4f0e8; }
 
@@ -782,6 +789,86 @@ html footer.footer--statement { --action: #1d8fb8; --action-ink: #121211; }
    neighbours that step away past the screen's sides) */
 main > section.hero.hero--split:has(.is-yours) { height: auto; min-height: 100vh; min-height: 100svh; }
 @media (max-width: 1023px) { .hero.hero--split .hero__media.hero__media--ui.is-yours { flex: none; } }
+/* the stage before anything is built: the request bar waits for the visitor's words, the frame for their
+   page, and the man at his desk is all there is (desk.js); once their page is in the frame he steps away and
+   it stands in front */
+.hero.hero--split .hero__media--ui:not(.is-yours) .hero-ask { display: none; }
+.hero.hero--split .hero-product:empty { display: none; }
+.hero.hero--split .hero__media--ui:has(.hero-product:not(:empty)) .hero-desk { display: none; }
+.hero.hero--split .hero__media.hero__media--ui:has(.hero-product:empty) { margin-top: clamp(18px, 3vh, 32px); padding-bottom: 0; gap: 18px; }
+/* until then the first screen is the headline, the box and the desk, in the middle of the screen */
+.hero.hero--split:has(.hero-product:empty) { display: flex; flex-direction: column; justify-content: center; padding-bottom: 3vh; }
+
+.hero-desk { position: relative; width: min(500px, 100%); aspect-ratio: 480 / 260; margin-inline: auto; direction: ltr; }
+.hero-desk > svg { position: absolute; inset: 0; width: 100%; height: 100%; overflow: visible; }
+.hero-desk line { stroke-linecap: round; fill: none; }
+.desk-floor { stroke: rgb(244 240 232 / .09); stroke-width: 1.5; }
+.desk-shade { fill: rgb(0 0 0 / .35); }
+.desk-glow { opacity: .28; transition: opacity .8s ease; }
+.hero-desk.is-typing .desk-glow { opacity: .5; }
+.hero-desk.is-working .desk-glow { opacity: .75; animation: desk-hum 1.4s ease-in-out infinite alternate; }
+.hero-desk.is-done .desk-glow { opacity: 1; transition-duration: .35s; }
+@keyframes desk-hum { to { opacity: .55; } }
+.desk-chair line { stroke: #3a3a35; stroke-width: 6; }
+.desk-chair line:first-child { stroke-width: 9; }
+.desk-chair line:nth-child(3), .desk-chair line:nth-child(4) { stroke-width: 4; }
+.desk-chair circle { fill: #3a3a35; }
+.desk-desk line { stroke: #34302a; stroke-width: 5; }
+.desk-top { fill: #4a4239; }
+.desk-stand { fill: #2a2a27; }
+.desk-bezel { fill: #0c0d0d; stroke: rgb(244 240 232 / .22); stroke-width: 1; }
+.desk-glass { fill: #0b1e27; }
+.hero-desk.is-done .desk-glass { fill: #12384a; transition: fill .3s ease; }
+.desk-keys { fill: #2c2c29; stroke: rgb(244 240 232 / .16); stroke-width: .8; }
+.desk-mug { fill: #e9e4d9; }
+.desk-handle { fill: none; stroke: #e9e4d9; stroke-width: 2; }
+.desk-steam { fill: none; stroke: rgb(244 240 232 / .3); stroke-width: 1.6; stroke-linecap: round; animation: desk-steam 3.2s ease-in-out infinite; }
+.desk-steam--2 { animation-delay: -1.6s; }
+@keyframes desk-steam { 0% { opacity: 0; transform: translateY(6px); } 35% { opacity: 1; } 100% { opacity: 0; transform: translateY(-10px); } }
+.m-shirt { stroke: #1d8fb8; } .m-shirt.m-far { stroke: #12607d; }
+.m-skin { stroke: #d9a982; fill: #d9a982; } .m-skin.m-far { stroke: #b0835f; fill: #b0835f; }
+.m-pants { stroke: #4b4b46; } .m-pants.m-far { stroke: #34342f; }
+.m-shoe { stroke: #ece7dc; stroke-width: 8; } .m-shoe.m-far { stroke: #b9b4aa; }
+.m-torso { stroke-width: 25; }
+.m-neck { stroke-width: 9; }
+.m-sleeve { stroke-width: 10.5; }
+.m-fore { stroke-width: 8; fill: none; }
+.m-pants { stroke-width: 15; } .m-shin { stroke-width: 12.5; }
+.m-hair { fill: #3a2d24; }
+.m-eye { fill: #1a1714; }
+/* the screen's glass, laid over the drawing's: its words sized to the glass */
+.hero-desk__screen { position: absolute; left: 59.79%; top: 16.54%; width: 26.88%; height: 30.77%; overflow: hidden; border-radius: 3px;
+  container-type: inline-size; color: #bfe6f3; text-align: start; }
+/* sized from the glass (the glass is the container, so its own size is read by what is inside it) */
+.desk-scr { position: absolute; inset: 0; padding: 7cqw; opacity: 0; transition: opacity .3s ease; font: 400 8cqw/1.4 var(--font-mono, ui-monospace, monospace); }
+[lang="he"] .desk-scr { font-family: var(--font-text); }
+.hero-desk.is-idle .desk-scr--wait, .hero-desk.is-typing .desk-scr--type, .hero-desk:is(.is-working, .is-done) .desk-scr--build { opacity: 1; }
+.desk-scr--type { word-break: break-word; overflow: hidden; display: flex; flex-wrap: wrap; align-content: flex-start; gap: 0 .4em; }
+[dir="rtl"] .desk-scr--type { direction: rtl; }
+.desk-prompt { color: #5fc4e6; }
+.desk-caret { display: inline-block; width: .5em; height: 1.1em; vertical-align: -.2em; background: #5fc4e6; animation: desk-caret 1s steps(1) infinite; }
+@keyframes desk-caret { 50% { opacity: 0; } }
+/* the page drawing itself on the screen while he works: the bar, the picture, two lines, three cards, a button */
+.desk-scr--build { display: grid; align-content: start; gap: 4cqw; padding: 6cqw; }
+.desk-scr--build b, .w-row b { display: block; border-radius: 1.5cqw; background: rgb(191 230 243 / .22); }
+.w-bar { height: 5cqw; } .w-hero { height: 22cqw; background: linear-gradient(110deg, rgb(95 196 230 / .5), rgb(29 143 184 / .3)) !important; }
+.w-line { height: 3.5cqw; width: 80%; } .w-line--short { width: 55%; }
+.w-row { display: grid; grid-template-columns: repeat(3, 1fr); gap: 3cqw; } .w-row b { height: 10cqw; }
+.w-btn { height: 5.5cqw; width: 34%; background: #5fc4e6 !important; }
+.hero-desk:is(.is-working, .is-done) .desk-scr--build > * { animation: desk-draw .5s cubic-bezier(.2, .7, .2, 1) both; }
+.desk-scr--build > :nth-child(2) { animation-delay: .25s !important; } .desk-scr--build > :nth-child(3) { animation-delay: .5s !important; }
+.desk-scr--build > :nth-child(4) { animation-delay: .65s !important; } .desk-scr--build > :nth-child(5) { animation-delay: .85s !important; }
+.desk-scr--build > :nth-child(6) { animation-delay: 1.1s !important; }
+@keyframes desk-draw { from { opacity: 0; transform: translateY(4cqw); } }
+/* ready: the screen's light swells and its page leaves the glass for the front */
+.hero-desk.is-done .hero-desk__screen { animation: desk-out .7s cubic-bezier(.5, 0, .75, 0) .1s both; }
+@keyframes desk-out { to { transform: scale(1.35); opacity: 0; filter: brightness(1.8); } }
+@media (prefers-reduced-motion: reduce) {
+  .hero-desk *, .hero-desk__screen { animation: none !important; transition: none !important; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .hero.hero--split .hero__media--ui.is-yours, .hero.hero--split .hero-product:empty::before { animation: none; }
+}
 /* the line of light that builds each piece as it comes to the front of the gallery (app.js) */
 .hero-scan { position: absolute; z-index: 4; height: 2px; pointer-events: none; opacity: 0; visibility: hidden; border-radius: 2px;
   background: linear-gradient(90deg, transparent, rgb(29 143 184 / .9) 18%, #e6f2f7 50%, rgb(29 143 184 / .9) 82%, transparent);

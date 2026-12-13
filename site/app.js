@@ -9,6 +9,7 @@
 
 import { renderPreview } from './preview.js';
 import { live } from './live.js';
+import { desk } from './desk.js';
 import { gallery } from './gallery.js';
 import { sphere } from './sphere.js';
 
@@ -107,12 +108,13 @@ function pointerLight(gsap, hero) {
   hero.addEventListener('pointerleave', e => { if (e.pointerType !== 'touch') drift.resume(); });
 }
 
-/* The hero's stage: one sample stands in the frame, still (the turning frames beside it are gone: the 360
-   gallery further down shows the rest). A light follows the pointer over it, and when a visitor's own page
-   is built there (live.js sends 'hero:hold') the frame grows so their page reads at full size (styles.css). */
+/* The hero's stage: a man waiting at his desk until a visitor writes about their business (desk.js; the 360
+   gallery further down shows the work). When they build (live.js sends 'hero:hold') their words come up in the
+   bar, and their page then builds in the frame at full size (styles.css .is-yours). A light follows the pointer. */
 function heroStage() {
   const stage = document.querySelector('[data-hero-stage]');
   if (!stage) return;
+  try { desk(); } catch (e) { console.warn('hero: desk', e); }
   document.addEventListener('hero:hold', () => {
     stage.classList.add('is-yours');
     stage.querySelector('.hero-ask')?.classList.remove('is-typing', 'is-thinking');

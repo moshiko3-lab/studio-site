@@ -246,12 +246,56 @@ def head(p, sid, h2, lead=None, cls="section-head"):
     return f'<div class="{cls}"><h2 id="{sid}-h">{p.t(h2)}</h2>{lead_html}</div>'
 
 
+# the figure at the desk under the hero's box (desk.js moves him): a chair, a desk with a screen, a keyboard and a
+# cup, and a man drawn from a few joints, his far side a shade darker. The screen's own words and the page that
+# draws itself there are HTML laid over the screen's glass (styles.css .hero-desk__screen). Decoration only.
+HERO_DESK = (
+    '<div class="hero-desk" data-hero-desk aria-hidden="true">'
+    '<svg viewBox="0 0 480 260" focusable="false">'
+    '<defs><radialGradient id="desk-glow" cx="50%" cy="50%" r="50%">'
+    '<stop offset="0" stop-color="#5fc4e6" stop-opacity=".55"/><stop offset="1" stop-color="#5fc4e6" stop-opacity="0"/></radialGradient></defs>'
+    '<ellipse class="desk-glow" cx="330" cy="92" rx="190" ry="110" fill="url(#desk-glow)"/>'
+    '<line class="desk-floor" x1="40" y1="238" x2="460" y2="238"/>'
+    '<ellipse class="desk-shade" cx="174" cy="238" rx="48" ry="5"/><ellipse class="desk-shade" cx="332" cy="238" rx="120" ry="6"/>'
+    # the chair: back, seat, post and base
+    '<g class="desk-chair"><line x1="142" y1="174" x2="131" y2="112"/><line x1="136" y1="177" x2="200" y2="177"/>'
+    '<line x1="168" y1="180" x2="168" y2="220"/><line x1="142" y1="224" x2="194" y2="224"/>'
+    '<circle cx="142" cy="229" r="3"/><circle cx="194" cy="229" r="3"/></g>'
+    # his far side, then his body, head and near leg
+    '<g class="desk-man">'
+    '<line class="m-pants m-far" data-p="far-thigh"/><line class="m-pants m-far m-shin" data-p="far-shin"/><line class="m-shoe m-far" data-p="far-shoe"/>'
+    '<line class="m-shirt m-far m-sleeve" data-p="far-up"/><line class="m-skin m-far m-fore" data-p="far-fore"/><circle class="m-skin m-far" r="4.4" data-p="far-hand"/>'
+    '<line class="m-skin m-neck" data-p="neck"/><line class="m-shirt m-torso" data-p="torso"/>'
+    '<g data-p="head"><circle class="m-skin" r="14"/>'
+    '<path class="m-hair" d="M-14 3C-16-9-7-17 3-16 9-15 13-11 14-6 8-9 1-8-3-5-6-2-7 2-8 7Z"/>'
+    '<circle class="m-eye" cx="7" cy="-1" r="1.5"/></g>'
+    '<line class="m-pants" data-p="near-thigh"/><line class="m-pants m-shin" data-p="near-shin"/><line class="m-shoe" data-p="near-shoe"/>'
+    '</g>'
+    # the desk: legs, top, the screen on its stand, the keyboard and a cup with its steam
+    '<g class="desk-desk"><line x1="250" y1="152" x2="250" y2="236"/><line x1="440" y1="152" x2="440" y2="236"/>'
+    '<rect class="desk-top" x="214" y="146" width="238" height="6" rx="3"/></g>'
+    '<g class="desk-screen"><rect class="desk-stand" x="347" y="126" width="9" height="16"/><rect class="desk-stand" x="327" y="141" width="49" height="5" rx="2.5"/>'
+    '<rect class="desk-bezel" x="282" y="38" width="139" height="90" rx="6"/><rect class="desk-glass" x="287" y="43" width="129" height="80" rx="3"/></g>'
+    '<rect class="desk-keys" x="226" y="141" width="58" height="5" rx="2"/>'
+    '<g class="desk-cup"><path class="desk-steam" d="M434 128c-4-5 4-8 0-13s4-8 0-13"/><path class="desk-steam desk-steam--2" d="M441 129c-4-5 4-8 0-13s4-8 0-13"/>'
+    '<path class="desk-mug" d="M430 131h14v12a3 3 0 0 1-3 3h-8a3 3 0 0 1-3-3Z"/><path class="desk-handle" d="M444 134h2.5a3.5 3.5 0 0 1 0 7H444"/></g>'
+    # his near arm, over the desk
+    '<g class="desk-man"><line class="m-shirt m-sleeve" data-p="near-up"/><line class="m-skin m-fore" data-p="near-fore"/><circle class="m-skin" r="4.6" data-p="near-hand"/></g>'
+    '</svg>'
+    # the screen's glass: a cursor while he waits, the visitor's words as they write, then a page drawing itself
+    '<div class="hero-desk__screen">'
+    '<div class="desk-scr desk-scr--wait"><i class="desk-caret"></i></div>'
+    '<div class="desk-scr desk-scr--type"><span class="desk-prompt">&gt;</span> <span data-desk-text></span><i class="desk-caret"></i></div>'
+    '<div class="desk-scr desk-scr--build"><b class="w-bar"></b><b class="w-hero"></b><b class="w-line"></b><b class="w-line w-line--short"></b>'
+    '<span class="w-row"><b></b><b></b><b></b></span><b class="w-btn"></b></div>'
+    '</div></div>'
+)
+
+
 def render_hero(p):
     h = p.c["hero"]
     v = p.c["preview"]
     limits = p.shared["limits"]
-    demo = p.shared["hero_cycle"][0]
-    brief = fill(p.c["demos"][demo]["brief"], p.c)
     # the client's own closing line, set on its own line in the accent
     tail = f' <span class="hero__tail">{p.t(h["h1_tail"])}</span>' if h.get("h1_tail") else ""
     return (
@@ -277,10 +321,12 @@ def render_hero(p):
         '    </div>\n'
         '    <div class="hero__media hero__media--ui span-6 start-7" data-ui="" data-visual data-hero-stage>\n'
         f'      <div class="hero-ask"><span class="hero-ask__label">{p.t(h["window_label"])}</span>'
-        f'<span class="hero-ask__text" data-hero-brief>{esc(brief)}</span></div>\n'
-        f'      <div class="hero-product" data-hero-product>{p.product(demo)}</div>\n'
-        # one sample stands here, still (the client asked for the turning frames beside it to go): the 360
-        # gallery below shows the rest
+        '<span class="hero-ask__text" data-hero-brief></span></div>\n'
+        # no sample on the first screen (at the client's word): a man waits at his desk under the box, and
+        # types with the visitor as they write; their page then builds in the frame and comes up in front of
+        # him (desk.js, live.js), and the 360 gallery below shows the work
+        f'      {HERO_DESK}\n'
+        '      <div class="hero-product" data-hero-product></div>\n'
 
         # under the visitor's own page, once it is built (live.js): what it is, and the two ways on from it,
         # the real one ordered on WhatsApp with their request in the message, or another wording

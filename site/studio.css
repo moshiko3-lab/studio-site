@@ -104,3 +104,14 @@ h1, h2, h3, .t-display { font-family: var(--font-display); }
   background: none; text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: 9px; }
 .snd:hover { background: none; opacity: .8; }
 .nav::before, .nav::after { content: none; }
+/* once the page moves the header gets a dark glass of its own, so nothing reads through its words; scrolling
+   down puts it away and scrolling up brings it back (studio.js navGlass). The glass is a layer, not a filter on
+   the header, and the header moves only while the phone menu is shut: either would make it the box that menu
+   (position: fixed) is placed in */
+.nav { transition: transform .4s cubic-bezier(.2, .7, .2, 1); }
+html.nav-solid .nav::before { content: ""; position: absolute; z-index: -1; pointer-events: none;
+  inset: calc(-8px - var(--frame-w)) calc(-1 * var(--frame-w)) -8px;
+  background: rgb(14 14 13 / .82); -webkit-backdrop-filter: blur(16px) saturate(130%); backdrop-filter: blur(16px) saturate(130%);
+  box-shadow: 0 1px 0 rgb(244 240 232 / .07); }
+html.nav-away .nav:not(.is-open):not(:focus-within) { transform: translateY(calc(-100% - var(--frame-w) - 24px)); }
+@media (prefers-reduced-motion: reduce) { .nav { transition: none; } }

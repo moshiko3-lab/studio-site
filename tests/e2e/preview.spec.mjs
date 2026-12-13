@@ -105,7 +105,7 @@ test('test 7: markup in the data is shown as text, makes no element and runs not
   page.on('dialog', d => { dialogs.push(d.message()); d.dismiss(); });
   await page.goto('/en/');
   const evil = '<img src=x onerror=alert(1)>';
-  const before = await page.locator('img').count();
+  const before = await page.locator('img:not(.pd-photo)').count();
   const got = await draw(page, {
     type: 'flyer', lang: 'en', headline: evil, business: '<script>alert(2)</script>', sub: '"><svg onload=alert(3)>',
     cta: 'javascript:alert(4)', icon: 'x" onmouseover="alert(5)', palette: 'p9"><b>', fonts: 'f1',
@@ -113,8 +113,9 @@ test('test 7: markup in the data is shown as text, makes no element and runs not
   });
   await page.waitForTimeout(300);
   expect(got.headline).toBe(evil);
-  // the markup made no picture: drawing can take the last piece's photograph away, never add one of its own
-  expect(await page.locator('img').count()).toBeLessThanOrEqual(before);
+  // the markup made no picture: the only picture drawing may add is the template's own photograph (.pd-photo,
+  // from the photo list; the hero's frame starts empty, so there is no earlier piece's photograph it replaces)
+  expect(await page.locator('img:not(.pd-photo)').count()).toBeLessThanOrEqual(before);
   const mount = page.locator('[data-hero-product]');
   expect(await mount.locator('img:not(.pd-photo)').count()).toBe(0);
   expect(await mount.locator('script, svg[onload], a, [onerror], [onmouseover], [onload]').count()).toBe(0);
