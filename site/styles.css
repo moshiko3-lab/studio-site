@@ -336,24 +336,12 @@ html.js [data-nojs] { display: none !important; }
 }
 @media (max-width: 639px) { .pv-desk[data-frame="laptop"] .pd-stats { grid-template-columns: repeat(2, minmax(0, 1fr)); } }   /* four counts as two by two, not three and one */
 
-/* ---------- #process: the steps' drawn windows on the lit ground */
-/* a phone at rest: the three steps fill two whole screens (the moment's own rest height is its content's,
-   which leaves the next section's heading in its second screen) */
-@media (max-width: 639px) { main > #process:not(.is-live) { min-height: 200vh; min-height: 200lvh; } }
+/* ---------- the step windows (the road's signs, #process) */
 .win { display: flex; flex-direction: column; background: var(--bg); border: 1px solid var(--line); border-radius: var(--r-md); overflow: hidden; }
 .win__bar { display: flex; align-items: center; gap: 6px; height: 36px; padding-inline: 14px; border-bottom: 1px solid var(--line); flex: none; }
 .win__bar i { width: 9px; height: 9px; border-radius: 50%; background: color-mix(in oklab, var(--ink) 18%, transparent); }
 .win__bar span { margin-inline-start: 10px; font-size: 13px; color: var(--muted); }
 .win__body { padding: clamp(16px, 2.4vw, 28px); display: grid; align-content: start; gap: 14px; }
-.mo-pc__visual--lit .win { width: min(100%, 520px); box-shadow: 0 1px 2px rgb(0 0 0 / .06), 0 24px 48px -24px rgb(0 0 0 / .25); }
-/* at rest (phones, tablets, reduced motion) a step's frame is as tall as the kit lets a picture be (30svh),
-   so the three rows fit their screens: the window keeps its width and its foot runs under the frame's edge */
-@media (min-width: 640px) {
-  [data-moment="pinned-chapters"]:not(.is-live) .mo-pc__step .mo-pc__visual--lit { aspect-ratio: auto; height: 30svh; overflow: hidden; align-items: flex-start; padding-bottom: 0; }
-}
-@media (max-width: 639px) {
-  [data-moment="pinned-chapters"]:not(.is-live) .mo-pc__step .mo-pc__visual--lit { aspect-ratio: auto; height: 38svh; overflow: hidden; align-items: flex-start; padding-bottom: 0; }
-}
 .bub { justify-self: start; max-width: 82%; margin: 0; padding: 10px 14px; border-radius: 14px; background: var(--surface); font-size: 14px; line-height: 1.45; }
 .bub--me { justify-self: end; background: #dcf2df; }
 .pc-draft > .pd { --pd-fs: 10.5px; }

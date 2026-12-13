@@ -402,11 +402,23 @@ function polish() {
       c.addEventListener('pointerleave', () => c.classList.remove('has-spot'));
     }
   }
-  const heads = [...document.querySelectorAll('main > section:not(.hero) h2')];
+  // each heading's letters climb out of their words one after another, turning upright as they come;
+  // the heading is put back as written once they are all up (SplitText's revert). Without SplitText
+  // the words rise whole, as before. The statement's own moment keeps its heading.
+  const Split = window.SplitText;
+  if (Split) gsap.registerPlugin(Split);
+  const tilt = document.documentElement.dir === 'rtl' ? -14 : 14;
+  const heads = [...document.querySelectorAll('main > section:not(.hero) h2')].filter(h => !h.matches('[data-moment]'));
+  const splits = new Map();
   const io = new IntersectionObserver(es => {
     for (const e of es) {
       if (!e.isIntersecting) continue;
       io.unobserve(e.target);
+      const split = splits.get(e.target);
+      if (split) {
+        gsap.to(split.chars, { yPercent: 0, rotate: 0, autoAlpha: 1, duration: 1.2, stagger: .02, ease: 'expo.out', onComplete: () => split.revert() });
+        continue;
+      }
       const words = e.target.querySelectorAll('.pd-w__i');
       gsap.to(words, { yPercent: 0, duration: 1.4, stagger: .07, ease: 'expo.out', onComplete: () => gsap.set(words, { clearProps: 'transform' }) });
     }
@@ -414,7 +426,11 @@ function polish() {
   for (const h of heads) {
     const r = h.getBoundingClientRect();
     if (r.top < innerHeight && r.bottom > 0) continue;          // already on screen: it stays as it is
-    gsap.set(splitWords(h), { yPercent: 110 });
+    if (Split) {
+      const split = Split.create(h, { type: 'words,chars', mask: 'words' });
+      gsap.set(split.chars, { yPercent: 115, rotate: tilt, autoAlpha: 0 });
+      splits.set(h, split);
+    } else gsap.set(splitWords(h), { yPercent: 110 });
     io.observe(h);
   }
 }
@@ -444,12 +460,18 @@ function effects() {
   const toX = gsap.quickTo(ring, 'x', { duration: .55, ease: 'power3.out' });
   const toY = gsap.quickTo(ring, 'y', { duration: .55, ease: 'power3.out' });
   const PRESS = 'a, button, [role="button"], label, summary, input, textarea, select, .card, .hero-product';
+  // over a product or a piece of work the ring swells into a disc that inverts what is under it and
+  // shows an arrow: "look at this"
+  const LOOK = '#work .work, .hero-product, .svc__product';
+  ring.innerHTML = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17 17 7M9 7h8v8"/></svg>';
   let shown = false;
   addEventListener('pointermove', e => {
     if (e.pointerType !== 'mouse') return;
     if (!shown) { gsap.set(ring, { x: e.clientX, y: e.clientY }); ring.classList.add('is-on'); shown = true; }
     toX(e.clientX); toY(e.clientY);
-    ring.classList.toggle('is-over', !!e.target.closest?.(PRESS));
+    const look = !!e.target.closest?.(LOOK);
+    ring.classList.toggle('is-view', look);
+    ring.classList.toggle('is-over', !look && !!e.target.closest?.(PRESS));
   }, { passive: true });
   document.documentElement.addEventListener('pointerleave', () => { ring.classList.remove('is-on'); shown = false; });
   addEventListener('pointerdown', () => ring.classList.add('is-down'));

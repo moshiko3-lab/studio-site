@@ -466,21 +466,60 @@ def process_visual(p, i, step):
         body = '<ul class="files">' + "".join(
             f'<li><span>{p.t(name)}</span><span>{exts[k] if k < len(exts) else ""}</span></li>' for k, name in enumerate(v["files"])) + "</ul>"
     label = fill(step["title"], p.c)
-    return (f'<figure class="mo-pc__visual mo-pc__visual--lit"><div class="win" data-ui="" role="img" aria-label="{esc(label)}">'
+    return (f'<figure class="road__visual"><div class="win" data-ui="" role="img" aria-label="{esc(label)}">'
             f'{bar}<div class="win__body" aria-hidden="true">{body}</div></div></figure>')
+
+
+# The road: the three steps as stops on a night road. The page's script drives a light along it as the
+# visitor scrolls (fx.js); without it, or under reduced motion, the road lies drawn and the steps read
+# as a plain list. The stage is decoration (aria-hidden): every word is in the list.
+ROAD_PATH = ("M 300 1660 C 300 1540, 120 1520, 130 1380 S 470 1180, 460 1040 S 120 860, 140 720 "
+             "S 480 520, 470 380 S 280 160, 300 -60")
+ROAD_STOPS = ((130, 1380), (140, 720), (470, 380))
+
+
+def road_svg():
+    topo = "".join(
+        f'<ellipse cx="{cx}" cy="{cy}" rx="{rx}" ry="{ry}"/>'
+        for cx, cy, r in ((90, 1180, 1), (520, 760, 1), (80, 240, 1))
+        for rx, ry in ((60 * k * r, 38 * k * r) for k in (1, 2, 3, 4)))
+    stops = "".join(
+        f'<g class="road__stop" data-x="{x}" data-y="{y}" transform="translate({x} {y})">'
+        f'<circle class="road__wave" r="12"/><circle class="road__dot" r="11"/>'
+        f'<text class="road__num" y="4">{i + 1:02d}</text></g>'
+        for i, (x, y) in enumerate(ROAD_STOPS))
+    return (
+        '<svg class="road__world" viewBox="0 0 600 1600" preserveAspectRatio="xMidYMax meet" focusable="false">'
+        '<defs><filter id="road-glow" x="-50%" y="-50%" width="200%" height="200%"><feGaussianBlur stdDeviation="6"/></filter>'
+        '<radialGradient id="road-beam" cx="0" cy="0.5" r="1"><stop offset="0" stop-color="#fff3d6" stop-opacity=".55"/>'
+        '<stop offset="1" stop-color="#fff3d6" stop-opacity="0"/></radialGradient></defs>'
+        f'<g class="road__topo">{topo}</g>'
+        f'<path class="road__shoulder" d="{ROAD_PATH}"/>'
+        f'<path class="road__asphalt" d="{ROAD_PATH}"/>'
+        f'<path class="road__lane" d="{ROAD_PATH}"/>'
+        f'<path class="road__trail road__trail--glow" d="{ROAD_PATH}"/>'
+        f'<path class="road__trail" d="{ROAD_PATH}"/>'
+        f'{stops}'
+        '<g class="road__car"><path class="road__beam" d="M 0 0 L 120 -46 L 120 46 Z"/>'
+        '<circle class="road__halo" r="26"/><circle class="road__light" r="7"/></g>'
+        '</svg>')
 
 
 def render_process(p):
     pr = p.c["process"]
     steps = "".join(
-        f'<li class="mo-pc__step"><h3>{p.t(s["title"])}</h3><p>{p.t(s["text"])}</p>{process_visual(p, i, s)}</li>'
+        f'<li class="road__step"><span class="road__no" aria-hidden="true">{i + 1:02d}</span>'
+        f'<div><h3>{p.t(s["title"])}</h3><p>{p.t(s["text"])}</p></div></li>'
         for i, s in enumerate(pr["steps"]))
+    signs = "".join(f'<div class="road__sign">{process_visual(p, i, s)}</div>' for i, s in enumerate(pr["steps"]))
     return (
-        '<section class="section" id="process" style="--h: 2" data-moment="pinned-chapters" aria-labelledby="process-h">\n'
-        '  <div class="wrap mo-pc__grid">\n'
-        f'    <div class="mo-pc__text"><h2 id="process-h">{p.t(pr["h2"])}</h2><ol class="mo-pc__steps">{steps}</ol></div>\n'
-        '    <div class="mo-pc__visuals frame"></div>\n'
-        '  </div>\n</section>')
+        '<section class="section road" id="process" style="--h: 2; --hm: 2" aria-labelledby="process-h">\n'
+        '  <div class="road__pin">\n'
+        '  <div class="wrap road__grid">\n'
+        f'    <div class="road__text"><h2 id="process-h">{p.t(pr["h2"])}</h2><ol class="road__steps">{steps}</ol></div>\n'
+        f'    <div class="road__stage" aria-hidden="true"><div class="road__plane">{road_svg()}</div>'
+        f'<div class="road__signs">{signs}</div><p class="road__count"><span>01</span><span>/0{len(pr["steps"])}</span></p></div>\n'
+        '  </div>\n  </div>\n</section>')
 
 
 def render_faq(p):
@@ -567,7 +606,23 @@ def render_order(p):
         '  </div>\n</section>')
 
 
-HOME_SECTIONS = (render_hero, render_how, render_services, render_statement, render_work, render_preview,
+def render_band(p):
+    """The services' names running in two rows under the hero (decoration: the services section names them)."""
+    names = list(dict.fromkeys(p.t(v) for v in p.c["types"].values()))
+    run = "".join(f'<span>{esc(n)}</span><i>✦</i>' for n in names)
+    row = lambda cls: f'<div class="band__row{cls}"><div class="band__run">{run}</div><div class="band__run">{run}</div></div>'
+    return f'<div class="band" aria-hidden="true">{row("")}{row(" band__row--back")}</div>'
+
+
+def render_intro(p):
+    """The curtain the first visit of a session opens on (fx.js plays it; the head line decides if it shows)."""
+    letters = "".join(f'<span>{esc(ch)}</span>' for ch in p.shared["brand"])
+    return ('<div class="intro" aria-hidden="true"><div class="intro__cols"><i></i><i></i><i></i><i></i><i></i></div>'
+            f'<div class="intro__mid"><p class="intro__brand">{letters}</p>'
+            '<p class="intro__count"><span>000</span></p><i class="intro__line"></i></div></div>\n')
+
+
+HOME_SECTIONS = (render_hero, render_band, render_how, render_services, render_statement, render_work, render_preview,
                  render_process, render_faq, render_order)
 
 
@@ -675,12 +730,16 @@ def head_home(p):
         "<script>document.documentElement.classList.add('mo-js');setTimeout(()=>document.documentElement.classList.add('mo-safe'),2500)</script>",
         f'<link rel="modulepreload" href="{b}assets/kit/moments/moments.js">',
         f'<link rel="modulepreload" href="{b}assets/kit/moments/lib.js">',
-        f'<link rel="modulepreload" href="{b}assets/kit/moments/pinned-chapters/moment.js">',
         f'<link rel="modulepreload" href="{b}assets/kit/moments/liquid-type/moment.js">',
         "<script>document.documentElement.classList.add('sc-js');setTimeout(()=>document.documentElement.classList.add('sc-safe'),2500)</script>",
         f'<link rel="stylesheet" href="{b}assets/kit/scenes/scenes.css">',
         f'<link rel="stylesheet" href="{b}assets/kit/scenes/product-assembles-into-its-action/scene.css">',
         f'<link rel="stylesheet" href="{b}assets/kit/components/fx-prompt/component.css">',
+        f'<link rel="stylesheet" href="{b}assets/fx.css">',
+        # the curtain shows once a session, never under reduced motion or to a headless shot (as the kit's hero)
+        "<script>(()=>{const h=document.documentElement;try{if(matchMedia('(prefers-reduced-motion: reduce)').matches"
+        "||(/HeadlessChrome/.test(navigator.userAgent)&&h.dataset.motion!=='live')||sessionStorage.getItem('abraka-intro'))return;}catch(e){return;}"
+        "h.classList.add('fx-intro');setTimeout(()=>h.classList.add('fx-intro-done'),6000)})()</script>",
     ])
 
 
@@ -689,7 +748,10 @@ def scripts_home(p):
     return "\n".join([
         f'<script type="module" src="{b}assets/kit/scenes/scenes.js"></script>',
         f'<script src="{b}assets/vendor/gsap.min.js" defer></script>',
+        f'<script src="{b}assets/vendor/ScrollTrigger.min.js" defer></script>',
+        f'<script src="{b}assets/vendor/SplitText.min.js" defer></script>',
         f'<script type="module" src="{b}assets/app.js"></script>',
+        f'<script type="module" src="{b}assets/fx.js"></script>',
         '<script type="module">',
         f"  import init from '{b or './'}assets/kit/components/fx-prompt/component.js';",
         "  const root = document.querySelector('.cx-prompt');",
@@ -725,7 +787,7 @@ def render_page(template, c, page, site_url, functions_url, products):
         "head_home": head_home(p) if p.home else "<script>document.documentElement.classList.add('js')</script>",
         "rtl_css": f'<link rel="stylesheet" href="{p.base}assets/rtl.css">' if values["dir"] == "rtl" else "",
         "ld": structured_data(p) if p.home else "",
-        "nav": render_nav(p),
+        "nav": (render_intro(p) if p.home else "") + render_nav(p),
         "main": "\n".join(fn(p) for fn in HOME_SECTIONS) if p.home else render_statement_page(p),
         "footer": render_footer(p),
         "data": page_data(p) if p.home else "",
