@@ -341,20 +341,9 @@ html.js [data-nojs] { display: none !important; }
 }
 @media (max-width: 639px) { .pv-desk[data-frame="laptop"] .pd-stats { grid-template-columns: repeat(2, minmax(0, 1fr)); } }   /* four counts as two by two, not three and one */
 
-/* ---------- the step windows (the road's signs, #process) */
-.win { display: flex; flex-direction: column; background: var(--bg); border: 1px solid var(--line); border-radius: var(--r-md); overflow: hidden; }
-.win__bar { display: flex; align-items: center; gap: 6px; height: 36px; padding-inline: 14px; border-bottom: 1px solid var(--line); flex: none; }
-.win__bar i { width: 9px; height: 9px; border-radius: 50%; background: color-mix(in oklab, var(--ink) 18%, transparent); }
-.win__bar span { margin-inline-start: 10px; font-size: 13px; color: var(--muted); }
-.win__body { padding: clamp(16px, 2.4vw, 28px); display: grid; align-content: start; gap: 14px; }
+/* ---------- the chat bubble (the order section's phone) */
 .bub { justify-self: start; max-width: 82%; margin: 0; padding: 10px 14px; border-radius: 14px; background: var(--surface); font-size: 14px; line-height: 1.45; }
 .bub--me { justify-self: end; background: #dcf2df; }
-.pc-draft > .pd { --pd-fs: 10.5px; }
-.pc-draft .pd-items { display: none; }
-.pc-note { justify-self: start; margin: 0; padding: 8px 12px; border-radius: 10px; background: #fff6d6; border: 1px solid #f0dc8a; font-size: 13px; }
-.files { display: grid; gap: 8px; margin: 0; padding: 0; list-style: none; }
-.files li { display: flex; justify-content: space-between; gap: 12px; padding: 10px 12px; border: 1px solid var(--line); border-radius: 10px; font-size: 14px; }
-.files li span:last-child { color: var(--muted); }
 
 /* ---------- #faq: seven open answers on one screen */
 .faq-head p { margin-top: var(--s-5); }

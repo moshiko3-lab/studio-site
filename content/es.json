@@ -539,7 +539,16 @@
           ]
         }
       }
-    ]
+    ],
+    "chat": {
+      "online": "en línea",
+      "today": "Hoy",
+      "attach": "La vista previa que hice en su web",
+      "draft2": "Borrador 2, tras la primera ronda de cambios",
+      "files": "Sus archivos",
+      "thanks": "¡Recibí todo, gracias!",
+      "placeholder": "Mensaje"
+    }
   },
   "faq": {
     "h2": "Preguntas frecuentes",

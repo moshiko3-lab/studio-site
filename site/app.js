@@ -10,6 +10,7 @@
 import { renderPreview } from './preview.js';
 import { live } from './live.js';
 import { order } from './order.js';
+import { processScene } from './process.js';
 import { desk } from './desk.js';
 import { gallery } from './gallery.js';
 import { sphere } from './sphere.js';
@@ -366,6 +367,7 @@ function effects() {
 heroStage();
 live(site);
 order(site);
+try { processScene(); } catch (e) { console.warn('app: process', e); }
 let ball = false;
 try { ball = sphere(); } catch (e) { console.warn('app: sphere', e); }
 if (!ball) try { gallery(); } catch (e) { console.warn('app: gallery', e); }

@@ -538,7 +538,16 @@
           ]
         }
       }
-    ]
+    ],
+    "chat": {
+      "online": "online",
+      "today": "Today",
+      "attach": "The preview I made on your site",
+      "draft2": "Draft 2, after the first round of changes",
+      "files": "Your files",
+      "thanks": "Got everything, thank you!",
+      "placeholder": "Message"
+    }
   },
   "faq": {
     "h2": "Questions",

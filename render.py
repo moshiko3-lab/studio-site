@@ -616,72 +616,105 @@ def product_templates(p):
                      [f'<template data-screen="{esc(k)}">{v}</template>' for k, v in p.products.screens.items()])
 
 
-def process_visual(p, i, step):
-    v = step["visual"]
-    bar = f'<div class="win__bar" aria-hidden="true"><i></i><i></i><i></i><span>{p.t(v["label"])}</span></div>'
-    if i == 0:
-        body = f'<p class="bub bub--me">{p.t(v["out"])}</p><p class="bub">{p.t(v["in"])}</p>'
-    elif i == 1:
-        body = (f'<div class="pc-draft">{p.product(p.shared["scene_demo"])}</div>'
-                f'<p class="pc-note">{p.t(v["note"])}</p>')
-    else:
-        exts = ("HTML", "Figma", "PDF")
-        body = '<ul class="files">' + "".join(
-            f'<li><span>{p.t(name)}</span><span>{exts[k] if k < len(exts) else ""}</span></li>' for k, name in enumerate(v["files"])) + "</ul>"
-    label = fill(step["title"], p.c)
-    return (f'<figure class="road__visual"><div class="win" data-ui="" role="img" aria-label="{esc(label)}">'
-            f'{bar}<div class="win__body" aria-hidden="true">{body}</div></div></figure>')
+# The process (#process): a client in an armchair orders on her phone, and the phone beside her is that phone up
+# close: the chat with the studio plays the three steps as the visitor scrolls (process.js). Her request and the
+# preview she made, the reply; the first draft, her change, the second; the files and her thanks. Without the
+# script, or under reduced motion, the whole chat lies written and she sits with the phone raised. The stage is
+# decoration (aria-hidden): every word that matters is in the list beside it.
+PROC_PERSON = (
+    '<svg class="proc__person" viewBox="-4 36 214 230" preserveAspectRatio="xMaxYMax meet" focusable="false">'
+    '<defs><radialGradient id="proc-glow" cx="50%" cy="50%" r="50%">'
+    '<stop offset="0" stop-color="#7fd3ef" stop-opacity=".7"/><stop offset="1" stop-color="#7fd3ef" stop-opacity="0"/></radialGradient>'
+    '<radialGradient id="proc-lamp" cx="50%" cy="50%" r="50%">'
+    '<stop offset="0" stop-color="#f3e2bc" stop-opacity=".22"/><stop offset="1" stop-color="#f3e2bc" stop-opacity="0"/></radialGradient></defs>'
+    '<ellipse class="c-shade" cx="122" cy="262" rx="92" ry="7"/>'
+    # the armchair: its back, seat cushion, arm and legs
+    '<g class="c-chair"><path class="c-chair__back" d="M44 214 C34 170 36 132 52 112 C60 104 74 104 80 114 C88 140 90 180 92 206 Z"/>'
+    '<rect class="c-chair__seat" x="58" y="196" width="128" height="26" rx="12"/>'
+    '<rect class="c-chair__base" x="52" y="218" width="140" height="22" rx="8"/>'
+    '<line class="c-chair__leg" x1="64" y1="240" x2="60" y2="258"/><line class="c-chair__leg" x1="180" y1="240" x2="184" y2="258"/></g>'
+    # a lamp beside the chair, and a plant
+    '<ellipse class="c-lamp__light" cx="24" cy="128" rx="78" ry="64"/>'
+    '<g class="c-lamp"><line x1="24" y1="258" x2="24" y2="104"/><line x1="12" y1="258" x2="36" y2="258"/>'
+    '<path class="c-lamp__shade" d="M6 104 L42 104 L35 76 L13 76 Z"/></g>'
+    # the glow of her screen, on her face and hands
+    '<ellipse class="c-glow" data-p="glow" rx="46" ry="40" fill="url(#proc-glow)"/>'
+    # her far side, then her body, the phone, her head and near leg
+    '<g class="c-woman">'
+    '<line class="w-pants w-far" data-p="far-thigh"/><line class="w-pants w-far w-shin" data-p="far-shin"/><line class="w-shoe w-far" data-p="far-shoe"/>'
+    '<line class="w-top w-far w-sleeve" data-p="far-up"/><line class="w-skin w-far w-fore" data-p="far-fore"/><circle class="w-skin w-far" r="4.2" data-p="far-hand"/>'
+    '<line class="w-skin w-neck" data-p="neck"/><line class="w-top w-torso" data-p="torso"/>'
+    '<g data-p="head"><circle class="w-skin" r="13.5"/>'
+    '<path class="w-hair" d="M-14 2C-16-10-7-17 3-16 10-15 14-10 14-4 7-8 0-8-4-5-8-2-9 3-10 8Z"/>'
+    '<circle class="w-hair" cx="-12" cy="-12" r="6.5"/><circle class="w-eye" cx="7" cy="-1" r="1.4"/></g>'
+    '<line class="w-pants" data-p="near-thigh"/><line class="w-pants w-shin" data-p="near-shin"/><line class="w-shoe" data-p="near-shoe"/>'
+    '<g data-p="phone"><rect class="c-phone" x="-4.6" y="-9" width="9.2" height="18" rx="2.2"/><rect class="c-phone__glass" x="-3.6" y="-7.8" width="7.2" height="15.6" rx="1.4"/></g>'
+    '<line class="w-top w-sleeve" data-p="near-up"/><line class="w-skin w-fore" data-p="near-fore"/><circle class="w-skin" r="4.4" data-p="near-hand"/>'
+    '</g>'
+    # what comes to her phone: a ping over her head as a message arrives
+    '<g data-p="ping"><g class="c-ping"><circle r="9"/><path d="M-4 0.5 L-1 3.5 L4.5 -3"/></g></g>'
+    '</svg>')
+
+# a chat's double tick (read)
+TICKS = ('<svg class="proc__ticks" viewBox="0 0 18 11" aria-hidden="true"><path d="M1 6l3 3 6-7"/><path d="M7 7.5l1.5 1.5 6-7"/></svg>')
+FILE_EXTS = ("ZIP", "FIG", "PDF")
 
 
-# The road: the three steps as stops on a night road. The page's script drives a light along it as the
-# visitor scrolls (fx.js); without it, or under reduced motion, the road lies drawn and the steps read
-# as a plain list. The stage is decoration (aria-hidden): every word is in the list.
-ROAD_PATH = ("M 300 1660 C 300 1540, 120 1520, 130 1380 S 470 1180, 460 1040 S 120 860, 140 720 "
-             "S 480 520, 470 380 S 280 160, 300 -60")
-ROAD_STOPS = ((130, 1380), (140, 720), (470, 380))
+def proc_msg(at, body, me=False, kind="", time=""):
+    cls = "proc__msg" + (" proc__msg--me" if me else "") + (f" proc__msg--{kind}" if kind else "")
+    foot = f'<span class="proc__time">{time}{TICKS if me else ""}</span>'
+    return f'<div class="{cls}" data-at="{at}">{body}{foot}</div>'
 
 
-def road_svg():
-    topo = "".join(
-        f'<ellipse cx="{cx}" cy="{cy}" rx="{rx}" ry="{ry}"/>'
-        for cx, cy, r in ((90, 1180, 1), (520, 760, 1), (80, 240, 1))
-        for rx, ry in ((60 * k * r, 38 * k * r) for k in (1, 2, 3, 4)))
-    stops = "".join(
-        f'<g class="road__stop" data-x="{x}" data-y="{y}" transform="translate({x} {y})">'
-        f'<circle class="road__wave" r="12"/><circle class="road__dot" r="11"/>'
-        f'<text class="road__num" y="4">{i + 1:02d}</text></g>'
-        for i, (x, y) in enumerate(ROAD_STOPS))
+def process_chat(p):
+    pr = p.c["process"]
+    ch = pr["chat"]
+    v1, v2, v3 = (s["visual"] for s in pr["steps"])
+    demo = p.shared["scene_demo"]
+    draft = p.product(demo)
+    icon = p.shared["demos"][demo]["icon"]
+    # the second draft: the main photograph changed and the button made bigger, as she asked
+    draft2 = draft.replace(f"pv/{icon}-", "pv/heart-pulse-").replace(f'data-photo="{icon}"', 'data-photo="heart-pulse"')
+    files = "".join(
+        f'<li><svg class="i" aria-hidden="true"><use href="{p.base}assets/icons.svg#i-file-text"></use></svg>'
+        f'<span>{p.t(name)}</span><small>{FILE_EXTS[k] if k < len(FILE_EXTS) else ""}</small></li>'
+        for k, name in enumerate(v3["files"]))
+    attach = (f'<span class="proc__card"><svg class="i" aria-hidden="true"><use href="{p.base}assets/icons.svg#i-wand-sparkles"></use></svg>'
+              f'<span><b>{p.t(ch["attach"])}</b><small>{esc(p.shared["brand"])}</small></span></span>')
+    msgs = [
+        proc_msg(".04", f'<p>{p.t(v1["out"])}</p>', me=True, time="10:02"),
+        proc_msg(".1", attach, me=True, kind="card", time="10:02"),
+        proc_msg(".2", f'<p>{p.t(v1["in"])}</p>', time="10:05"),
+        proc_msg(".36", f'<div class="proc__shot">{draft}</div><p>{p.t(v2["label"])}</p>', kind="shot", time="12:30"),
+        proc_msg(".47", f'<p class="proc__quote">{p.t(v2["label"])}</p><p>{p.t(v2["note"])}</p>', me=True, time="12:41"),
+        proc_msg(".57", f'<div class="proc__shot proc__shot--2">{draft2}</div><p>{p.t(ch["draft2"])}</p>', kind="shot", time="16:05"),
+        f'<p class="proc__day" data-at=".69">{p.t(ch["today"])}</p>',
+        proc_msg(".72", f'<p class="proc__files-h">{p.t(ch["files"])}</p><ul class="proc__files">{files}</ul>', kind="files", time="11:20"),
+        proc_msg(".84", f'<p>{p.t(ch["thanks"])}</p>', me=True, time="11:23"),
+    ]
     return (
-        '<svg class="road__world" viewBox="0 0 600 1600" preserveAspectRatio="xMidYMax meet" focusable="false">'
-        '<defs><filter id="road-glow" x="-50%" y="-50%" width="200%" height="200%"><feGaussianBlur stdDeviation="6"/></filter>'
-        '<radialGradient id="road-beam" cx="0" cy="0.5" r="1"><stop offset="0" stop-color="#e6f2f7" stop-opacity=".55"/>'
-        '<stop offset="1" stop-color="#e6f2f7" stop-opacity="0"/></radialGradient></defs>'
-        f'<g class="road__topo">{topo}</g>'
-        f'<path class="road__shoulder" d="{ROAD_PATH}"/>'
-        f'<path class="road__asphalt" d="{ROAD_PATH}"/>'
-        f'<path class="road__lane" d="{ROAD_PATH}"/>'
-        f'<path class="road__trail road__trail--glow" d="{ROAD_PATH}"/>'
-        f'<path class="road__trail" d="{ROAD_PATH}"/>'
-        f'{stops}'
-        '<g class="road__car"><path class="road__beam" d="M 0 0 L 120 -46 L 120 46 Z"/>'
-        '<circle class="road__halo" r="26"/><circle class="road__light" r="7"/></g>'
-        '</svg>')
+        '<div class="proc__phone">'
+        '<div class="proc__head"><span class="proc__av">'
+        f'<img src="{p.base}assets/mark.svg" alt="" width="20" height="20"></span>'
+        f'<span class="proc__who"><b>{esc(p.shared["brand"])}</b><small>{p.t(ch["online"])}</small></span></div>'
+        f'<div class="proc__chat" data-proc-chat>{"".join(msgs)}'
+        '<div class="proc__typing" data-proc-typing><i></i><i></i><i></i></div></div>'
+        f'<div class="proc__bar"><span>{p.t(ch["placeholder"])}</span><i></i></div>'
+        '</div>')
 
 
 def render_process(p):
     pr = p.c["process"]
     steps = "".join(
-        f'<li class="road__step"><span class="road__no" aria-hidden="true">{i + 1:02d}</span>'
+        f'<li class="proc__step"><span class="proc__no" aria-hidden="true">{i + 1:02d}</span>'
         f'<div><h3>{p.t(s["title"])}</h3><p>{p.t(s["text"])}</p></div></li>'
         for i, s in enumerate(pr["steps"]))
-    signs = "".join(f'<div class="road__sign">{process_visual(p, i, s)}</div>' for i, s in enumerate(pr["steps"]))
     return (
-        '<section class="section road" id="process" style="--h: 2; --hm: 2" aria-labelledby="process-h">\n'
-        '  <div class="road__pin">\n'
-        '  <div class="wrap road__grid">\n'
-        f'    <div class="road__text"><h2 id="process-h">{p.t(pr["h2"])}</h2><ol class="road__steps">{steps}</ol></div>\n'
-        f'    <div class="road__stage" aria-hidden="true"><div class="road__plane">{road_svg()}</div>'
-        f'<div class="road__signs">{signs}</div><p class="road__count"><span>01</span><span>/0{len(pr["steps"])}</span></p></div>\n'
+        '<section class="section proc" id="process" style="--h: 2; --hm: 2" aria-labelledby="process-h">\n'
+        '  <div class="proc__pin">\n'
+        '  <div class="wrap proc__grid">\n'
+        f'    <div class="proc__text"><h2 id="process-h">{p.t(pr["h2"])}</h2><ol class="proc__steps">{steps}</ol></div>\n'
+        f'    <div class="proc__stage" aria-hidden="true">{PROC_PERSON}{process_chat(p)}</div>\n'
         '  </div>\n  </div>\n</section>')
 
 
