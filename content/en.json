@@ -16,7 +16,15 @@
     "show_links": "Show the {name} links",
     "pause_glow": "Pause the light around the field",
     "play_glow": "Play the light around the field",
-    "home": "{brand}, home page"
+    "home": "{brand}, home page",
+    "sound_on": "Turn sound on",
+    "sound_off": "Turn sound off",
+    "skip_intro": "Skip"
+  },
+  "gate": {
+    "sound": "Enter with sound",
+    "quiet": "Enter without sound",
+    "hint": "Best with headphones"
   },
   "nav": {
     "how": "How it works",
@@ -54,8 +62,10 @@
     }
   },
   "wall": {
-    "h2": "Everything you can order, in motion",
-    "lead": "Landing pages, websites, flyers, posts, decks, apps, automations and chat bots. These are samples; yours is built from your brief."
+    "h2": "The studio's desk",
+    "lead": "Samples of the pages, flyers, decks and bots we make. Drag in any direction; the gallery never ends.",
+    "hint": "Drag, or use the arrow keys",
+    "label": "Gallery of samples. The arrow keys move it, Home brings it back."
   },
   "pricing": {
     "h2": "What it costs",

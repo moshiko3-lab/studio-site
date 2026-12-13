@@ -13,8 +13,8 @@ import urllib.parse
 from content import BuildError, fill, filled, format_price
 
 PAGES = ("home", "accessibility", "privacy", "credits")
-FONT_PRELOAD = {"he": "frank-ruhl-libre-hebrew.woff2"}
-FONT_PRELOAD_DEFAULT = "frank-ruhl-libre-latin.woff2"
+FONT_PRELOAD = {"he": "rubik-hebrew.woff2"}
+FONT_PRELOAD_DEFAULT = "rubik-latin.woff2"
 
 
 # ---------------------------------------------------------------- addresses
@@ -170,10 +170,40 @@ def lang_links(p, names, cls):
     return f'<nav class="{cls}" aria-label="{p.t(p.c["a11y"]["lang_switch"])}">{"".join(out)}</nav>'
 
 
+# the logo: the Mo.Studio wordmark (site/logo.svg: Instrument Serif set as paths, Mo upright, a coral dot,
+# Studio in italic), inline so its letters take the text colour of the ground it stands on
+def _logo_svg():
+    svg = (pathlib.Path(__file__).resolve().parent / "site" / "logo.svg").read_text(encoding="utf-8").strip()
+    svg = re.sub(r"<title>.*?</title>", "", svg)
+    return svg.replace("<svg ", '<svg class="logo" aria-hidden="true" focusable="false" ', 1)
+
+
+LOGO = _logo_svg()
+
+
+def render_intro(p):
+    """The entrance gate (home only, once a session; the head's script decides whether it shows, studio.js
+    runs it with vendor/mo-intro.js): the 3D mark floats on the canvas over STUDIO, and the visitor goes in
+    with sound or without. Without WebGL the flat lockup stands in for the 3D mark."""
+    word = (pathlib.Path(__file__).resolve().parent / "site" / "logo-word.svg").read_text(encoding="utf-8").strip()
+    word = word.replace("<svg ", '<svg aria-hidden="true" focusable="false" ', 1)
+    g = p.c["gate"]
+    return ('<div class="intro" data-intro role="dialog" aria-modal="true" aria-label="' + esc(p.shared["brand"]) + '">'
+            '<canvas aria-hidden="true"></canvas>'
+            '<span class="intro__seed" aria-hidden="true"></span>'
+            f'<span class="intro__flat" aria-hidden="true">{LOGO}</span>'
+            f'<p class="intro__word" aria-hidden="true">{word}</p>'
+            '<div class="intro__gate">'
+            f'<button class="btn btn--primary intro__go" type="button" data-gate="sound">{p.t(g["sound"])}</button>'
+            f'<button class="btn btn--secondary intro__go" type="button" data-gate="quiet">{p.t(g["quiet"])}</button>'
+            f'<p class="intro__hint">{p.t(g["hint"])}</p>'
+            '</div></div>\n')
+
+
 def logo(p):
     href = "#top" if p.home else p.link(page="home")
     return (f'<a class="nav__logo" href="{href}" aria-label="{p.t(p.c["a11y"]["home"])}">'
-            f'<span class="mark" data-mark="dots" aria-hidden="true"></span>{esc(p.shared["brand"])}</a>')
+            f'{LOGO}</a>')
 
 
 def work_menu(p):
@@ -201,6 +231,9 @@ def render_nav(p):
         f'    {logo(p)}\n'
         f'    <nav class="nav__links" aria-label="{p.t(p.c["footer"]["site"])}">{"".join(items)}</nav>\n'
         f'    <div class="nav__actions">{lang_links(p, False, "lang")}{p.cta(arrow=False, mark=False)}</div>\n'
+        # the sound switch: off until pressed (sound.js makes every note in the browser, no audio files)
+        f'    <button class="snd" type="button" aria-pressed="false" data-sound data-on="{p.t(p.c["a11y"]["sound_off"])}" data-off="{p.t(p.c["a11y"]["sound_on"])}" '
+        f'aria-label="{p.t(p.c["a11y"]["sound_on"])}"><span class="snd__bars" aria-hidden="true"><i></i><i></i><i></i><i></i></span></button>\n'
         f'    <button class="nav__toggle" type="button" aria-expanded="false" aria-label="{p.t(p.c["a11y"]["menu_open"])}">'
         '<svg width="18" height="18" viewBox="0 0 18 18" aria-hidden="true"><path d="M2 5h14M2 13h14" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg></button>\n'
         '  </div>\n</header>')
@@ -225,7 +258,7 @@ def render_footer(p):
     # off the home page the footer has no close above its links: it is as tall as they are
     labelled = ' aria-labelledby="close-h"' if p.home else f' aria-label="{p.t(f["nav_label"])}" data-screen="free"'
     return (
-        f'<footer class="footer closing footer--statement ground-inverse" id="contact"{labelled}>\n  <div class="wrap">\n' + close +
+        f'<footer class="footer closing footer--statement ground-surface" id="contact"{labelled}>\n  <div class="wrap">\n' + close +
         '    <div class="closing__links">\n      <div class="grid">\n'
         f'        <div class="span-4 stack-4">{logo(p)}<p class="footer__lede">{p.t(f["line"])}</p></div>\n'
         f'        <div class="span-3 start-7 footer__col"><h3>{p.t(f["site"])}</h3><ul>{site_links}</ul></div>\n'
@@ -275,7 +308,7 @@ def render_hero(p):
         # effect spotlight-cone, mounted by system.js as the hero's one live ground; a still on a phone)
         # its palette is the hero's night, named here: the stage holds UI, so system.js would hand it the lit ground
         '      <div class="hero-light" data-fx="spotlight-cone" data-fx-seed="11" aria-hidden="true"'
-        ' data-fx-palette=\'{"bg":"#0a0a0a","surface":"#161513","ink":"#efe9df","muted":"#9a948a","accent":"#c9b48a","accentInk":"#0a0a0a"}\''
+        ' data-fx-palette=\'{"bg":"#121211","surface":"#1c1c1a","ink":"#f4f0e8","muted":"#b4afa6","accent":"#ff5a3c","accentInk":"#121211"}\''
         ' data-fx-params=\'{"x":0.5,"lean":0.16,"width":0.2,"poolY":0.86,"haze":0.6,"edge":0.55,"intensity":1.15,"breathe":0.35,"speed":0.1,"calm":0}\'></div>\n'
         f'      <p class="sr-only">{p.t(h["sr_cycle"])}</p>\n'
         f'      <div class="hero-ask" aria-hidden="true"><span class="hero-ask__label">{p.t(h["window_label"])}</span>'
@@ -530,8 +563,8 @@ def road_svg():
     return (
         '<svg class="road__world" viewBox="0 0 600 1600" preserveAspectRatio="xMidYMax meet" focusable="false">'
         '<defs><filter id="road-glow" x="-50%" y="-50%" width="200%" height="200%"><feGaussianBlur stdDeviation="6"/></filter>'
-        '<radialGradient id="road-beam" cx="0" cy="0.5" r="1"><stop offset="0" stop-color="#fff3d6" stop-opacity=".55"/>'
-        '<stop offset="1" stop-color="#fff3d6" stop-opacity="0"/></radialGradient></defs>'
+        '<radialGradient id="road-beam" cx="0" cy="0.5" r="1"><stop offset="0" stop-color="#ffe2d6" stop-opacity=".55"/>'
+        '<stop offset="1" stop-color="#ffe2d6" stop-opacity="0"/></radialGradient></defs>'
         f'<g class="road__topo">{topo}</g>'
         f'<path class="road__shoulder" d="{ROAD_PATH}"/>'
         f'<path class="road__asphalt" d="{ROAD_PATH}"/>'
@@ -612,7 +645,7 @@ def render_order(p):
         '      </form>\n'
         f'      <p class="span-6 order-nojs" data-nojs>{p.cta("btn btn--primary")}</p>\n'
         '      <div class="span-6 start-7 order-phone" data-visual aria-hidden="true">\n'
-        '        <div class="phone" data-ui=""><div class="phone__head"><span class="phone__avatar"><span class="mark" data-mark="dots"></span></span>'
+        '        <div class="phone" data-ui=""><div class="phone__head"><span class="phone__avatar"></span>'
         f'<b>{p.t(wz["phone_title"])}</b></div>'
         f'<div class="phone__chat"><p class="bub bub--me" data-wizard-preview>{p.t(wz["phone_empty"])}</p></div></div>\n'
         '      </div>\n'
@@ -656,23 +689,31 @@ def render_band(p):
 # the wall: Hero Parallax (21st.dev/@manuarora700/components/hero-parallax) rebuilt for GSAP in fx.js. Three
 # rows of the studio's own products, lying askew and turned back, right themselves as the section comes up and
 # slide apart with the scroll. Fourteen demos in fifteen frames: the one repeat sits rows apart.
-WALL_ROWS = (("h_landing", "svc_flyer", "h_app", "svc_deck", "h_social"),
-             ("svc_website", "h_automation", "s_pilates", "svc_bot", "svc_posts10"),
-             ("svc_app", "h_flyer", "svc_landing", "svc_automation", "svc_deck"))
+# the gallery (#wall): the studio's desk, an endless plane of samples you drag in any direction (gallery.js
+# wraps it, curves it at the edges and lets it glide). Five columns of four rows, every sample at least once,
+# the repeats far apart; a card is the sample, its business's name and its kind in monospace.
+GALLERY_COLS = 5
+GALLERY = ("h_landing", "svc_flyer", "h_app", "svc_deck", "h_social",
+           "svc_website", "h_automation", "s_pilates", "svc_bot", "svc_posts10",
+           "svc_app", "h_flyer", "svc_landing", "svc_automation", "h_landing",
+           "svc_deck", "s_pilates", "svc_bot", "svc_flyer", "svc_website")
 
 
 def render_wall(p):
     w = p.c["wall"]
     def card(demo):
         kind = p.shared["demos"][demo]["type"]
-        return f'<div class="wall__card"><div class="wall__frame" data-type="{esc(kind)}">{p.product(demo)}</div></div>'
-    rows = "".join(f'<div class="wall__row{" wall__row--back" if i == 1 else ""}">{"".join(card(d) for d in row)}</div>'
-                   for i, row in enumerate(WALL_ROWS))
+        name = p.c["demos"][demo]["business"]
+        return (f'<div class="gal__card"><div class="gal__shot" data-type="{esc(kind)}">{p.product(demo)}</div>'
+                f'<p class="gal__meta"><span class="gal__name">{p.t(name)}</span><span class="gal__tag">{p.t(p.c["types"][kind])}</span></p></div>')
     return (
-        '<section class="section wall" id="wall" style="--h: 3; --hm: 2" aria-labelledby="wall-h">\n'
-        f'  <div class="wrap wall__head"><h2 id="wall-h">{p.t(w["h2"])}</h2><p class="wall__lead">{p.t(w["lead"])}</p></div>\n'
-        # decoration: the services section names and prices every one of them
-        f'  <div class="wall__tilt" aria-hidden="true">{rows}</div>\n'
+        '<section class="section gallery" id="wall" style="--h: 1; --hm: 1" aria-labelledby="wall-h">\n'
+        f'  <div class="wrap gallery__head">{head(p, "wall", w["h2"], w["lead"])}'
+        f'<p class="gallery__hint" aria-hidden="true"><span class="gallery__hand"></span>{p.t(w["hint"])}</p></div>\n'
+        # the samples are decoration here (the services section names and prices every kind): the plane is one
+        # named stop for the keyboard, its cards hidden from screen readers
+        f'  <div class="gal" data-gallery data-cols="{GALLERY_COLS}" tabindex="0" role="region" aria-label="{p.t(w["label"])}">'
+        f'<div class="gal__plane" aria-hidden="true">{"".join(card(d) for d in GALLERY)}</div></div>\n'
         '</section>')
 
 
@@ -798,6 +839,14 @@ def head_home(p):
     b = p.base
     return "\n".join([
         "<script>document.documentElement.classList.add('js')</script>",
+        # the entrance: once a session, never under reduced motion or saved data, nor for a test browser
+        # (navigator.webdriver: automated checks see the page itself); the module is fetched only then
+        # (a browser that refuses storage, as in a sandboxed frame, still gets the gate)
+        "<script>(function(){try{var d=document.documentElement,c=navigator.connection,seen=false;"
+        "try{seen=!!sessionStorage.getItem('mo-intro')}catch(e){}"
+        "if(seen||navigator.webdriver||matchMedia('(prefers-reduced-motion: reduce)').matches||(c&&c.saveData))return;"
+        f"d.classList.add('intro-on');var l=document.createElement('link');l.rel='modulepreload';l.href='{b}assets/vendor/mo-intro.js';"
+        "document.head.appendChild(l)}catch(e){}})()</script>",
         "<script>document.documentElement.classList.add('mo-js');setTimeout(()=>document.documentElement.classList.add('mo-safe'),2500)</script>",
         f'<link rel="modulepreload" href="{b}assets/kit/moments/moments.js">',
         f'<link rel="modulepreload" href="{b}assets/kit/moments/lib.js">',
@@ -854,7 +903,7 @@ def render_page(template, c, page, site_url, functions_url, products):
         "head_home": head_home(p) if p.home else "<script>document.documentElement.classList.add('js')</script>",
         "rtl_css": f'<link rel="stylesheet" href="{p.base}assets/rtl.css">' if values["dir"] == "rtl" else "",
         "ld": structured_data(p) if p.home else "",
-        "nav": render_nav(p),
+        "nav": (render_intro(p) if p.home else "") + render_nav(p),
         "main": "\n".join(fn(p) for fn in HOME_SECTIONS) if p.home else render_statement_page(p),
         "footer": render_footer(p),
         "data": page_data(p) if p.home else "",

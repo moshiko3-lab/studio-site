@@ -20,7 +20,7 @@ def write_content(folder, shared, langs):
 
 
 SHARED = {
-    "brand": "Abraka",
+    "brand": "Mo.Studio",
     "languages": ["he", "en"],
     "prices": {"landing": 490, "website": 1200},
     "limits": {"preview_min_chars": 3, "preview_max_chars": 300, "previews_per_hour": 3,
@@ -56,7 +56,7 @@ class LoadLanguage(unittest.TestCase):
             folder = write_content(tmp, SHARED, {"he": LANG, "en": LANG})
             c = build.load_language("en", folder)
             self.assertEqual(c["_lang"], "en")
-            self.assertEqual(c["_shared"]["brand"], "Abraka")
+            self.assertEqual(c["_shared"]["brand"], "Mo.Studio")
 
 
 class Fill(unittest.TestCase):
@@ -71,7 +71,7 @@ class Fill(unittest.TestCase):
 
     def test_prices_days_and_brand(self):
         text = "{brand}: landing page from {price:landing}, ready in {days:landing}"
-        self.assertEqual(build.fill(text, self.en), "Abraka: landing page from $490, ready in 3–5 working days")
+        self.assertEqual(build.fill(text, self.en), "Mo.Studio: landing page from $490, ready in 3–5 working days")
 
     def test_limits_and_retention(self):
         text = "{preview_min}-{preview_max}, {previews_per_hour}/h, {lead_name_min}, {lead_message_max}, {leads_months}, {previews_days}"

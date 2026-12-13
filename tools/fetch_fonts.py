@@ -19,12 +19,13 @@ OUT = os.path.join(HERE, "..", "site", "fonts")
 
 # family name, CSS2 axis spec, folder in google/fonts (for the licence)
 FAMILIES = [
-    ("Frank Ruhl Libre", "wght@900", "frankruhllibre"),   # site headings
+    ("Frank Ruhl Libre", "wght@300..900", "frankruhllibre"),   # the accent word in headings; preview pair f1
     ("Heebo", "wght@400..600", "heebo"),                  # site body
-    ("Rubik", "wght@400..800", "rubik"),                  # preview pair f2
+    ("Rubik", "wght@300..800", "rubik"),                  # the site's soft face; preview pair f2
     ("Secular One", "wght@400", "secularone"),            # preview pair f3, display
     ("Assistant", "wght@400..700", "assistant"),          # preview pair f3, body
     ("Varela Round", "wght@400", "varelaround"),          # preview pair f4
+    ("IBM Plex Mono", "wght@400;500", "ibmplexmono"),     # the small labels (Latin and digits)
 ]
 SUBSETS = ("hebrew", "latin", "latin-ext")
 # A current browser user agent, so the API answers with woff2.

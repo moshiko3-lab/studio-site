@@ -17,7 +17,15 @@
     "show_links": "Mostrar los enlaces de {name}",
     "pause_glow": "Pausar la luz alrededor del campo",
     "play_glow": "Reproducir la luz alrededor del campo",
-    "home": "{brand}, página de inicio"
+    "home": "{brand}, página de inicio",
+    "sound_on": "Activar el sonido",
+    "sound_off": "Desactivar el sonido",
+    "skip_intro": "Saltar"
+  },
+  "gate": {
+    "sound": "Entrar con sonido",
+    "quiet": "Entrar sin sonido",
+    "hint": "Mejor con auriculares"
   },
   "nav": {
     "how": "Cómo funciona",
@@ -55,8 +63,10 @@
     }
   },
   "wall": {
-    "h2": "Todo lo que puede pedir, en movimiento",
-    "lead": "Landings, sitios web, flyers, posts, presentaciones, apps, automatizaciones y bots. Son ejemplos; el suyo se hace a partir de su brief."
+    "h2": "La mesa del estudio",
+    "lead": "Muestras de las páginas, folletos, presentaciones y bots que hacemos. Arrastre en cualquier dirección: la galería no termina.",
+    "hint": "Arrastre, o use las flechas",
+    "label": "Galería de muestras. Las flechas la mueven; Inicio la devuelve al principio."
   },
   "pricing": {
     "h2": "Cuánto cuesta",

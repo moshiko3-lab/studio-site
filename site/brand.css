@@ -1,20 +1,26 @@
-/* Atelier, the owner's approved luxury direction (it replaced Paper & Ink after "cute, but still not
-   luxurious"): bone paper and deep ink, a champagne accent on the dark bands, bronze where the accent sits
-   on paper (the champagne is too pale for text there), headlines light. Set in the shape start.mjs brand
-   prints; the fonts are Frank Ruhl Libre (variable, 300-900) and Heebo 300-600 (waiver: the skill's type
-   library has no Hebrew faces). Linked after the kit's stylesheets, before components/base.css, as the
-   starter orders it. */
+/* Abraka's studio look (it replaced Atelier when the owner asked for a site in the spirit of a playful
+   studio: "switch completely"): the page is a dark screen set inside a paper frame, one hot coral for
+   everything that can be pressed or is new, soft round type for reading and a monospace for the small
+   labels. Paper turns up only where there is a lot to read (the preview band, cards that hold forms).
+   Set in the shape start.mjs brand prints; the faces are Rubik (variable 300-800, Hebrew and Latin), IBM
+   Plex Mono for the labels and Frank Ruhl Libre for the one accent word (waiver: the skill's type library
+   has no Hebrew faces). Linked after the kit's stylesheets, before components/base.css. */
 :root {
-  --t-small: 15px;   /* the kit's 14px, one step up: the small print read too small on the dark grounds */
-  --p-bg: #f4f1ea; --p-surface: #ebe6dc; --p-ink: #0e0d0c; --p-muted: #5f5a52;
-  --p-accent: #7a5f33; --p-accent-ink: #ffffff; --p-action: #0e0d0c; --p-action-ink: #f4f1ea;
-  --p-inv-bg: #0a0a0a; --p-inv-surface: #161513; --p-inv-ink: #efe9df; --p-inv-muted: #9a948a;
-  --p-inv-accent: #c9b48a; --p-inv-accent-ink: #0a0a0a; --p-inv-action: #efe9df; --p-inv-action-ink: #0a0a0a;
-  --font-display: "Frank Ruhl Libre", "Times New Roman", serif;
-  --font-text: "Heebo", system-ui, sans-serif;
-  --font-mono: ui-monospace, "SFMono-Regular", Menlo, Consolas, monospace;
-  --display-weight: 300;
-  --display-tracking: -0.015em;
-  --display-tracking-xl: -0.025em;
+  --t-small: 15px;   /* the kit's 14px, one step up: the small print reads on the dark screen */
+  --p-bg: #121211; --p-surface: #1c1c1a; --p-ink: #f4f0e8; --p-muted: #b4afa6;
+  --p-accent: #ff5a3c; --p-accent-ink: #121211; --p-action: #ff5a3c; --p-action-ink: #121211;
+  --p-inv-bg: #f3efe6; --p-inv-surface: #e9e4d9; --p-inv-ink: #121211; --p-inv-muted: #57534c;
+  --p-inv-accent: #b8341b; --p-inv-accent-ink: #ffffff; --p-inv-action: #121211; --p-inv-action-ink: #f3efe6;
+  --font-display: "Rubik", system-ui, sans-serif;
+  --font-text: "Rubik", system-ui, sans-serif;
+  --font-mono: "IBM Plex Mono", "Rubik", ui-monospace, Menlo, Consolas, monospace;
+  --font-accent: "Frank Ruhl Libre", "Times New Roman", serif;
+  --display-weight: 500;
+  --display-tracking: -0.02em;
+  --display-tracking-xl: -0.03em;
   --ly-scale: 0.98;
+  --frame: #ece7dc;       /* the paper the screen sits in */
+  --frame-w: 10px;
+  --frame-r: 26px;
 }
+@media (max-width: 639px) { :root { --frame-w: 6px; --frame-r: 18px; } }

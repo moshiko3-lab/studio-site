@@ -12,7 +12,9 @@
   },
   "devDependencies": {
     "@playwright/test": "1.63.0",
+    "esbuild": "0.25.12",
     "lucide-static": "1.91.0",
-    "simple-icons": "16.40.0"
+    "simple-icons": "16.40.0",
+    "three": "0.187.0"
   }
 }

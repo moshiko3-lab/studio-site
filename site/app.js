@@ -9,6 +9,7 @@
 
 import { renderPreview } from './preview.js';
 import { live } from './live.js';
+import { gallery } from './gallery.js';
 
 const site = readSite();
 const reduce = matchMedia('(prefers-reduced-motion: reduce)');
@@ -491,6 +492,7 @@ function effects() {
 
 heroCycle();
 live(site);
+try { gallery(); } catch (e) { console.warn('app: gallery', e); }
 reel();
 polish();
 effects();

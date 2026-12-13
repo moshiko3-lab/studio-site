@@ -1,7 +1,7 @@
 // The loud layer (fx.css holds its looks): the band of service names
 // that runs with the scroll, the night road the three steps are driven along, the scroll line at the
-// top, and cards that lean with the speed of the scroll. Two scroll scenes come from 21st.dev library
-// components, rebuilt here without React: the wall (Hero Parallax) and the zoom (Zoom Parallax).
+// top, and cards that lean with the speed of the scroll. One scroll scene comes from a 21st.dev library
+// component, rebuilt here without React: the zoom (Zoom Parallax). The desk (#wall) is gallery.js.
 //
 // It needs GSAP and its ScrollTrigger plugin (vendor/). Under reduced motion, or
 // without them, nothing here runs: the band stands still and the road lies drawn beside its plain list.
@@ -154,24 +154,6 @@ function road() {
   draw(0);
 }
 
-/* The wall (Hero Parallax from 21st.dev, rebuilt): the three rows lie askew and turned back while the
-   section comes up, right themselves over its first fifth, and slide apart all the way through, the middle
-   row the other way. Distances follow the screen (on 1440 x 900: 700px down, 1000px across). */
-function wall() {
-  const sec = document.querySelector('#wall');
-  if (!sec) return;
-  sec.classList.add('is-live');
-  const side = rtl ? -1 : 1;
-  const across = () => Math.max(innerWidth * .7, 420);
-  const tl = gsap.timeline({ defaults: { ease: 'none' },
-    scrollTrigger: { trigger: sec, start: 'top top', end: 'bottom top', scrub: .6, invalidateOnRefresh: true } });
-  tl.fromTo(sec.querySelector('.wall__tilt'),
-    { rotateX: 15, rotateZ: 20 * side, y: () => -.78 * innerHeight, autoAlpha: .2 },
-    { rotateX: 0, rotateZ: 0, y: () => .56 * innerHeight, autoAlpha: 1, duration: .2 }, 0);
-  sec.querySelectorAll('.wall__row').forEach((row, i) =>
-    tl.fromTo(row, { x: 0 }, { x: () => (i % 2 ? -1 : 1) * side * across(), duration: 1 }, 0));
-}
-
 /* The zoom (Zoom Parallax from 21st.dev, rebuilt): while the stage is held, the seven frames grow from the
    middle of the screen at seven speeds; the landing page in the middle ends filling the screen. */
 function zoom() {
@@ -204,7 +186,6 @@ if (gsap && ST && !reduce) {
   gsap.registerPlugin(ST);
   scrollSpeed();
   band();
-  wall();
   zoom();
   road();
   progress();

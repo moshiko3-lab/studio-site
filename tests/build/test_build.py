@@ -157,7 +157,7 @@ class BuiltSite(unittest.TestCase):
             self.assertEqual(len(page.ld), 1, rel)
             data = json.loads(page.ld[0])
             self.assertEqual(data["@type"], "ProfessionalService")
-            self.assertEqual(data["name"], "Abraka")
+            self.assertEqual(data["name"], "Mo.Studio")
             self.assertEqual(data["inLanguage"], lang)
             offers = data["makesOffer"]
             self.assertEqual(len(offers), 8)
