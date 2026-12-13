@@ -14,7 +14,7 @@ CONTENT = ROOT / "content"
 SITE = ROOT / "site"
 
 # Tokens the browser fills in (wizard, counters, labels); the build leaves them as they are.
-RUNTIME_TOKENS = {"count", "name", "service", "business", "description", "when", "prompt", "contact", "message"}
+RUNTIME_TOKENS = {"count", "n", "total", "name", "service", "business", "description", "when", "prompt", "contact", "message"}
 # Slots the build fills per item (a service card's own price).
 TEMPLATE_TOKENS = {"price"}
 

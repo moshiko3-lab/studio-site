@@ -14,6 +14,17 @@ export const SHOWN = { landing: 3, website: 3, flyer: 3, social: 3, deck: 5, app
 // the frame the result sits in (styles.css, .pv-desk[data-frame])
 export const FRAMES = { landing: 'laptop-phone', website: 'laptop-phone', app: 'laptop', flyer: 'poster',
   social: 'square', deck: 'slide', automation: 'panel' };
+// every product as several screens, the first its own template (site/products/TYPE.html), the rest drawn
+// from site/products/screens/TYPE-ID.html: [id, shape]. The live preview builds them one after another.
+export const SCREENS = {
+  landing: [['hero', 'laptop'], ['offer', 'laptop'], ['book', 'laptop'], ['phone', 'phone']],
+  website: [['home', 'laptop'], ['services', 'laptop'], ['about', 'laptop'], ['phone', 'phone']],
+  flyer: [['front', 'poster'], ['back', 'poster'], ['story', 'story'], ['post', 'square']],
+  social: [['post', 'square'], ['story', 'story'], ['carousel', 'square'], ['profile', 'phone']],
+  deck: [['cover', 'slide'], ['agenda', 'slide'], ['points', 'slide'], ['close', 'slide']],
+  app: [['dash', 'laptop'], ['calendar', 'laptop'], ['clients', 'laptop'], ['phone', 'phone']],
+  automation: [['flow', 'panel'], ['chat', 'phone'], ['log', 'laptop'], ['alerts', 'phone']],
+};
 const DEFAULTS = { type: 'landing', lang: 'en', palette: 'p1', fonts: 'f1', icon: 'sparkles' };
 const ROOT_SLOTS = ['business', 'headline', 'sub', 'cta', 'badge'];
 const ICON_NAME = /^[a-z][a-z0-9-]{0,31}$/;
@@ -85,17 +96,28 @@ function fillSlots(scope, values, keys) {
   }
 }
 
-function setIcons(scope, href, name) {
-  for (const use of scope.querySelectorAll('use[data-icon="icon"]')) {
-    if (!use.hasAttribute('href')) use.setAttribute('href', `${href}#i-${name}`);
+// an icon on the sprite: `<use data-icon="icon">` takes the product's (or the item's) own icon, any other
+// name is that icon itself (a check, a calendar), when the sprite has it
+function setIcons(scope, href, name, icons) {
+  for (const use of scope.querySelectorAll('use[data-icon]')) {
+    if (use.hasAttribute('href')) continue;
+    const want = use.dataset.icon === 'icon' ? name : use.dataset.icon;
+    const ok = ICON_NAME.test(want) && (!Array.isArray(icons) || icons.includes(want));
+    use.setAttribute('href', `${href}#i-${ok ? want : name}`);
   }
 }
 
-/**
- * Draw `data` into `mount`: the product's template, filled, in place of what the mount held.
- * `opts`: { templates (where the <template data-product> live; default document), iconHref (the sprite's
- * URL), icons, lang, basic, basicIcons, typeNames (for the picture's name) }. Returns the safe data.
- */
+// the screens' own words (preview_basic.ui, in the preview's language): `data-t="KEY"`, {business} in them
+// becomes the business's name
+function setWords(scope, ui, safe) {
+  for (const el of scope.querySelectorAll('[data-t]')) {
+    const v = ui?.[el.dataset.t];
+    if (typeof v === 'string' && el.textContent === '') el.textContent = v.replace('{business}', safe.business);
+  }
+}
+
+const initials = name => String(name || '').split(/\s+/).filter(Boolean).slice(0, 2).map(w => Array.from(w)[0]).join('');
+
 /**
  * The business's photograph: only a name on the build's list (opts.photos, by icon name), from the
  * site's own folder (opts.photoDir). Without one the slot goes, and the icon on the tint shows.
@@ -114,27 +136,35 @@ function setPhoto(root, name, opts) {
   }
 }
 
-export function renderPreview(data, mount, opts = {}) {
-  const safe = sanitize(data, opts);
-  const scope = opts.templates || document;
-  const template = scope.querySelector(`template[data-product="${safe.type}"]`);
-  if (!template) throw new Error(`no template for ${safe.type}`);
+/**
+ * One template, filled: `<template data-each="items">` once per item (at most `data-max`, else the type's
+ * SHOWN), any other `data-each` once per entry of that list in the screen words (a day, a person: its
+ * fields, and the item of the same place for title, text and icon), the slots, the words and the icons.
+ */
+function draw(safe, template, opts) {
   const href = opts.iconHref || 'assets/icons.svg';
+  const ui = opts.basic?.[safe.lang]?.ui || {};
   const root = template.content.firstElementChild.cloneNode(true);
-
-  const shown = safe.items.slice(0, SHOWN[safe.type]);
-  for (const each of root.querySelectorAll('template[data-each="items"]')) {
+  for (const each of root.querySelectorAll('template[data-each]')) {
+    const key = each.dataset.each;
+    const max = Number(each.dataset.max) || (key === 'items' ? SHOWN[safe.type] : ITEMS.max + 1);
+    const list = key === 'items' ? safe.items : (Array.isArray(ui[key]) ? ui[key] : []);
     const out = document.createDocumentFragment();
-    for (const item of shown) {
+    list.slice(0, max).forEach((entry, i) => {
+      const item = key === 'items' ? entry : safe.items[i % Math.max(safe.items.length, 1)] || {};
+      const values = typeof entry === 'string' ? { ...item, value: entry } : { ...item, ...entry };
+      values.initials = initials(values.name);
       const part = each.content.cloneNode(true);
-      fillSlots(part, item, ['title', 'text']);
-      setIcons(part, href, item.icon);
+      fillSlots(part, values, ['title', 'text', 'value', 'name', 'time', 'date', 'state', 'initials']);
+      setWords(part, ui, safe);
+      setIcons(part, href, values.icon || safe.icon, opts.icons);
       out.append(part);
-    }
+    });
     each.replaceWith(out);
   }
   fillSlots(root, safe, ROOT_SLOTS);
-  setIcons(root, href, safe.icon);
+  setWords(root, ui, safe);
+  setIcons(root, href, safe.icon, opts.icons);
   setPhoto(root, safe.icon, opts);
 
   root.removeAttribute('data-look');
@@ -142,14 +172,46 @@ export function renderPreview(data, mount, opts = {}) {
   root.setAttribute('data-palette', safe.palette);
   root.setAttribute('data-fonts', safe.fonts);
   root.setAttribute('role', 'img');
-  root.setAttribute('aria-label', [opts.typeNames?.[safe.type], safe.headline].filter(Boolean).join(', '));
   root.lang = safe.lang;
   root.dir = safe.lang === 'he' ? 'rtl' : 'ltr';
+  return root;
+}
 
+const label = (opts, safe, name) => [opts.typeNames?.[safe.type], name, safe.headline].filter(Boolean).join(', ');
+
+/**
+ * Draw `data` into `mount`: the product's template, filled, in place of what the mount held.
+ * `opts`: { templates (where the <template data-product> live; default document), iconHref (the sprite's
+ * URL), icons, lang, basic, basicIcons, typeNames (for the picture's name) }. Returns the safe data.
+ */
+export function renderPreview(data, mount, opts = {}) {
+  const safe = sanitize(data, opts);
+  const scope = opts.templates || document;
+  const template = scope.querySelector(`template[data-product="${safe.type}"]`);
+  if (!template) throw new Error(`no template for ${safe.type}`);
+  const root = draw(safe, template, opts);
+  root.setAttribute('aria-label', label(opts, safe));
   mount.replaceChildren(root);
   mount.dataset.frame = FRAMES[safe.type];
   mount.dataset.type = safe.type;
   return safe;
+}
+
+/**
+ * Every screen of the product, drawn and not yet placed: [{ id, shape, root }], the first the product's own
+ * template. A screen whose template is missing is left out. `safe` comes from sanitize(); `names` are the
+ * screens' names in the page's language, for each picture's label.
+ */
+export function drawScreens(safe, opts = {}, names = []) {
+  const scope = opts.templates || document;
+  return (SCREENS[safe.type] || []).map(([id, shape], i) => {
+    const template = i === 0 ? scope.querySelector(`template[data-product="${safe.type}"]`)
+      : scope.querySelector(`template[data-screen="${safe.type}-${id}"]`);
+    if (!template) return null;
+    const root = draw(safe, template, opts);
+    root.setAttribute('aria-label', label(opts, safe, names[i]));
+    return { id, shape: i === 0 ? FRAMES[safe.type] : shape, root };
+  }).filter(Boolean);
 }
 
 // ---------------------------------------------------------------- the basic preview

@@ -207,7 +207,61 @@
     "try_label": "¿Oyó hablar de la IA pero no sabe por dónde empezar? Cuéntenos su negocio en una frase y le diremos exactamente qué le conviene",
     "try_placeholder": "Por ejemplo: una barbería en Haifa",
     "try_submit": "Deje trabajar a Tide",
-    "done": "Esta es su página, en una versión básica. La versión real la hace una persona."
+    "done": "Esta es una vista previa. La versión real la diseña y construye una persona, con dos rondas de cambios.",
+    "screens": {
+      "landing": [
+        "Inicio",
+        "Servicios",
+        "Contacto",
+        "En el teléfono"
+      ],
+      "website": [
+        "Inicio",
+        "Página de servicios",
+        "Página de nosotros",
+        "En el teléfono"
+      ],
+      "flyer": [
+        "Frente",
+        "Reverso",
+        "Historia",
+        "Post cuadrado"
+      ],
+      "social": [
+        "Post",
+        "Historia",
+        "Carrusel",
+        "Perfil"
+      ],
+      "deck": [
+        "Portada",
+        "Agenda",
+        "Puntos clave",
+        "Cierre"
+      ],
+      "app": [
+        "Panel",
+        "Calendario",
+        "Clientes",
+        "App en el teléfono"
+      ],
+      "automation": [
+        "El flujo",
+        "Chat de WhatsApp",
+        "Registro de actividad",
+        "Alertas"
+      ]
+    },
+    "reel": {
+      "building": "Construyendo la pantalla {n} de {total}: {name}",
+      "ready": "{total} pantallas listas. Puede recorrerlas.",
+      "viewing": "Pantalla {n} de {total}: {name}",
+      "skip": "Ver todo",
+      "prev": "Pantalla anterior",
+      "next": "Pantalla siguiente",
+      "region": "Las pantallas de la vista previa",
+      "screen": "Pantalla {n}: {name}"
+    }
   },
   "preview_basic": {
     "business": "Su negocio",
@@ -361,6 +415,96 @@
           }
         ]
       }
+    },
+    "ui": {
+      "services": "Servicios",
+      "services_h": "Lo que puede encontrar aquí",
+      "more": "Detalles",
+      "contact": "Contacto",
+      "book_h": "Nos encantará saber de usted",
+      "whatsapp": "O escríbanos por WhatsApp",
+      "name": "Nombre",
+      "phone": "Teléfono",
+      "when": "¿Qué día le conviene?",
+      "days": [
+        "Lun",
+        "Mar",
+        "Mié",
+        "Jue",
+        "Vie"
+      ],
+      "about": "Nosotros",
+      "about_h": "Conozca {business}",
+      "clock": "9:41",
+      "now": "ahora",
+      "swipe": "Deslice",
+      "follow": "Seguir",
+      "message": "Mensaje",
+      "agenda": "Agenda",
+      "thanks": "Gracias",
+      "week": "Esta semana",
+      "clients": "Clientes",
+      "search": "Buscar cliente",
+      "col_name": "Nombre",
+      "col_last": "Última visita",
+      "col_state": "Estado",
+      "people": [
+        {
+          "name": "Lucía Gómez",
+          "time": "9:30",
+          "date": "12 may",
+          "state": "Confirmado"
+        },
+        {
+          "name": "Mateo Rojas",
+          "time": "10:15",
+          "date": "9 may",
+          "state": "Nuevo"
+        },
+        {
+          "name": "Valentina Díaz",
+          "time": "11:00",
+          "date": "7 may",
+          "state": "Confirmado"
+        },
+        {
+          "name": "Santiago Pérez",
+          "time": "12:30",
+          "date": "2 may",
+          "state": "Pendiente"
+        },
+        {
+          "name": "Camila Torres",
+          "time": "14:00",
+          "date": "28 abr",
+          "state": "Confirmado"
+        },
+        {
+          "name": "Diego Castro",
+          "time": "15:45",
+          "date": "21 abr",
+          "state": "Nuevo"
+        },
+        {
+          "name": "Isabella Ruiz",
+          "time": "17:00",
+          "date": "18 abr",
+          "state": "Confirmado"
+        }
+      ],
+      "next": "Siguiente",
+      "online": "Respuestas automáticas",
+      "chat_in": "Hola, ¿puedo reservar para la próxima semana?",
+      "chat_out": "Con gusto. ¿Qué día le conviene?",
+      "chat_pick": "El martes por la mañana",
+      "chat_done": "Listo. Le enviaremos un recordatorio el día anterior.",
+      "log_h": "Actividad",
+      "col_time": "Hora",
+      "col_step": "Paso",
+      "done": "Hecho",
+      "date": "martes, 12 de mayo",
+      "today": "Hoy",
+      "chat_hi": "Hola, le escribe {business}. ¿En qué le podemos ayudar?"
     }
   },
   "process": {

@@ -206,7 +206,61 @@
     "try_label": "Heard about AI but not sure where to start? Tell us about your business in one sentence, and we'll tell you exactly what fits it",
     "try_placeholder": "For example: a barber shop in Haifa",
     "try_submit": "Let Tide work",
-    "done": "This is your page, in a basic version. A person builds the real one."
+    "done": "This is a preview. A person designs and builds the real one, with two rounds of changes.",
+    "screens": {
+      "landing": [
+        "Home",
+        "Services",
+        "Contact",
+        "On a phone"
+      ],
+      "website": [
+        "Home",
+        "Services page",
+        "About page",
+        "On a phone"
+      ],
+      "flyer": [
+        "Front",
+        "Back",
+        "Story",
+        "Square post"
+      ],
+      "social": [
+        "Post",
+        "Story",
+        "Carousel",
+        "Profile"
+      ],
+      "deck": [
+        "Title slide",
+        "Agenda",
+        "Key points",
+        "Closing"
+      ],
+      "app": [
+        "Dashboard",
+        "Calendar",
+        "Clients",
+        "Phone app"
+      ],
+      "automation": [
+        "The flow",
+        "WhatsApp chat",
+        "Activity log",
+        "Alerts"
+      ]
+    },
+    "reel": {
+      "building": "Building screen {n} of {total}: {name}",
+      "ready": "{total} screens ready. Flip through them.",
+      "viewing": "Screen {n} of {total}: {name}",
+      "skip": "Show all",
+      "prev": "Previous screen",
+      "next": "Next screen",
+      "region": "The preview's screens",
+      "screen": "Screen {n}: {name}"
+    }
   },
   "preview_basic": {
     "business": "Your business",
@@ -360,6 +414,96 @@
           }
         ]
       }
+    },
+    "ui": {
+      "services": "Services",
+      "services_h": "What you can get here",
+      "more": "Details",
+      "contact": "Contact",
+      "book_h": "We would love to hear from you",
+      "whatsapp": "Or message us on WhatsApp",
+      "name": "Name",
+      "phone": "Phone",
+      "when": "When suits you?",
+      "days": [
+        "Mon",
+        "Tue",
+        "Wed",
+        "Thu",
+        "Fri"
+      ],
+      "about": "About",
+      "about_h": "Meet {business}",
+      "clock": "9:41",
+      "now": "now",
+      "swipe": "Swipe",
+      "follow": "Follow",
+      "message": "Message",
+      "agenda": "Agenda",
+      "thanks": "Thank you",
+      "week": "This week",
+      "clients": "Clients",
+      "search": "Search clients",
+      "col_name": "Name",
+      "col_last": "Last visit",
+      "col_state": "Status",
+      "people": [
+        {
+          "name": "Emma Clarke",
+          "time": "9:30",
+          "date": "May 12",
+          "state": "Confirmed"
+        },
+        {
+          "name": "Liam Foster",
+          "time": "10:15",
+          "date": "May 9",
+          "state": "New"
+        },
+        {
+          "name": "Olivia Reed",
+          "time": "11:00",
+          "date": "May 7",
+          "state": "Confirmed"
+        },
+        {
+          "name": "Noah Patel",
+          "time": "12:30",
+          "date": "May 2",
+          "state": "Waiting"
+        },
+        {
+          "name": "Ava Brooks",
+          "time": "2:00",
+          "date": "Apr 28",
+          "state": "Confirmed"
+        },
+        {
+          "name": "Lucas Grant",
+          "time": "3:45",
+          "date": "Apr 21",
+          "state": "New"
+        },
+        {
+          "name": "Mia Turner",
+          "time": "5:00",
+          "date": "Apr 18",
+          "state": "Confirmed"
+        }
+      ],
+      "next": "Up next",
+      "online": "Automatic replies",
+      "chat_in": "Hi, can I book for next week?",
+      "chat_out": "Of course. Which day suits you?",
+      "chat_pick": "Tuesday morning",
+      "chat_done": "Booked. We will send a reminder the day before.",
+      "log_h": "Activity",
+      "col_time": "Time",
+      "col_step": "Step",
+      "done": "Done",
+      "date": "Tuesday, May 12",
+      "today": "Today",
+      "chat_hi": "Hello, this is {business}. How can we help?"
     }
   },
   "process": {

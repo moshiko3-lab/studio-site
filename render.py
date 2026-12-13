@@ -43,8 +43,9 @@ def esc(value):
 
 ARROW = ('<svg class="m-arrow" viewBox="0 0 12 12" aria-hidden="true"><path class="m-arrow__stem" d="M1 6h8"/>'
          '<path class="m-arrow__head" d="M4.5 2.5 8 6l-3.5 3.5"/></svg>')
-CHEV = ('<svg class="chev" viewBox="0 0 12 12" aria-hidden="true"><path d="M3 4.5l3 3 3-3" fill="none" stroke="currentColor"'
-        ' stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>')
+# a chevron to the next screen, pointing the way the page reads (styles.css turns it for Hebrew and for "back")
+STEP = ('<svg class="step-chev" viewBox="0 0 12 12" aria-hidden="true"><path d="M4.5 2.5L8 6l-3.5 3.5" fill="none" stroke="currentColor"'
+        ' stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>')
 CHECK = ('<svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8.5 6.5 12 13 4.5" fill="none" stroke="currentColor"'
          ' stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>')
 SEND = ('<svg viewBox="0 0 16 16" width="16" height="16" aria-hidden="true"><path d="M8 13V3.5M3.5 8 8 3.5 12.5 8" fill="none"'
@@ -70,6 +71,8 @@ class Products:
         self.site_dir = pathlib.Path(site_dir)
         folder = self.site_dir / "products"
         self.templates = {t: (folder / f"{t}.html").read_text(encoding="utf-8").strip() for t in PRODUCT_TYPES}
+        # the live preview's further screens of each product (preview.js SCREENS), filled in the browser only
+        self.screens = {f.stem: f.read_text(encoding="utf-8").strip() for f in sorted((folder / "screens").glob("*.html"))}
         self.photos = dict(photos or {})   # the business photographs on disk, by name (content/photos.json)
 
     def photo(self, base, name):
@@ -401,7 +404,16 @@ def render_hero(p):
         # types with the visitor as they write; their page then builds in the frame and comes up in front of
         # him (desk.js, live.js), and the 360 gallery below shows the work
         f'      {HERO_DESK}\n'
-        '      <div class="hero-product" data-hero-product></div>\n'
+        '      <div class="hero-product" id="hero-product" data-hero-product></div>\n'
+        # the product's screens (reel.js): a segment for each that fills as it builds, then their tabs; the
+        # line says which is building or on show, and "Show all" ends the build
+        f'      <div class="hero-reel" data-hero-reel role="group" aria-label="{p.t(v["reel"]["region"])}" hidden>\n'
+        f'        <div class="hero-reel__bar"><button class="hero-reel__nav hero-reel__nav--prev" type="button" data-reel-prev aria-label="{p.t(v["reel"]["prev"])}" disabled>{STEP}</button>'
+        f'<div class="hero-reel__steps" role="tablist" aria-label="{p.t(v["reel"]["region"])}" data-reel-steps></div>'
+        f'<button class="hero-reel__nav" type="button" data-reel-next aria-label="{p.t(v["reel"]["next"])}" disabled>{STEP}</button></div>\n'
+        f'        <div class="hero-reel__foot"><p class="hero-reel__label" data-reel-label aria-live="polite"></p>'
+        f'<button class="hero-reel__skip" type="button" data-reel-skip hidden>{p.t(v["reel"]["skip"])}</button></div>\n'
+        '      </div>\n'
 
         # under the visitor's own page, once it is built (live.js): what it is, and the two ways on from it,
         # the real one ordered on WhatsApp with their request in the message, or another wording
@@ -600,7 +612,8 @@ def render_preview(p):
 
 def product_templates(p):
     """The seven product templates, unfilled, for preview.js to fill in the browser (site/products/README.md)."""
-    return "\n".join(f'<template data-product="{t}">{p.products.templates[t]}</template>' for t in PREVIEW_TYPES)
+    return "\n".join([f'<template data-product="{t}">{p.products.templates[t]}</template>' for t in PREVIEW_TYPES] +
+                     [f'<template data-screen="{esc(k)}">{v}</template>' for k, v in p.products.screens.items()])
 
 
 def process_visual(p, i, step):

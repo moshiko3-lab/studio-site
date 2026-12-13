@@ -6,10 +6,12 @@
 // (429) or the function takes over 20 seconds, the basic preview answers in the browser from the templates.
 //
 // The hero's gallery stops (app.js listens for 'hero:hold'), the visitor's words write themselves into its
-// bar, and their page builds in the front frame part by part. The preview section's phone and desktop show
-// the same page, so it is there when they scroll down. Under reduced motion it appears without the build.
-import { renderPreview, basicPreview } from './preview.js';
+// bar, and their product builds in the front frame as four screens, one after another (reel.js). The preview
+// section's phone and desktop show its first page, so it is there when they scroll down. Under reduced motion
+// it appears without the build.
+import { renderPreview, basicPreview, sanitize } from './preview.js';
 import { previewPrompt, partialHeadline } from './brief.js';
+import { playScreens } from './reel.js';
 
 const WAIT = 20000;      // the AI's answer, at most
 const BUILD = 1350;      // the least time the status lines show, so the build reads as one even beat
@@ -35,6 +37,7 @@ export function live(site) {
     desk: document.querySelector('.pv-desk'),
   };
   let busy = false;
+  let screens = null;     // the hero's screens on show (reel.js), stopped for another wording
   // each kind of business's own words for the basic preview (name, headline, services, offer), fetched once,
   // when a visitor first reaches a box; without them the basic preview stays general
   let kinds;
@@ -163,7 +166,13 @@ export function live(site) {
     const centre = stage?.querySelector('[data-hero-product]');
     if (fromHero && stage) {
       // another wording: the last page goes, so the man at the desk is back at work on the new one
-      if (centre?.firstElementChild) { centre.replaceChildren(); const row = stage.querySelector('[data-hero-yours]'); if (row) row.hidden = true; }
+      if (screens || centre?.firstElementChild) {
+        screens?.stop();
+        screens = null;
+        centre?.replaceChildren();
+        const row = stage.querySelector('[data-hero-yours]');
+        if (row) row.hidden = true;
+      }
       document.dispatchEvent(new Event('hero:hold'));
       // the stage comes up under the bar if its foot is past the screen, so the page builds where they look
       const nav = document.querySelector('.nav, header')?.offsetHeight || 0;
@@ -182,9 +191,16 @@ export function live(site) {
 
     try {
       if (fromHero && centre) {
-        renderPreview(result.data, centre, opts);
+        const safe = sanitize(result.data, opts);
         stage.querySelector('.hero-ask')?.classList.remove('is-thinking', 'is-typing');
-        build(centre);
+        screens = playScreens({ safe, opts, mount: centre, ui: stage.querySelector('[data-hero-reel]'), T: T.reel || {},
+          names: T.screens?.[safe.type] || [], gsap: window.gsap, reduce: reduce.matches,
+          rtl: (document.documentElement.dir || document.dir) === 'rtl' });
+        // the frame has grown by now (.is-yours): it comes up under the bar with its tabs, so the build is in view
+        const nav = document.querySelector('.nav, header')?.offsetHeight || 0;
+        const top = centre.getBoundingClientRect().top;
+        const foot = (stage.querySelector('[data-hero-reel]') || centre).getBoundingClientRect().bottom;
+        if (top < nav || foot > innerHeight) scrollTo({ top: top + scrollY - nav - 16, behavior: reduce.matches ? 'auto' : 'smooth' });
       }
       for (const mount of [section.phone, section.desk]) if (mount) renderPreview(result.data, mount, opts);
       if (!fromHero) build(section.desk);
