@@ -212,6 +212,8 @@ export function live(site) {
     const note = result.limit ? T.limit : result.failed ? T.basic : '';
     if (out) out.textContent = [fromHero ? T.done : T.result_label, fill(note)].filter(Boolean).join(' ');
     if (fromHero) yours(text, [T.done, fill(note)].filter(Boolean).join(' '));
+    // the order wizard takes the service and their words from here (order.js)
+    if (fromHero) document.dispatchEvent(new CustomEvent('preview:done', { detail: { text, type: result.data?.type } }));
     if (!fromHero && section.actions) section.actions.hidden = false;
     busy = false;
   }

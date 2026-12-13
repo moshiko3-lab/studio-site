@@ -1,0 +1,15 @@
+# Supabase CLI settings for the studio site (deploy steps: supabase/README.md). Only what differs from the
+# CLI's defaults. The project itself is chosen with `supabase link --project-ref <ref>`.
+project_id = "studio-site"
+
+[edge_runtime]
+deno_version = 2
+
+# Both functions are public endpoints called by the site's visitors, who have no Supabase session: no JWT
+# check at the gateway. Each function guards itself: allowed origins (CORS), input checks, a per-visitor
+# hourly limit, and for the preview a daily cap.
+[functions.lead]
+verify_jwt = false
+
+[functions.preview]
+verify_jwt = false

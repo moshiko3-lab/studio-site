@@ -392,6 +392,9 @@ html.js [data-nojs] { display: none !important; }
 .lead-form { display: grid; gap: var(--s-4); padding: var(--s-7); border-radius: var(--r-lg); background: var(--surface); }
 .lead-form .field-row { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--s-4); }
 .lead-form .field :is(input, select, textarea) { background: var(--bg); }
+/* order.js: the same words on WhatsApp, when the form could not be sent */
+.lead-form__wa { justify-self: start; }
+.lead-form__wa[hidden] { display: none; }
 .hp { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
 /* below 1280 the phone gives its room to the wizard, whose fields pair up: the wizard and the form keep
    to their screens at 1024x768 and on the tall tablets */

@@ -1,0 +1,14 @@
+{
+  "nodeModulesDir": "none",
+  "lock": false,
+  "lint": {
+    "exclude": [
+      "_shared/site/"
+    ],
+    "rules": {
+      "exclude": [
+        "no-import-prefix"
+      ]
+    }
+  }
+}
