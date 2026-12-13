@@ -246,6 +246,81 @@ def head(p, sid, h2, lead=None, cls="section-head"):
     return f'<div class="{cls}"><h2 id="{sid}-h">{p.t(h2)}</h2>{lead_html}</div>'
 
 
+# The gate's loader, inline right after the gate so it runs while the page is still arriving (the page's modules
+# run only once everything they need has come). The per cent is the page itself: parsed (DOMContentLoaded), the
+# fonts in, and every picture of the first screen loaded (the window's load); the number eases after the real
+# figure and takes at least 3 s, so the logo fills slowly. The light in the letters follows it. studio.js
+# claims it (window.__moGate) and, when it is full, a wave crashes over the screen (wave.js); if studio.js never claims it, the gate gives
+# way after 25 s.
+GATE_LOADER = (
+    "(function(){var d=document,h=d.documentElement;if(!h.classList.contains('intro-on'))return;"
+    "var root=d.querySelector('[data-intro]'),load=root&&root.querySelector('[data-intro-load]');if(!load)return;"
+    "h.classList.add('gate-ready');"
+    "var pct=load.querySelector('[data-pct]'),water=load.querySelectorAll('[data-water]'),"
+    "part={dom:0,fonts:0,load:0},W={dom:.4,fonts:.2,load:.4},t0=performance.now(),MIN=3000,shown=0,wait=null,full=false,claimed=false;"
+    "if(d.fonts&&d.fonts.ready)d.fonts.ready.then(function(){part.fonts=1});else part.fonts=1;"
+    "if(d.readyState!=='loading')part.dom=1;else d.addEventListener('DOMContentLoaded',function(){part.dom=1});"
+    "if(d.readyState==='complete')part.load=1;else addEventListener('load',function(){part.load=1});"
+    "setTimeout(function(){part.dom=part.fonts=part.load=1},15000);"
+    "var prev=0;function tick(now){if(!root.isConnected)return;var dt=Math.min(.1,prev?(now-prev)/1000:.016);prev=now;"
+    "var tg=(part.dom*W.dom+part.fonts*W.fonts+part.load*W.load)*100,cap=Math.max(0,Math.min(tg,(now-t0)/MIN*100));"
+    "shown+=Math.max(0,cap-shown)*(1-Math.exp(-dt*4.5));if(cap-shown<.4)shown=Math.max(shown,cap);var n=Math.floor(shown);"
+    "if(pct.textContent!=n){pct.textContent=n;load.setAttribute('aria-valuenow',n)}"
+    "var tr='translate('+(-(now/2600*80)%80).toFixed(2)+' '+(132-shown/100*144).toFixed(2)+')';for(var i=0;i<water.length;i++)water[i].setAttribute('transform',tr);"
+    "if(n>=100){full=true;root.classList.add('is-loaded');if(wait){var w=wait;wait=null;w()}return}requestAnimationFrame(tick)}"
+    "requestAnimationFrame(tick);"
+    "setTimeout(function(){if(!claimed){h.classList.remove('intro-on','gate-ready')}},25000);"
+    "window.__moGate={claim:function(){claimed=true},whenFull:function(cb){full?cb():(wait=cb)}}"
+    "})()")
+
+# the logo filling as the page loads: the wordmark's letters are a mask, so what shows through them is a faint
+# empty glass and, rising in it, light with a gentle wave on its top; the blue full stop fills in its own blue.
+# The loader moves both fills (every [data-water]) and drifts the wave sideways.
+def _logo_fill():
+    svg = (pathlib.Path(__file__).resolve().parent / "site" / "logo.svg").read_text(encoding="utf-8")
+    vb = re.search(r'viewBox="([^"]+)"', svg).group(1)
+    x0, y0, w, h = (float(v) for v in vb.split())
+    letters = "".join(f'<path d="{d}"/>' for d in re.findall(r'<path d="([^"]+)"', svg))
+    # masks, not clip paths: Chrome merges a clip path's shapes wrongly where a letter's parts overlap (the g)
+    dot = re.search(r'<circle[^>]*\bcx="([^"]+)"[^>]*\bcy="([^"]+)"[^>]*\br="([^"]+)"', svg)
+    cx, cy, r = dot.groups()
+    # a wave 80 units long, 5 high, wide enough to drift one length either way, filled down past the foot
+    lo, hi = int(x0) - 160, int(x0 + w) + 160
+    box = f'x="{x0}" y="{y0}" width="{w}" height="{h}"'
+    wave = f"M{lo} 0" + "".join(f"Q{x + 20} -5 {x + 40} 0T{x + 80} 0" for x in range(lo, hi, 80)) + f"V{int(h) + 60}H{lo}Z"
+    return (f'<svg class="intro__logo" viewBox="{vb}" aria-hidden="true" focusable="false"><defs>'
+            f'<mask id="intro-word" maskUnits="userSpaceOnUse" {box}><g fill="#fff">{letters}</g></mask>'
+            f'<mask id="intro-dot" maskUnits="userSpaceOnUse" {box}><circle cx="{cx}" cy="{cy}" r="{r}" fill="#fff"/></mask>'
+            f'<path id="intro-wave" d="{wave}"/></defs>'
+            f'<g mask="url(#intro-word)"><rect class="intro__glass" {box}/>'
+            '<g data-water transform="translate(0 132)"><use class="intro__ink" href="#intro-wave"/></g></g>'
+            f'<g mask="url(#intro-dot)"><rect class="intro__glass intro__glass--dot" {box}/>'
+            '<g data-water transform="translate(0 132)"><use class="intro__ink intro__ink--dot" href="#intro-wave"/></g></g>'
+            '</svg>')
+
+
+LOGO_FILL = _logo_fill()
+
+
+def render_intro(p):
+    """The entrance gate (home only, once a session; the head's script decides whether it shows, studio.js runs
+    it): the logo fills with light as the page loads, the sound one press away; when it is full a wave crashes
+    over the screen and, as it drains away, the home page is there (wave.js). A way past it at the foot."""
+    g = p.c["gate"]
+    return ('<div class="intro" data-intro role="dialog" aria-modal="true" aria-label="' + esc(p.shared["brand"]) + '">'
+            f'<div class="intro__load" data-intro-load role="progressbar" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0" '
+            f'aria-label="{p.t(g["loading"])}">{LOGO_FILL}'
+            '<span class="intro__pct" aria-hidden="true"><b data-pct>0</b><small>%</small></span>'
+            f'<span class="intro__label" aria-hidden="true">{p.t(g["loading"])}</span></div>'
+            # two quiet chips at the foot: the sound (a press is what lets a browser play it) and the way past it
+            '<div class="intro__gate">'
+            '<button class="intro__chip" type="button" data-gate="sound" aria-pressed="false">'
+            '<span class="intro__bars" aria-hidden="true"><i></i><i></i><i></i><i></i></span>'
+            f'{p.t(g["sound"])}</button>'
+            f'<button class="intro__chip intro__chip--skip" type="button" data-gate="skip">{p.t(g["quiet"])}</button>'
+            f'</div></div>\n<script>{GATE_LOADER}</script>\n')
+
+
 # the figure at the desk under the hero's box (desk.js moves him): a chair, a desk with a screen, a keyboard and a
 # cup, and a man drawn from a few joints, his far side a shade darker. The screen's own words and the page that
 # draws itself there are HTML laid over the screen's glass (styles.css .hero-desk__screen). Decoration only.
@@ -923,6 +998,13 @@ def head_home(p):
     b = p.base
     return "\n".join([
         "<script>document.documentElement.classList.add('js')</script>",
+        # the entrance: once a session, never under reduced motion or saved data, nor for a test browser
+        # (navigator.webdriver: automated checks see the page itself), unless the address asks for it (?intro);
+        # the gate's inline loader (GATE_LOADER) runs it. A browser that refuses storage still gets the gate.
+        "<script>(function(){try{var d=document.documentElement,c=navigator.connection,seen=false,force=/[?&]intro\\b/.test(location.search);"
+        "try{seen=!!sessionStorage.getItem('mo-intro')}catch(e){}"
+        "if(!force&&(seen||navigator.webdriver||matchMedia('(prefers-reduced-motion: reduce)').matches||(c&&c.saveData)))return;"
+        "d.classList.add('intro-on')}catch(e){}})()</script>",
         "<script>document.documentElement.classList.add('mo-js');setTimeout(()=>document.documentElement.classList.add('mo-safe'),2500)</script>",
         f'<link rel="modulepreload" href="{b}assets/kit/moments/moments.js">',
         f'<link rel="modulepreload" href="{b}assets/kit/moments/lib.js">',
@@ -979,7 +1061,7 @@ def render_page(template, c, page, site_url, functions_url, products):
         "head_home": head_home(p) if p.home else "<script>document.documentElement.classList.add('js')</script>",
         "rtl_css": f'<link rel="stylesheet" href="{p.base}assets/rtl.css">' if values["dir"] == "rtl" else "",
         "ld": structured_data(p) if p.home else "",
-        "nav": render_nav(p),
+        "nav": (render_intro(p) if p.home else "") + render_nav(p),
         "main": "\n".join(fn(p) for fn in HOME_SECTIONS) if p.home else render_statement_page(p),
         "footer": render_footer(p),
         "data": page_data(p) if p.home else "",

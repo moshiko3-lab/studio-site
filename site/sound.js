@@ -4,7 +4,8 @@
 //   - the bed: a slow warm chord loop (four chords, eight seconds each) through a soft low-pass, very quiet,
 //     with a high bell note now and then from the same scale, in a generated hall
 //   - the touches: a soft tick when the pointer reaches something that can be pressed, a short pluck on press
-// sound() returns { set(on), on }, or null where the browser has no Web Audio.
+//   - the entrance's wave, when the gate's wave crashes (crash())
+// sound() returns { set(on), crash(), on }, or null where the browser has no Web Audio.
 const KEY = 'mo-sound';
 const CHORDS = [[48, 55, 64, 71], [45, 52, 60, 67], [41, 48, 57, 64], [43, 50, 59, 62]];   // Cmaj7, Am7, Fmaj7, G6 (MIDI)
 const BELLS = [72, 74, 76, 79, 81, 84];                                                       // C major pentatonic, high
@@ -72,6 +73,30 @@ export function sound() {
     o.connect(g); g.connect(fxGain); o.start(at); o.stop(at + len + 0.05);
   }
 
+  // the entrance's wave (studio.js, at the start of wave.js): a rush of water that swells for the 0.8 s the wave
+  // rises, the slam as it covers the screen (a low thud under a burst of white noise), and the long hiss of it
+  // draining, on the entrance's bus and in its hall. Only when the sound is on and running.
+  function crash() {
+    if (!on || !ctx || ctx.state !== 'running') return;
+    const t = ctx.currentTime + 0.02, sr = ctx.sampleRate, len = Math.floor(sr * 3.4);
+    const buf = ctx.createBuffer(1, len, sr), d = buf.getChannelData(0);
+    for (let i = 0, b = 0; i < len; i++) { const w = Math.random() * 2 - 1; b = (b + 0.035 * w) / 1.035; d[i] = b * 3 + w * 0.22; }
+    const src = ctx.createBufferSource(); src.buffer = buf;
+    const lp = ctx.createBiquadFilter(); lp.type = 'lowpass'; lp.Q.value = 0.6;
+    lp.frequency.setValueAtTime(260, t); lp.frequency.exponentialRampToValueAtTime(5600, t + 0.8);
+    lp.frequency.exponentialRampToValueAtTime(1500, t + 1.6); lp.frequency.exponentialRampToValueAtTime(500, t + 3.3);
+    const g = ctx.createGain();
+    g.gain.setValueAtTime(0.0001, t); g.gain.exponentialRampToValueAtTime(0.5, t + 0.78);
+    g.gain.linearRampToValueAtTime(0.95, t + 0.83); g.gain.exponentialRampToValueAtTime(0.3, t + 1.5);
+    g.gain.exponentialRampToValueAtTime(0.0001, t + 3.3);
+    src.connect(lp); lp.connect(g); g.connect(cine); g.connect(send);
+    src.start(t); src.stop(t + 3.4);
+    const o = ctx.createOscillator(), og = ctx.createGain();
+    o.type = 'sine'; o.frequency.setValueAtTime(92, t + 0.8); o.frequency.exponentialRampToValueAtTime(36, t + 1.6);
+    og.gain.setValueAtTime(0.0001, t + 0.78); og.gain.exponentialRampToValueAtTime(0.75, t + 0.83); og.gain.exponentialRampToValueAtTime(0.0001, t + 2);
+    o.connect(og); og.connect(cine); og.connect(send); o.start(t + 0.78); o.stop(t + 2.1);
+  }
+
   function bed() {
     if (!timer && on) { chord(); timer = setInterval(chord, 8000); bellTimer = setTimeout(bell, 2500); }
   }
@@ -122,5 +147,5 @@ export function sound() {
   document.addEventListener('pointerdown', e => { if (e.target.closest?.(pressable) && !button.contains(e.target)) touch('pluck'); });
   // a hidden tab goes quiet and comes back when it is shown again
   document.addEventListener('visibilitychange', () => { if (!ctx || !on) return; document.hidden ? ctx.suspend() : ctx.resume(); });
-  return { set, get on() { return on; } };
+  return { set, crash, get on() { return on; } };
 }
