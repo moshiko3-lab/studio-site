@@ -10,6 +10,8 @@
 import { renderPreview } from './preview.js';
 import { live } from './live.js';
 import { gallery } from './gallery.js';
+import { heroSea } from './sea.js';
+import { heroOcean } from './ocean.js';
 
 const site = readSite();
 const reduce = matchMedia('(prefers-reduced-motion: reduce)');
@@ -179,35 +181,63 @@ function heroCycle() {
     const old = brief.textContent;
     const out = { n: old.length }, inn = { n: 0 };
     tl.call(() => ask?.classList.add('is-typing'));
-    tl.to(out, { n: 0, duration: .45, ease: 'power1.in', onUpdate: () => { brief.textContent = old.slice(0, Math.round(out.n)); } });
-    tl.to(inn, { n: text.length, duration: Math.min(1.9, .4 + text.length * .022), ease: 'none',
-      onUpdate: () => { brief.textContent = text.slice(0, Math.round(inn.n)); } }, '>.15');
+    tl.to(out, { n: 0, duration: .22, ease: 'power1.in', onUpdate: () => { brief.textContent = old.slice(0, Math.round(out.n)); } });
+    tl.to(inn, { n: text.length, duration: Math.min(1.05, .25 + text.length * .012), ease: 'none',
+      onUpdate: () => { brief.textContent = text.slice(0, Math.round(inn.n)); } }, '>.08');
     tl.call(() => { ask?.classList.remove('is-typing'); ask?.classList.add('is-thinking'); });
+  };
+
+  // a piece arriving at the front builds itself: a line of ocean light runs down the frame and its parts come
+  // up behind it, top to foot, as the visitor's own page does (live.js)
+  const scan = document.createElement('i');
+  scan.className = 'hero-scan';
+  scan.setAttribute('aria-hidden', 'true');
+  stage.append(scan);
+  const assemble = (tl, frame, at) => {
+    tl.call(() => {
+      const root = frame.firstElementChild;
+      if (!root) return;
+      const parts = root.querySelectorAll(':scope > *, :scope > * > *');
+      const s = stage.getBoundingClientRect();
+      const r = root.getBoundingClientRect();
+      gsap.set(scan, { left: r.left - s.left, width: r.width, top: r.top - s.top, autoAlpha: 0 });
+      gsap.timeline()
+        .to(scan, { autoAlpha: 1, duration: .12 })
+        .to(scan, { top: r.bottom - s.top, duration: .75, ease: 'power2.inOut' }, 0)
+        .to(scan, { autoAlpha: 0, duration: .25 }, .6);
+      gsap.fromTo(parts, { autoAlpha: 0, y: 14, filter: 'blur(4px)' },
+        { autoAlpha: 1, y: 0, filter: 'blur(0px)', duration: .6, ease: 'expo.out', stagger: { each: .028, from: 'start' },
+          clearProps: 'opacity,visibility,transform,filter' });
+    }, null, at);
   };
 
   const turn = (upcoming, text) => {
     const tl = gsap.timeline();
     write(tl, text);
-    tl.addLabel('turn', '>.5');
-    tl.call(() => document.dispatchEvent(new Event('hero:turn')), null, 'turn+=.4');
-    tl.call(() => ask?.classList.remove('is-thinking'), null, 'turn+=.6');
+    tl.addLabel('turn', '>.25');
+    tl.call(() => document.dispatchEvent(new Event('hero:turn')), null, 'turn+=.3');
+    tl.call(() => ask?.classList.remove('is-thinking'), null, 'turn+=.45');
     const { centre, next, prev } = slot;
     if (wide.matches) {
-      const D = 1.9, ease = 'power3.inOut';
+      // a quick, decided swing: the next piece sweeps to the front and builds itself there under a line of
+      // light, while the one on show swings back and the last one leaves
+      const D = 1.05, ease = 'expo.inOut';
       tl.set(next, { zIndex: 3 }, 'turn');
       tl.to(next, { ...at.centre(), duration: D, ease }, 'turn');
       tl.to(centre, { ...at.prev(), duration: D, ease }, 'turn');
-      tl.to(prev, { ...at.gone(), duration: D * .7, ease: 'power2.in' }, 'turn');
+      tl.to(prev, { ...at.gone(), duration: D * .6, ease: 'power3.in' }, 'turn');
+      assemble(tl, next, `turn+=${D * .62}`);
       // the frame that left comes back round with the piece after next, from beyond the far side
-      tl.call(() => renderPreview(upcoming, prev, opts), null, `turn+=${D * .7}`);
-      tl.set(prev, at.coming(), `turn+=${D * .7}`);
-      tl.to(prev, { ...at.next(), duration: 1.3, ease: 'power3.out' }, `turn+=${D * .72}`);
+      tl.call(() => renderPreview(upcoming, prev, opts), null, `turn+=${D * .6}`);
+      tl.set(prev, at.coming(), `turn+=${D * .6}`);
+      tl.to(prev, { ...at.next(), duration: .9, ease: 'expo.out' }, `turn+=${D * .62}`);
     } else {
-      tl.to(centre, { autoAlpha: 0, y: -12, duration: .8, ease: 'power2.in' }, 'turn');
-      tl.call(() => { renderPreview(upcoming, prev, opts); }, null, 'turn+=.8');
-      tl.set(next, { ...at.centre(), y: 18, autoAlpha: 0 }, 'turn+=.8');
-      tl.call(() => { slot.centre = next; slot.next = prev; slot.prev = centre; assign(); }, null, 'turn+=.8');
-      tl.to(next, { y: 0, autoAlpha: 1, duration: 1.4, ease: 'expo.out' }, 'turn+=.85');
+      tl.to(centre, { autoAlpha: 0, y: -12, duration: .45, ease: 'power2.in' }, 'turn');
+      tl.call(() => { renderPreview(upcoming, prev, opts); }, null, 'turn+=.45');
+      tl.set(next, { ...at.centre(), y: 18, autoAlpha: 0 }, 'turn+=.45');
+      tl.call(() => { slot.centre = next; slot.next = prev; slot.prev = centre; assign(); }, null, 'turn+=.45');
+      tl.to(next, { y: 0, autoAlpha: 1, duration: .8, ease: 'expo.out' }, 'turn+=.5');
+      assemble(tl, next, 'turn+=.5');
       tl.set(centre, { ...at.prev(), y: 0 });
       tl.set(prev, at.next());
       return tl;
@@ -224,6 +254,12 @@ function heroCycle() {
     place();
     ask?.classList.remove('is-typing', 'is-thinking');
     if (button) button.hidden = true;
+    // the visitor's page is the only one on show: the neighbours step away and the front frame grows (styles.css)
+    stage.classList.add('is-yours');
+    if (wide.matches) {
+      gsap.to(slot.next, { ...at.coming(), duration: 1.1, ease: 'power3.inOut' });
+      gsap.to(slot.prev, { ...at.gone(), duration: 1.1, ease: 'power3.inOut' });
+    }
   }, { once: true });
 
   pointerLight(gsap, stage.closest('.hero'));
@@ -239,14 +275,14 @@ function heroCycle() {
   (async () => {
     let i = 0;
     preload(ids[2 % ids.length]);
-    await play(hold(4.5));                       // the gallery the build wrote has just entered with the page
+    await play(hold(2.2));                       // the gallery the build wrote has just entered with the page
     for (;;) {
       const nextId = ids[(i + 1) % ids.length];
       const upcoming = site.demos[ids[(i + 2) % ids.length]];
       await play(turn(upcoming, site.demos[nextId].brief || ''));
       i = (i + 1) % ids.length;
       preload(ids[(i + 2) % ids.length]);
-      await play(hold(4.2));
+      await play(hold(2.4));
     }
   })();
 }
@@ -490,6 +526,13 @@ function effects() {
   addEventListener('pointerup', () => ring.classList.remove('is-down'));
 }
 
+// the hero's sea: drawn for real with WebGL, else the 2D dotted sea
+{
+  const hero = document.querySelector('.hero.hero--split');
+  let real = false;
+  try { real = heroOcean(hero); } catch (e) { console.warn('ocean', e); }
+  if (!real) try { heroSea(hero); } catch (e) { console.warn('sea', e); }
+}
 heroCycle();
 live(site);
 try { gallery(); } catch (e) { console.warn('app: gallery', e); }

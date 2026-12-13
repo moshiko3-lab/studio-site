@@ -23,8 +23,9 @@
     "skip_intro": "Saltar"
   },
   "gate": {
-    "sound": "Entrar con sonido",
-    "quiet": "Entrar sin sonido",
+    "sound": "Activar sonido",
+    "quiet": "Saltar",
+    "loading": "Cargando el estudio",
     "hint": "Mejor con auriculares"
   },
   "nav": {
@@ -38,7 +39,7 @@
   },
   "hero": {
     "fact": "Landing page desde {price:landing}, lista en {days:landing}",
-    "h1": "Webs, flyers y presentaciones con IA para negocios",
+    "h1": "¿Soñó con su propia app, sistema de gestión o web?",
     "sub": "Cuéntenos en pocas palabras qué necesita su negocio y reciba el trabajo terminado: una web, un flyer, una presentación o una app. La IA hace el borrador; nosotros revisamos cada detalle antes de entregar.",
     "cta_secondary": "Probar la vista previa",
     "window_label": "Vista previa",
@@ -70,7 +71,7 @@
   },
   "pricing": {
     "h2": "Cuánto cuesta",
-    "lead": "Tres puntos de partida: una página, un sitio y un sistema. Los demás servicios y precios, más abajo.",
+    "lead": "Tres puntos de partida: una página, un sitio y un sistema. Los demás servicios, justo debajo.",
     "all": "Todos los servicios y precios"
   },
   "services": {
@@ -186,7 +187,7 @@
     "too_short": "Escriba al menos {preview_min} caracteres: qué es el negocio y qué necesita.",
     "too_long": "Hasta {preview_max} caracteres. Acórtelo un poco e inténtelo de nuevo.",
     "nojs": "La vista previa necesita JavaScript. Puede enviarnos el pedido directamente por WhatsApp.",
-    "try_label": "Cuéntenos su negocio en una frase y vea su página armarse aquí",
+    "try_label": "¿Oyó hablar de la IA pero no sabe por dónde empezar? Cuéntenos su negocio en una frase y le diremos exactamente qué le conviene",
     "try_placeholder": "Por ejemplo: una barbería en Haifa",
     "try_submit": "Armar mi página",
     "done": "Esta es su página, en una versión básica. La versión real la hace una persona."

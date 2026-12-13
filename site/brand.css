@@ -1,5 +1,5 @@
-/* Abraka's studio look (it replaced Atelier when the owner asked for a site in the spirit of a playful
-   studio: "switch completely"): the page is a dark screen set inside a paper frame, one hot coral for
+/* Marea.Digital's look, first built under the name Mo.Studio (it replaced Atelier when the owner asked for a site in the spirit of a playful
+   studio: "switch completely"): the page is a dark screen set inside a paper frame, one ocean blue green for
    everything that can be pressed or is new, soft round type for reading and a monospace for the small
    labels. Paper turns up only where there is a lot to read (the preview band, cards that hold forms).
    Set in the shape start.mjs brand prints; the faces are Rubik (variable 300-800, Hebrew and Latin), IBM
@@ -8,9 +8,9 @@
 :root {
   --t-small: 15px;   /* the kit's 14px, one step up: the small print reads on the dark screen */
   --p-bg: #121211; --p-surface: #1c1c1a; --p-ink: #f4f0e8; --p-muted: #b4afa6;
-  --p-accent: #ff5a3c; --p-accent-ink: #121211; --p-action: #ff5a3c; --p-action-ink: #121211;
+  --p-accent: #1d8fb8; --p-accent-ink: #121211; --p-action: #1d8fb8; --p-action-ink: #121211;
   --p-inv-bg: #f3efe6; --p-inv-surface: #e9e4d9; --p-inv-ink: #121211; --p-inv-muted: #57534c;
-  --p-inv-accent: #b8341b; --p-inv-accent-ink: #ffffff; --p-inv-action: #121211; --p-inv-action-ink: #f3efe6;
+  --p-inv-accent: #0b4f7a; --p-inv-accent-ink: #ffffff; --p-inv-action: #121211; --p-inv-action-ink: #f3efe6;
   --font-display: "Rubik", system-ui, sans-serif;
   --font-text: "Rubik", system-ui, sans-serif;
   --font-mono: "IBM Plex Mono", "Rubik", ui-monospace, Menlo, Consolas, monospace;

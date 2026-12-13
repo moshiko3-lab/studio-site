@@ -2,10 +2,10 @@
 // Off until the visitor presses the switch in the header (browsers refuse sound before a gesture anyway);
 // the choice is kept for the next visit, and a kept "on" waits for the first press anywhere to start.
 //   - the bed: a slow warm chord loop (four chords, eight seconds each) through a soft low-pass, very quiet,
-//     with a high bell note now and then from the same scale, the studio's "magic" sparkle
+//     with a high bell note now and then from the same scale, over the sound of waves washing in and out
 //   - the touches: a soft tick when the pointer reaches something that can be pressed, a short pluck on press
-//   - the entrance's beats (studio.js passes them on from the 3D gate): a whoosh as the mark spins, a bell
-//     note on each landing of the dot, a low boom when it settles (the bed starts there), a shimmer at the close
+//   - the entrance (studio.js): the bed itself while the anchor fills, and when the sea rises over the screen a
+//     long swell of the waves with a soft harp's roll in a generated hall
 // sound() returns { set(on, { bed }), beat(kind, i) }, or null where the browser has no Web Audio.
 const KEY = 'mo-sound';
 const CHORDS = [[48, 55, 64, 71], [45, 52, 60, 67], [41, 48, 57, 64], [43, 50, 59, 62]];   // Cmaj7, Am7, Fmaj7, G6 (MIDI)
@@ -15,12 +15,16 @@ const hz = m => 440 * Math.pow(2, (m - 69) / 12);
 export function sound() {
   const button = document.querySelector('[data-sound]');
   if (!button || !(window.AudioContext || window.webkitAudioContext)) { button?.remove(); return null; }
-  let ctx = null, master = null, bedGain = null, fxGain = null, timer = 0, bellTimer = 0, step = 0, on = false, noise = null;
+  let ctx = null, master = null, bedGain = null, fxGain = null, cine = null, send = null, surf = null, timer = 0, bellTimer = 0, step = 0, on = false, noise = null;
 
   function graph() {
     ctx = new (window.AudioContext || window.webkitAudioContext)();
-    master = ctx.createGain(); master.gain.value = 0; master.connect(ctx.destination);
-    const lp = ctx.createBiquadFilter(); lp.type = 'lowpass'; lp.frequency.value = 1400; lp.Q.value = 0.4; lp.connect(master);
+    // everything passes a compressor, so the entrance's impact is big without clipping
+    const comp = ctx.createDynamicsCompressor();
+    comp.threshold.value = -14; comp.knee.value = 10; comp.ratio.value = 5; comp.attack.value = 0.004; comp.release.value = 0.3;
+    comp.connect(ctx.destination);
+    master = ctx.createGain(); master.gain.value = 0; master.connect(comp);
+    const lp = ctx.createBiquadFilter(); lp.type = 'lowpass'; lp.frequency.value = 1150; lp.Q.value = 0.4; lp.connect(master);
     // a short, soft room: two feedback delays a little apart, so the chords breathe without a reverb file
     const wet = ctx.createGain(); wet.gain.value = 0.32; wet.connect(master);
     for (const t of [0.19, 0.27]) {
@@ -30,6 +34,30 @@ export function sound() {
     }
     bedGain = ctx.createGain(); bedGain.gain.value = 0.05; bedGain.connect(lp);
     fxGain = ctx.createGain(); fxGain.gain.value = 0.11; fxGain.connect(master);
+    // the entrance's bus: dry, and sent to a long hall made from decaying noise (no impulse file)
+    cine = ctx.createGain(); cine.gain.value = 0.75; cine.connect(master);
+    const hall = ctx.createConvolver(), len = Math.floor(ctx.sampleRate * 3.4);
+    const ir = ctx.createBuffer(2, len, ctx.sampleRate);
+    for (let c = 0; c < 2; c++) { const d = ir.getChannelData(c); for (let i = 0; i < len; i++) d[i] = (Math.random() * 2 - 1) * Math.pow(1 - i / len, 2.6); }
+    hall.buffer = ir;
+    send = ctx.createGain(); send.gain.value = 0.5; send.connect(hall);
+    const back = ctx.createGain(); back.gain.value = 0.55; hall.connect(back); back.connect(master);
+    // the sea under the bed: four seconds of noise each side, darkened, its loudness and brightness rolled
+    // by two slow waves a little apart, so the waves come in and wash out never quite alike; silent until bed()
+    const sea = ctx.createBuffer(2, ctx.sampleRate * 4, ctx.sampleRate);
+    for (let c = 0; c < 2; c++) { const d = sea.getChannelData(c); for (let i = 0; i < d.length; i++) d[i] = Math.random() * 2 - 1; }
+    const src = ctx.createBufferSource(); src.buffer = sea; src.loop = true;
+    const tone = ctx.createBiquadFilter(); tone.type = 'lowpass'; tone.frequency.value = 650; tone.Q.value = 0.3;
+    const swell = ctx.createGain(); swell.gain.value = 0.07;
+    surf = ctx.createGain(); surf.gain.value = 0;
+    src.connect(tone); tone.connect(swell); swell.connect(surf); surf.connect(master);
+    for (const [rate, depth, bright] of [[0.11, 0.04, 260], [0.173, 0.024, 140]]) {
+      const lfo = ctx.createOscillator(); lfo.frequency.value = rate;
+      const g = ctx.createGain(); g.gain.value = depth; lfo.connect(g); g.connect(swell.gain);
+      const f = ctx.createGain(); f.gain.value = bright; lfo.connect(f); f.connect(tone.frequency);
+      lfo.start();
+    }
+    src.start();
   }
 
   function voice(freq, at, len, gain, type = 'sine', dest = bedGain, detune = 0) {
@@ -62,7 +90,10 @@ export function sound() {
     o.connect(g); g.connect(fxGain); o.start(at); o.stop(at + len + 0.05);
   }
 
-  function bed() { if (!timer && on) { chord(); timer = setInterval(chord, 8000); bellTimer = setTimeout(bell, 2500); } }
+  function bed() {
+    if (!timer && on) { chord(); timer = setInterval(chord, 8000); bellTimer = setTimeout(bell, 2500); }
+    if (on && surf) surf.gain.setTargetAtTime(1, ctx.currentTime, 1.5);
+  }
 
   function start(withBed = true) {
     if (!ctx) graph();
@@ -81,26 +112,49 @@ export function sound() {
     const d = noise.getChannelData(0); for (let i = 0; i < d.length; i++) d[i] = Math.random() * 2 - 1;
     return noise;
   }
-  function beat(kind, i = 0) {
+  // one sound of the entrance: a source through its own envelope into the cinema bus and the hall
+  function out(node, wet = 1) { node.connect(cine); const g = ctx.createGain(); g.gain.value = wet; node.connect(g); g.connect(send); }
+  function noiseSrc(at, len) {
+    const src = ctx.createBufferSource(); src.buffer = noiseBuffer(); src.loop = true; src.start(at); src.stop(at + len); return src;
+  }
+  function env(at, peak, attack, hold, release) {
+    const g = ctx.createGain(); g.gain.setValueAtTime(0.0001, at);
+    g.gain.exponentialRampToValueAtTime(peak, at + attack);
+    g.gain.setValueAtTime(peak, at + attack + hold);
+    g.gain.exponentialRampToValueAtTime(0.0001, at + attack + hold + release); return g;
+  }
+  // water drops: n short sines, each sliding down fast from a random height, scattered over `over` seconds
+  function drops(at, n, over, gain) {
+    for (let j = 0; j < n; j++) {
+      const t = at + Math.random() * over, f = 900 + Math.random() * 2400;
+      const o = ctx.createOscillator(); o.type = 'sine';
+      o.frequency.setValueAtTime(f, t); o.frequency.exponentialRampToValueAtTime(f * 0.45, t + 0.07);
+      const g = env(t, gain * (0.4 + Math.random() * 0.6), 0.002, 0, 0.09); o.connect(g); out(g, 1.1); o.start(t); o.stop(t + 0.12);
+    }
+  }
+  // a soft voice for the entrance: a sine with a quiet octave above it (a bell's colour), into the bus and the hall
+  function chime(f, at, gain, len, attack = 0.006, wet = 1) {
+    for (const [mul, g0] of [[1, 1], [2, 0.22], [3.01, 0.06]]) {
+      const o = ctx.createOscillator(); o.type = 'sine'; o.frequency.value = f * mul;
+      const g = env(at, gain * g0, attack, 0, len / mul); o.connect(g); out(g, wet); o.start(at); o.stop(at + attack + len + 0.1);
+    }
+  }
+  // a gentle wash of the sea: dark noise that swells and ebbs
+  function wash(at, peak, rise, fall, from = 420, to = 900) {
+    const lp = ctx.createBiquadFilter(); lp.type = 'lowpass'; lp.Q.value = 0.3;
+    lp.frequency.setValueAtTime(from, at); lp.frequency.exponentialRampToValueAtTime(to, at + rise); lp.frequency.exponentialRampToValueAtTime(from * 0.8, at + rise + fall);
+    const g = env(at, peak, rise, 0, fall); noiseSrc(at, rise + fall + 0.1).connect(lp); lp.connect(g); out(g, 0.5);
+  }
+  // the entrance's beat: the sea rising over the screen, a long swell of the waves, a harp's roll up the chord
+  // and a few drops as the foam passes
+  function beat(kind) {
     if (!on || !ctx || ctx.state !== 'running') return;
-    const at = ctx.currentTime;
-    if (kind === 'whoosh') {
-      const src = ctx.createBufferSource(); src.buffer = noiseBuffer();
-      const bp = ctx.createBiquadFilter(); bp.type = 'bandpass'; bp.Q.value = 1.2;
-      bp.frequency.setValueAtTime(260, at); bp.frequency.exponentialRampToValueAtTime(3200, at + 0.9); bp.frequency.exponentialRampToValueAtTime(900, at + 1.4);
-      const g = ctx.createGain(); g.gain.setValueAtTime(0, at); g.gain.linearRampToValueAtTime(0.5, at + 0.7); g.gain.exponentialRampToValueAtTime(0.0001, at + 1.45);
-      src.connect(bp); bp.connect(g); g.connect(fxGain); src.start(at); src.stop(at + 1.5);
-    } else if (kind === 'land') {
-      const m = [84, 79, 76, 72][i] || 72, peak = [0.5, 0.36, 0.26, 0.2][i] || 0.2;
-      voice(hz(m), at, 1.8, peak, 'sine', fxGain); voice(hz(m) * 2.01, at, 1.1, peak * 0.25, 'sine', fxGain);
-    } else if (kind === 'boom') {
-      const o = ctx.createOscillator(), g = ctx.createGain();
-      o.type = 'sine'; o.frequency.setValueAtTime(70, at); o.frequency.exponentialRampToValueAtTime(38, at + 1.4);
-      g.gain.setValueAtTime(0, at); g.gain.linearRampToValueAtTime(0.9, at + 0.012); g.gain.exponentialRampToValueAtTime(0.0001, at + 1.8);
-      o.connect(g); g.connect(fxGain); o.start(at); o.stop(at + 1.9);
+    const at = ctx.currentTime + 0.01;
+    if (kind === 'fill') {
+      wash(at, 0.2, 1.3, 2.8, 360, 1250);
+      [60, 64, 67, 71, 74].forEach((m, k) => chime(hz(m), at + 0.5 + k * 0.11, 0.05, 3.2, 0.01, 1.2));
+      drops(at + 0.9, 6, 1.4, 0.012);
       bed();
-    } else if (kind === 'close') {
-      [76, 79, 84, 88].forEach((m, k) => voice(hz(m), at + k * 0.07, 1.4, 0.12, 'triangle', fxGain));
     }
   }
 

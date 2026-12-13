@@ -1,6 +1,6 @@
 // Portfolio screenshots for the work section (plan task 7.1): node tools/shoot_portfolio.mjs shokogi
 // Shoots the live page at 1440 wide (the laptop frame shows its top; the rest is kept for a scroll inside
-// the frame), saves a PNG beside the WebP target, and tools/to_webp.py turns it into site/portfolio/*.webp.
+// the frame), saves a PNG beside the WebP target and a WebP of it (quality 80) for site/portfolio/*.webp.
 // romy (its domain is blocked here: build moshiko3-lab/Romyhovav locally) and manager (the app with demo
 // names only) are shot from local builds, never from a page with real people's names.
 import { createRequire } from 'node:module';
@@ -17,7 +17,9 @@ if (!which.length || which.some(w => !JOBS[w])) {
   process.exit(2);
 }
 fs.mkdirSync('site/portfolio', { recursive: true });
-const browser = await chromium.launch();
+// through the session's proxy when there is one (a cloud session reaches the web only that way)
+const proxy = process.env.HTTPS_PROXY || process.env.https_proxy;
+const browser = await chromium.launch(proxy ? { proxy: { server: proxy } } : {});
 for (const id of which) {
   const job = JOBS[id];
   const page = await browser.newPage({ viewport: { width: job.width, height: job.height } });

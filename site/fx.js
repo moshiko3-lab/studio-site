@@ -1,10 +1,9 @@
-// The loud layer (fx.css holds its looks): the band of service names
-// that runs with the scroll, the night road the three steps are driven along, the scroll line at the
-// top, and cards that lean with the speed of the scroll. One scroll scene comes from a 21st.dev library
+// The loud layer (fx.css holds its looks): the night road the three steps are driven along, the scroll
+// line at the top, and cards that lean with the speed of the scroll. One scroll scene comes from a 21st.dev library
 // component, rebuilt here without React: the zoom (Zoom Parallax). The desk (#wall) is gallery.js.
 //
 // It needs GSAP and its ScrollTrigger plugin (vendor/). Under reduced motion, or
-// without them, nothing here runs: the band stands still and the road lies drawn beside its plain list.
+// without them, nothing here runs: the road lies drawn beside its plain list.
 
 const gsap = window.gsap;
 const ST = window.ScrollTrigger;
@@ -12,7 +11,7 @@ const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
 const html = document.documentElement;
 const rtl = html.dir === 'rtl';
 
-/** The scroll's speed in px/s, shared by the band and the lean; eased back to zero between scrolls. */
+/** The scroll's speed in px/s, used by the lean; eased back to zero between scrolls. */
 const speed = { v: 0 };
 
 function scrollSpeed() {
@@ -26,26 +25,6 @@ function scrollSpeed() {
 
 /* Two rows of names, each two copies long, slide forever in opposite directions; the scroll pushes them
    faster and leans them. A row wraps when it has moved one copy's width, so the seam never shows. */
-function band() {
-  const rows = [...document.querySelectorAll('.band__row')];
-  if (!rows.length) return;
-  const state = rows.map((row, i) => ({ row, x: i ? -0.25 : 0, dir: i ? 1 : -1, w: row.firstElementChild.offsetWidth }));
-  const measure = () => state.forEach(s => { s.w = s.row.firstElementChild.offsetWidth || 1; });
-  addEventListener('resize', measure);
-  document.fonts?.ready.then(measure);
-  let seen = true;
-  new IntersectionObserver(([e]) => { seen = e.isIntersecting; }).observe(document.querySelector('.band'));
-  gsap.ticker.add((time, dt) => {
-    if (!seen) return;
-    const push = gsap.utils.clamp(-9, 9, speed.v / 260);
-    const lean = gsap.utils.clamp(-10, 10, speed.v / -220);
-    for (const s of state) {
-      s.x += (s.dir * (60 + Math.abs(push) * 120) * (dt / 1000)) / s.w * (push < 0 ? -1 : 1);
-      s.x = ((s.x % 1) + 1) % 1 - 1;                       // keep it in (-1, 0]: one copy's width
-      s.row.style.transform = `translate3d(${(s.x * s.w).toFixed(1)}px, 0, 0) skewX(${lean.toFixed(2)}deg)`;
-    }
-  });
-}
 
 /* The road: the light drives from the first stop to the last as the section scrolls past. The map is
    tilted away; the camera keeps the light at a fixed point of the stage while the road slides under it.
@@ -185,7 +164,6 @@ function lean() {
 if (gsap && ST && !reduce) {
   gsap.registerPlugin(ST);
   scrollSpeed();
-  band();
   zoom();
   road();
   progress();

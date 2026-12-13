@@ -39,7 +39,8 @@ async function draw(page, data) {
   return page.evaluate(async data => {
     const pv = await import('/assets/preview.js');
     const site = JSON.parse(document.getElementById('site-data').textContent);
-    const mount = document.querySelector('.pv-desk');
+    document.dispatchEvent(new Event('hero:hold'));   // the gallery stops turning, so the drawn page stays
+    const mount = document.querySelector('[data-hero-product]');
     const safe = pv.renderPreview(data, mount, { iconHref: site.iconSprite, icons: site.icons, lang: site.lang,
       basic: site.basic, basicIcons: site.basicIcons, typeNames: site.text.types,
       photos: site.photos, photoDir: site.photoDir, photoSizes: site.photoSizes });
@@ -50,8 +51,8 @@ async function draw(page, data) {
     const root = mount.firstElementChild;
     const I = img?.getBoundingClientRect();
     const R = root.getBoundingClientRect();
-    const box = document.querySelector('.pv-result');
-    const pad = parseFloat(getComputedStyle(box).paddingTop);
+    const box = mount;
+    const pad = 0;
     const B = box.getBoundingClientRect();
     const P = root.getBoundingClientRect();
     return {
@@ -112,8 +113,10 @@ test('test 7: markup in the data is shown as text, makes no element and runs not
   });
   await page.waitForTimeout(300);
   expect(got.headline).toBe(evil);
-  expect(await page.locator('img').count()).toBe(before);
-  const mount = page.locator('.pv-desk');
+  // the markup made no picture: drawing can take the last piece's photograph away, never add one of its own
+  expect(await page.locator('img').count()).toBeLessThanOrEqual(before);
+  const mount = page.locator('[data-hero-product]');
+  expect(await mount.locator('img:not(.pd-photo)').count()).toBe(0);
   expect(await mount.locator('script, svg[onload], a, [onerror], [onmouseover], [onload]').count()).toBe(0);
   expect(got.safe.icon).toBe('sparkles');          // not in the sprite's list
   expect(got.safe.palette).toBe('p1');             // not a palette
@@ -128,7 +131,7 @@ test('a category with no photograph on the list keeps its icon and gets no pictu
   const got = await draw(page, { ...answer('flyer', 'en', false), icon: 'calendar' });
   expect(got.safe.icon).toBe('calendar');
   expect(got.photo).toBeFalsy();
-  expect(await page.locator('.pv-desk .pd-art use').count()).toBe(1);
+  expect(await page.locator('[data-hero-product] .pd-art use').count()).toBe(1);
 });
 
 test('test 7: an unknown type falls back to the landing page, and a type cannot break out of the selector', async ({ page }) => {

@@ -22,8 +22,9 @@
     "skip_intro": "Skip"
   },
   "gate": {
-    "sound": "Enter with sound",
-    "quiet": "Enter without sound",
+    "sound": "Sound on",
+    "quiet": "Skip",
+    "loading": "Loading the studio",
     "hint": "Best with headphones"
   },
   "nav": {
@@ -37,7 +38,7 @@
   },
   "hero": {
     "fact": "Landing page from {price:landing}, ready in {days:landing}",
-    "h1": "AI studio for business websites, flyers and decks",
+    "h1": "Dreamed of your own app, admin system or website?",
     "sub": "Tell us in a few words what your business needs and get finished work: a website, flyer, deck or app. AI makes the draft; we check every detail before we deliver.",
     "cta_secondary": "Try the live preview",
     "window_label": "Preview",
@@ -69,7 +70,7 @@
   },
   "pricing": {
     "h2": "What it costs",
-    "lead": "Three starting points: a page, a website and a system. The other services and prices follow below.",
+    "lead": "Three starting points: a page, a website and a system. The other services are listed underneath.",
     "all": "All services and prices"
   },
   "services": {
@@ -185,7 +186,7 @@
     "too_short": "Write at least {preview_min} characters: what the business is, and what it needs.",
     "too_long": "Up to {preview_max} characters. Shorten it a little and try again.",
     "nojs": "The live preview needs JavaScript. You can send us the request on WhatsApp directly.",
-    "try_label": "Tell us your business in one sentence, and watch its page build here",
+    "try_label": "Heard about AI but not sure where to start? Tell us about your business in one sentence, and we'll tell you exactly what fits it",
     "try_placeholder": "For example: a barber shop in Haifa",
     "try_submit": "Build my page",
     "done": "This is your page, in a basic version. A person builds the real one."

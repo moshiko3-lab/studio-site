@@ -1,25 +1,11 @@
-/* The loud layer: the curtain a session opens on, the band of service names under the hero, the night
+/* The loud layer: the curtain a session opens on, the night
    road the steps are driven along (#process), the scroll line at the top and the cursor's "look" state.
    fx.js plays all of it; without it (or under reduced motion) every piece rests in a still state that
-   still reads: no curtain, a still band, the road drawn whole beside a plain list. */
-
-/* ---------- the band: the services' names in two rows running against each other */
-.band { position: relative; overflow: clip; direction: ltr; padding-block: clamp(20px, 3.2vw, 44px); background: #121211; color: #f4f0e8;
-  border-top: 1px solid rgb(244 240 232 / .07); }
-.band::before, .band::after { content: ""; position: absolute; inset-block: 0; z-index: 1; width: 12vw; pointer-events: none; }
-.band::before { left: 0; background: linear-gradient(90deg, #121211, transparent); }
-.band::after { right: 0; background: linear-gradient(270deg, #121211, transparent); }
-.band__row { display: flex; width: max-content; will-change: transform; }
-.band__row + .band__row { margin-top: clamp(2px, .4vw, 8px); }
-.band__run { display: flex; flex: none; align-items: center; }
-.band__run span { padding-inline: .3em; white-space: nowrap; font: 300 clamp(46px, 7.4vw, 120px)/1.08 var(--font-display); letter-spacing: -.025em; }
-.band__run i { font-style: normal; font-size: clamp(16px, 1.8vw, 28px); color: #ff5a3c; text-shadow: 0 0 16px rgb(255 90 60 / .6); }
-.band__row--back span { color: transparent; -webkit-text-stroke: 1.3px rgb(244 240 232 / .82); }
-.band__row--back { transform: translateX(-25%); }   /* at rest the two rows start out of step */
+   still reads: no curtain, the road drawn whole beside a plain list. */
 
 /* ---------- the road (#process): a night map tilted away from the eye, a light driving along it */
 main > #process.road { --ink: #f4f0e8; --muted: #b4afa6; --line: rgb(244 240 232 / .12); --bg: #0c0c0b; --surface: #171716; --card: #171716;
-  --accent: #ff5a3c; --action: #ff5a3c; --action-ink: #121211;
+  --accent: #1d8fb8; --action: #1d8fb8; --action-ink: #121211;
   position: relative; isolation: isolate; padding: 0; color: var(--ink); background: #0c0c0b; }
 .road__pin { position: sticky; top: 0; height: 100vh; height: 100svh; display: flex; align-items: center;
   padding-block: calc(var(--nav) + clamp(16px, 3vh, 36px)) clamp(20px, 4vh, 44px); }
@@ -48,27 +34,27 @@ main > #process.road { --ink: #f4f0e8; --muted: #b4afa6; --line: rgb(244 240 232
   animation: road-stars 5s ease-in-out infinite alternate; }
 @keyframes road-stars { to { opacity: .3; } }
 .road__stage::after { content: ""; position: absolute; inset: auto 0 0 0; height: 40%; z-index: 0; pointer-events: none;
-  background: radial-gradient(60% 100% at 50% 100%, rgb(255 90 60 / .1), transparent 70%); }
+  background: radial-gradient(60% 100% at 50% 100%, rgb(29 143 184 / .1), transparent 70%); }
 .road__plane { position: absolute; inset: 0; z-index: 1; perspective: 1000px; perspective-origin: 50% 0%;
   -webkit-mask-image: linear-gradient(180deg, transparent 0%, #000 26%); mask-image: linear-gradient(180deg, transparent 0%, #000 26%); }
 .road__world { position: absolute; inset: 0; width: 100%; height: 100%; overflow: visible; }
 .road.is-live .road__world { inset: 0 auto auto 0; height: auto; max-width: none; aspect-ratio: 600 / 1600; transform-origin: 50% var(--pivot, 60%);
   transform: rotateX(var(--tilt, 30deg)) translate3d(var(--cam-x, 0px), var(--cam, 0px), 0); will-change: transform; }
-.road__topo { fill: none; stroke: rgb(255 90 60 / .1); stroke-width: 1; }
+.road__topo { fill: none; stroke: rgb(29 143 184 / .1); stroke-width: 1; }
 .road__shoulder { fill: none; stroke: #1f1c17; stroke-width: 58; stroke-linecap: round; }
 .road__asphalt { fill: none; stroke: #151514; stroke-width: 50; stroke-linecap: round; }
 .road__lane { fill: none; stroke: rgb(244 240 232 / .28); stroke-width: 2; stroke-dasharray: 14 18; }
 .road__trail { fill: none; stroke: #f3e2bc; stroke-width: 3; stroke-linecap: round; }
-.road__trail--glow { stroke: #ff5a3c; stroke-width: 14; opacity: .55; filter: url(#road-glow); }
-.road__dot { fill: #121211; stroke: #ff5a3c; stroke-width: 2; transition: fill .5s ease; }
-.road__wave { fill: none; stroke: #ff5a3c; stroke-width: 2; opacity: 0; transform-box: fill-box; transform-origin: center; }
-.road__num { fill: #ff5a3c; font: 600 9px/1 var(--font-mono); text-anchor: middle; letter-spacing: .04em; transition: fill .5s ease; }
-.road__stop.is-hit .road__dot, .road:not(.is-live) .road__dot { fill: #ff5a3c; }
+.road__trail--glow { stroke: #1d8fb8; stroke-width: 14; opacity: .55; filter: url(#road-glow); }
+.road__dot { fill: #121211; stroke: #1d8fb8; stroke-width: 2; transition: fill .5s ease; }
+.road__wave { fill: none; stroke: #1d8fb8; stroke-width: 2; opacity: 0; transform-box: fill-box; transform-origin: center; }
+.road__num { fill: #1d8fb8; font: 600 9px/1 var(--font-mono); text-anchor: middle; letter-spacing: .04em; transition: fill .5s ease; }
+.road__stop.is-hit .road__dot, .road:not(.is-live) .road__dot { fill: #1d8fb8; }
 .road__stop.is-hit .road__num, .road:not(.is-live) .road__num { fill: #121211; }
 .road__stop.is-hit .road__wave { animation: road-wave 1.6s cubic-bezier(.22, 1, .36, 1); }
 @keyframes road-wave { 0% { opacity: .9; transform: scale(1); } 100% { opacity: 0; transform: scale(5.5); } }
 .road__beam { fill: url(#road-beam); }
-.road__halo { fill: #ff5a3c; opacity: .45; filter: url(#road-glow); }
+.road__halo { fill: #1d8fb8; opacity: .45; filter: url(#road-glow); }
 .road__light { fill: #fff8e8; }
 .road:not(.is-live) .road__car { display: none; }
 
@@ -76,10 +62,10 @@ main > #process.road { --ink: #f4f0e8; --muted: #b4afa6; --line: rgb(244 240 232
 .road:not(.is-live) .road__signs { display: none; }
 .road__sign { position: absolute; left: 0; top: 0; width: min(68%, 360px); opacity: 0; transform-origin: 50% 100%; will-change: transform, opacity; }
 .road__sign::after { content: ""; position: absolute; top: 100%; left: var(--stem-x, 50%); width: 1px; height: var(--stem, 28px);
-  background: linear-gradient(180deg, #ff5a3c, rgb(255 90 60 / 0)); }
+  background: linear-gradient(180deg, #1d8fb8, rgb(29 143 184 / 0)); }
 .road__visual { margin: 0; }
 .road__visual .win { width: 100%; --bg: #f4f1ea; --surface: #ebe6dc; --ink: #0e0d0c; --muted: #5f5a52; --line: rgb(14 13 12 / .12); color: var(--ink);
-  box-shadow: 0 0 0 1px rgb(255 90 60 / .35), 0 30px 60px -20px rgb(0 0 0 / .8), 0 0 60px -10px rgb(255 90 60 / .35); }
+  box-shadow: 0 0 0 1px rgb(29 143 184 / .35), 0 30px 60px -20px rgb(0 0 0 / .8), 0 0 60px -10px rgb(29 143 184 / .35); }
 .road__visual .win__body { padding: 16px; gap: 10px; }
 .road__visual .bub { font-size: 13px; }
 .road__visual .files li { padding: 8px 10px; font-size: 13px; }
@@ -109,15 +95,15 @@ main > #process.road:not(.is-live) { height: auto; min-height: 100vh; min-height
 }
 
 /* ---------- the scroll line along the top edge */
-.fx-progress { position: fixed; inset: 0 0 auto 0; z-index: 60; height: 2px; pointer-events: none; background: #ff5a3c;
-  box-shadow: 0 0 10px rgb(255 90 60 / .8); transform: scaleX(0); transform-origin: 0 50%; }
+.fx-progress { position: fixed; inset: 0 0 auto 0; z-index: 60; height: 2px; pointer-events: none; background: #1d8fb8;
+  box-shadow: 0 0 10px rgb(29 143 184 / .8); transform: scaleX(0); transform-origin: 0 50%; }
 [dir="rtl"] .fx-progress { transform-origin: 100% 50%; }
 
 /* ---------- the cursor's "look" state over a product or a piece of work */
 .cursor-ring svg { position: absolute; inset: 0; width: 22px; height: 22px; margin: auto; color: #121211; opacity: 0;
   transform: scale(.4) rotate(-45deg); transition: opacity .35s ease, transform .5s cubic-bezier(.22, 1, .36, 1); }
 [dir="rtl"] .cursor-ring svg { scale: -1 1; }
-html .cursor-ring.is-view { width: 96px; height: 96px; margin: -48px 0 0 -48px; background: #ff5a3c; border-color: #ff5a3c; mix-blend-mode: difference; }
+html .cursor-ring.is-view { width: 96px; height: 96px; margin: -48px 0 0 -48px; background: #1d8fb8; border-color: #1d8fb8; }
 html .cursor-ring.is-view svg { opacity: 1; transform: none; }
 
 @media (prefers-reduced-motion: reduce) { .road__stage::before { animation: none; } }

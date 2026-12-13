@@ -30,9 +30,15 @@ export function live(site) {
     desk: document.querySelector('.pv-desk'),
   };
   let busy = false;
+  // each kind of business's own words for the basic preview (name, headline, services, offer), fetched once,
+  // when a visitor first reaches a box; without them the basic preview stays general
+  let kinds;
+  const loadKinds = () => (kinds ||= site.previewKinds
+    ? fetch(site.previewKinds).then(r => (r.ok ? r.json() : null)).catch(() => null)
+    : Promise.resolve(null));
 
   async function answer(text) {
-    const basic = extra => ({ data: basicPreview(text, site.lang, opts), basic: true, ...extra });
+    const basic = async extra => ({ data: basicPreview(text, site.lang, { ...opts, kinds: await loadKinds() }), basic: true, ...extra });
     if (!site.functionsUrl) return basic();
     const ctl = new AbortController();
     const timer = setTimeout(() => ctl.abort(), WAIT);
@@ -84,6 +90,22 @@ export function live(site) {
     g.from(parts, { autoAlpha: 0, y: 18, duration: .8, ease: 'expo.out', stagger: .045, delay: .12, clearProps: 'transform,opacity,visibility' });
   }
 
+  // under the visitor's page: what it is, the real one ordered on WhatsApp with their words in the message,
+  // and another wording, which takes them back to the box
+  function yours(text, note) {
+    const row = stage?.querySelector('[data-hero-yours]');
+    if (!row) return;
+    const wa = site.text?.wa || {};
+    const message = `${wa.generic || ''}${(wa.from_preview || '').replace('{prompt}', text)}`;
+    const order = row.querySelector('[data-yours-order]');
+    if (order && site.whatsapp) order.href = `https://wa.me/${site.whatsapp}?text=${encodeURIComponent(message)}`;
+    row.querySelector('[data-yours-note]').textContent = note;
+    const first = row.hidden;
+    row.hidden = false;
+    const g = gsap();
+    if (first && g) g.from(row, { autoAlpha: 0, y: 14, duration: .9, ease: 'expo.out', delay: .5, clearProps: 'transform,opacity,visibility' });
+  }
+
   async function run(form) {
     const field = form.querySelector('[name="text"]');
     const error = form.querySelector('.field__error');
@@ -102,6 +124,8 @@ export function live(site) {
     busy = true;
     const fromHero = form.matches('[data-try-form]');
     const out = fromHero ? form.querySelector('[data-try-status]') : section.status;
+    // the hero's own line stays for screen readers: on screen, the bar's light and the row under the page say it
+    if (fromHero && stage) out?.classList.add('sr-only');
     if (section.actions) section.actions.hidden = true;
     if (fromHero && stage) {
       document.dispatchEvent(new Event('hero:hold'));
@@ -131,6 +155,7 @@ export function live(site) {
     }
     const note = result.limit ? T.limit : result.basic && site.functionsUrl ? T.basic : '';
     if (out) out.textContent = [fromHero ? T.done : T.result_label, fill(note)].filter(Boolean).join(' ');
+    if (fromHero) yours(text, [T.done, fill(note)].filter(Boolean).join(' '));
     if (!fromHero && section.actions) section.actions.hidden = false;
     busy = false;
   }
@@ -140,6 +165,7 @@ export function live(site) {
     const error = form.querySelector('.field__error');
     if (!field || !error) continue;
     form.addEventListener('submit', e => { e.preventDefault(); run(form); });
+    form.addEventListener('focusin', loadKinds, { once: true });
     field.addEventListener('input', () => {
       if (error.hidden) return;
       error.hidden = true;
@@ -150,6 +176,15 @@ export function live(site) {
       if (e.key === 'Enter' && !e.shiftKey && !e.isComposing) { e.preventDefault(); form.requestSubmit(); }
     });
   }
+  stage?.querySelector('[data-yours-again]')?.addEventListener('click', () => {
+    const field = document.getElementById('hero-try');
+    if (!field) return;
+    const nav = document.querySelector('.nav, header')?.offsetHeight || 0;
+    const top = field.getBoundingClientRect().top + scrollY - nav - 120;
+    scrollTo({ top: Math.max(0, top), behavior: reduce.matches ? 'auto' : 'smooth' });
+    field.focus({ preventScroll: true });
+    field.select();
+  });
   section.actions?.querySelector('[data-preview-retry]')?.addEventListener('click', () => {
     const field = document.getElementById('pv-input');
     field?.focus();

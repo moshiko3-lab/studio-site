@@ -5,7 +5,7 @@
 
 /* the ground behind the visuals (service panels, the result box, the phone column): a step up from the
    dark screen in place of the kit's sage, so the samples stand on it like cards on a desk */
-html[data-ground="sage"] { --ground-bg: #1c1c1a; --ground-surface: #242422; --ground-ink: #f4f0e8; --ground-muted: #b4afa6; --ground-accent: #ff5a3c; }
+html[data-ground="sage"] { --ground-bg: #1c1c1a; --ground-surface: #242422; --ground-ink: #f4f0e8; --ground-muted: #b4afa6; --ground-accent: #1d8fb8; }
 
 /* ---------- with and without script */
 html:not(.js) [data-js-only] { display: none !important; }
@@ -555,10 +555,10 @@ footer.closing[data-screen="free"] { height: auto; min-height: 0; }
    on a dark stage, its light taking the product's own accent, the list of services and the one in view
    beside it. It is the cards' own markup laid out again (the groups, grids and cards display: contents),
    so a phone, a tablet, reduced motion and no script keep the eight cards. */
-@property --glow { syntax: '<color>'; inherits: true; initial-value: #ff5a3c; }
+@property --glow { syntax: '<color>'; inherits: true; initial-value: #1d8fb8; }
 main > #services.is-reel {
   --seg: 62vh;
-  --ink: #f4f0e8; --muted: #b4afa6; --line: rgb(244 240 232 / .12); --bg: #121211; --card: #1c1c1a; --accent: #ff5a3c; --action: #ff5a3c; --action-ink: #121211;
+  --ink: #f4f0e8; --muted: #b4afa6; --line: rgb(244 240 232 / .12); --bg: #121211; --card: #1c1c1a; --accent: #1d8fb8; --action: #1d8fb8; --action-ink: #121211;
   height: calc(100vh + (var(--n, 8) - 1) * var(--seg)); padding: 0; color: var(--ink);
   background: #121211; transition: --glow 1.8s ease;
 }
@@ -615,7 +615,7 @@ main > #services.is-reel > .wrap::before { content: ""; grid-area: stage; z-inde
 
 /* ---------- the header: dark glass over every section, so the dark hero runs up under it */
 .nav { --ink: #f4f0e8; --muted: #b4afa6; --line: rgb(244 240 232 / .1); --bg: #121211; --surface: #1c1c1a; --card: #1c1c1a;
-  --accent: #ff5a3c; --action: #ff5a3c; --action-ink: #121211; background: transparent; }
+  --accent: #1d8fb8; --action: #1d8fb8; --action-ink: #121211; background: transparent; }
 /* the glass is a layer of its own: a backdrop-filter on the header itself would make it the box its
    full-screen phone menu (position: fixed) is placed in, and cut the menu to the header's height */
 .nav::before { content: ""; position: absolute; inset: 0; z-index: -1; pointer-events: none;
@@ -632,36 +632,35 @@ main > #services.is-reel > .wrap::before { content: ""; grid-area: stage; z-inde
    request types itself into the bar and the piece it names comes round to the front. */
 @property --ang { syntax: '<angle>'; inherits: false; initial-value: 0deg; }
 .hero.hero--split { --ink: #f4f0e8; --muted: #b4afa6; --line: rgb(244 240 232 / .12); --bg: #121211; --surface: #1c1c1a; --card: #1c1c1a;
-  --accent: #ff5a3c; --action: #ff5a3c; --action-ink: #121211;
+  --accent: #1d8fb8; --action: #1d8fb8; --action-ink: #121211;
   position: relative; isolation: isolate; overflow: clip; color: var(--ink); background: #121211; height: auto; min-height: 100vh; min-height: 100svh; padding-bottom: 0; }
 .hero.hero--split::before { content: ""; position: absolute; inset: 0; z-index: -1; pointer-events: none; background:
-  radial-gradient(760px circle at var(--mx, 50%) var(--my, 26%), rgb(255 214 196 / .075), transparent 60%),
-  radial-gradient(1400px 520px at 50% 100%, rgb(255 214 196 / .07), transparent 70%); }
+  radial-gradient(760px circle at var(--mx, 50%) var(--my, 26%), rgb(205 230 239 / .075), transparent 60%),
+  radial-gradient(1400px 520px at 50% 100%, rgb(205 230 239 / .07), transparent 70%); }
 .hero.hero--split .hero__grid { grid-template-columns: minmax(0, 1fr); justify-items: center; text-align: center; row-gap: 0; }
 .hero.hero--split .hero__text { grid-column: 1 / -1; max-width: 1040px; margin-inline: auto; display: grid; justify-items: center; }
 .hero.hero--split .hero__kicker { font-size: 13px; letter-spacing: .2em; text-transform: uppercase; color: var(--muted); }
 [lang="he"] .hero.hero--split .hero__kicker { letter-spacing: .04em; font-size: 14.5px; }
 .hero.hero--split .hero__kicker .dot { background: var(--accent); }
-.hero.hero--split h1 { font-weight: 500; font-size: clamp(44px, 5.8vw, 94px); line-height: 1.02; letter-spacing: -0.035em; color: var(--ink); margin-top: 22px; text-wrap: balance; }
+.hero.hero--split h1 { font-weight: 500; font-size: clamp(34px, 4.1vw, 66px); line-height: 1.06; letter-spacing: -0.035em; color: var(--ink); margin-top: 22px; text-wrap: balance; }
 [lang="he"] .hero.hero--split h1 { letter-spacing: -0.01em; }
-.hero.hero--split .hero__lead { max-width: 620px; margin-top: 26px; font-size: clamp(16px, 1.25vw, 19px); font-weight: 400; line-height: 1.6; color: var(--muted); }
 .hero.hero--split .btn-row { justify-content: center; margin-top: 36px; gap: 28px; }
-.hero.hero--split .btn--primary { height: 54px; padding-inline: 30px; box-shadow: 0 0 0 1px rgb(255 255 255 / .1), 0 18px 50px -18px rgb(255 214 196 / .35); }
+.hero.hero--split .btn--primary { height: 54px; padding-inline: 30px; box-shadow: 0 0 0 1px rgb(255 255 255 / .1), 0 18px 50px -18px rgb(205 230 239 / .35); }
 .hero.hero--split .btn--secondary { background: none; border: 0; color: var(--ink); padding-inline: 0; box-shadow: inset 0 -1px 0 rgb(244 240 232 / .4); border-radius: 0; height: auto; min-height: 44px; padding-block: 4px; }
 .hero.hero--split .btn--secondary::after { content: none; }
 /* the live demo on the first screen (live.js): one sentence in a lit pill, its button inside it; the
    visitor's page then builds in the gallery's front frame. With no script the form is hidden. */
-.hero.hero--split .hero-try { width: min(660px, 100%); margin-top: 32px; display: grid; gap: 12px; }
-.hero-try__label { font-size: 15px; line-height: 1.5; color: var(--ink); text-align: center; }
+.hero.hero--split .hero-try { width: min(620px, 100%); margin-top: clamp(36px, 5vh, 52px); display: grid; gap: 14px; }
+.hero-try__label { font-size: 16px; line-height: 1.5; color: var(--muted); text-align: center; }
 .hero-try__box { display: flex; align-items: center; gap: 8px; padding: 6px; padding-inline-start: 24px; border-radius: 999px;
   background: rgb(22 21 19 / .86); box-shadow: inset 0 0 0 1px rgb(244 240 232 / .18), 0 30px 70px -34px rgb(0 0 0 / .95);
   transition: box-shadow .4s cubic-bezier(.22, 1, .36, 1); }
-.hero-try__box:focus-within { box-shadow: inset 0 0 0 1px #ff5a3c, 0 0 0 4px rgb(255 90 60 / .2), 0 30px 70px -34px rgb(0 0 0 / .95); }
+.hero-try__box:focus-within { box-shadow: inset 0 0 0 1px #1d8fb8, 0 0 0 4px rgb(29 143 184 / .2), 0 30px 70px -34px rgb(0 0 0 / .95); }
 .hero-try__input { flex: 1; min-width: 0; height: 50px; padding: 0; border: 0; background: none; color: var(--ink); font: inherit; font-size: 17px; font-weight: 300; outline: none; }
 .hero-try__input::placeholder { color: #a39d93; opacity: 1; }
 .hero.hero--split .hero-try__go { flex: none; height: 50px; padding-inline: 26px; border-radius: 999px; }
 .hero-try__error { margin: 0; color: #f2b29e; font-size: 14px; text-align: center; }
-.hero-try__status { min-height: 1.5em; margin: 0; color: #ff8a70; font-size: 14px; line-height: 1.5; text-align: center; }
+.hero-try__status { min-height: 1.5em; margin: 0; color: #5fb3d3; font-size: 14px; line-height: 1.5; text-align: center; }
 .hero-try__status:empty { min-height: 0; }
 .hero.hero--split .hero__order { margin-top: 14px; }
 @media (max-width: 639px) {
@@ -675,13 +674,13 @@ main > #services.is-reel > .wrap::before { content: ""; grid-area: stage; z-inde
   grid-column: 1 / -1; width: 100%; max-width: none; margin-top: clamp(40px, 7vh, 72px); padding: 0 0 var(--gpad);
   background: none; border: 0; border-radius: 0; perspective: 1800px; align-items: center; gap: 28px; }
 .hero.hero--split .hero__media.hero__media--ui::before { content: ""; position: absolute; inset: 22% 20% 16%; z-index: 0; pointer-events: none; border-radius: 50%;
-  background: radial-gradient(closest-side, rgb(255 214 196 / .1), transparent); filter: blur(60px); }
+  background: radial-gradient(closest-side, rgb(205 230 239 / .1), transparent); filter: blur(60px); }
 .hero.hero--split .hero-ask { position: relative; z-index: 4; align-self: center; max-width: 620px; border-radius: 999px; color: var(--ink); font-weight: 300;
   background: rgb(244 240 232 / .05); border: 1px solid rgb(244 240 232 / .12); box-shadow: 0 10px 40px -12px rgb(0 0 0 / .6); }
 .hero.hero--split .hero-ask__label::before { background: var(--accent); }
 /* while the request writes itself, a thread of champagne light runs slowly round the bar's edge */
 .hero.hero--split .hero-ask::before { content: ""; position: absolute; inset: -1px; border-radius: inherit; padding: 1px; pointer-events: none;
-  background: conic-gradient(from var(--ang), transparent 0 62%, rgb(255 90 60 / .85) 78%, #f6efe2 83%, rgb(255 90 60 / .85) 88%, transparent 100%);
+  background: conic-gradient(from var(--ang), transparent 0 62%, rgb(29 143 184 / .85) 78%, #f6efe2 83%, rgb(29 143 184 / .85) 88%, transparent 100%);
   -webkit-mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0); -webkit-mask-composite: xor; mask-composite: exclude;
   opacity: 0; transition: opacity .8s ease; }
 .hero.hero--split .hero-ask:is(.is-typing, .is-thinking)::before { opacity: 1; animation: ask-spin 3.2s linear infinite; }
@@ -705,21 +704,19 @@ main > #services.is-reel > .wrap::before { content: ""; grid-area: stage; z-inde
 
 /* ---------- the dark bands (#preview, the closing): the lit ground turns to warm charcoal there, so the
    samples stand on it like pieces on a gallery wall; the closing is the night itself */
-.ground-inverse { --ground-bg: #e9e4d9; --ground-surface: #f3efe6; --ground-ink: #121211; --ground-muted: #57534c; --ground-accent: #b8341b; --line: rgb(18 18 17 / .12); }
+.ground-inverse { --ground-bg: #e9e4d9; --ground-surface: #f3efe6; --ground-ink: #121211; --ground-muted: #57534c; --ground-accent: #0b4f7a; --line: rgb(18 18 17 / .12); }
 footer.footer--statement { --ground-bg: #121211; --ground-surface: #1c1c1a; }
-html footer.footer--statement { --action: #ff5a3c; --action-ink: #121211; }
+html footer.footer--statement { --action: #1d8fb8; --action-ink: #121211; }
 
-/* ---------- effects: the stage light over the gallery, fine film grain on the dark grounds, the
+/* ---------- effects: fine film grain on the dark grounds, the
    headline's gleam and the champagne pointer ring (app.js effects()) */
 .hero.hero--split .hero__media.hero__media--ui::before { content: none; }
-.hero.hero--split .hero__media--ui > .hero-light { position: absolute; z-index: 0; top: -40px; bottom: 0; inset-inline-start: calc(50% - 50vw); width: 100vw; pointer-events: none;
-  -webkit-mask: linear-gradient(to bottom, transparent, #000 18%, #000 82%, transparent); mask: linear-gradient(to bottom, transparent, #000 18%, #000 82%, transparent); }
 .hero.hero--split, main > #services.is-reel, .ground-inverse {
   background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='180'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 1 0 0 0 0 1 0 0 0 0 1 0 0 0 .055 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
   background-size: 180px 180px; }
 /* the gleam: once after the hero enters and again each time the gallery turns, a band of warm light
    crosses the headline in the reading direction */
-.hero.hero--split h1.is-gleam { background: linear-gradient(105deg, var(--ink) 0 38%, #ff5a3c 44%, #fff1ea 50%, #ff5a3c 56%, var(--ink) 62% 100%) 100% 0 / 280% 100% no-repeat;
+.hero.hero--split h1.is-gleam { background: linear-gradient(105deg, var(--ink) 0 38%, #1d8fb8 44%, #e6f2f7 50%, #1d8fb8 56%, var(--ink) 62% 100%) 100% 0 / 280% 100% no-repeat;
   -webkit-background-clip: text; background-clip: text; color: transparent; animation: hero-gleam 2.6s cubic-bezier(.65, 0, .35, 1) both; }
 [dir="rtl"] .hero.hero--split h1.is-gleam { background-position: 0 0; animation-name: hero-gleam-rtl; }
 @keyframes hero-gleam { from { background-position: 100% 0; } to { background-position: 0 0; } }
@@ -727,10 +724,10 @@ html footer.footer--statement { --action: #ff5a3c; --action-ink: #121211; }
 /* the pointer ring: a fine champagne circle that follows the pointer a beat behind, opens over anything
    that can be pressed and closes to a dot on press; the system pointer stays as it is */
 .cursor-ring { position: fixed; left: 0; top: 0; z-index: 9999; width: 34px; height: 34px; margin: -17px 0 0 -17px; border-radius: 50%; pointer-events: none;
-  border: 1px solid rgb(255 90 60 / .75); background: rgb(255 90 60 / 0); opacity: 0;
+  border: 1px solid rgb(29 143 184 / .75); background: rgb(29 143 184 / 0); opacity: 0;
   transition: width .45s cubic-bezier(.22, 1, .36, 1), height .45s cubic-bezier(.22, 1, .36, 1), margin .45s cubic-bezier(.22, 1, .36, 1), background-color .45s ease, opacity .4s ease, border-color .45s ease; }
 .cursor-ring.is-on { opacity: 1; }
-.cursor-ring.is-over { width: 64px; height: 64px; margin: -32px 0 0 -32px; background: rgb(255 90 60 / .14); border-color: rgb(255 90 60 / .5); }
+.cursor-ring.is-over { width: 64px; height: 64px; margin: -32px 0 0 -32px; background: rgb(29 143 184 / .14); border-color: rgb(29 143 184 / .5); }
 .cursor-ring.is-down { width: 22px; height: 22px; margin: -11px 0 0 -11px; }
 @media (hover: none), (pointer: coarse), (prefers-reduced-motion: reduce) { .cursor-ring { display: none; } }
 /* the stage light reaches past the gallery's box to the screen's edges (the hero clips it) */
@@ -739,13 +736,85 @@ html footer.footer--statement { --action: #ff5a3c; --action-ink: #121211; }
 
 /* ---------- three prices in large type (#prices), ahead of the full list: the number is the picture */
 #prices .prices__grid { align-items: stretch; }
-#prices .price { display: flex; flex-direction: column; gap: 14px; padding: clamp(24px, 2.6vw, 40px); border-top: 2px solid #ff5a3c; }
+#prices .price { display: flex; flex-direction: column; gap: 14px; padding: clamp(24px, 2.6vw, 40px); border-top: 2px solid #1d8fb8; }
 #prices .price h3 { margin: 0; font-size: clamp(20px, 1.6vw, 24px); }
 #prices .price__from { margin: 0; font-size: clamp(18px, 1.4vw, 22px); line-height: 1; color: var(--muted); }
 #prices .price__n { font: 300 clamp(64px, 7.2vw, 120px)/.95 var(--font-display); letter-spacing: -.03em; color: var(--ink); font-variant-numeric: lining-nums; }
 #prices .price__days { margin: 0; font-size: 16px; font-weight: 500; color: var(--ink); }
 #prices .price__inc { margin: 0; font-size: 16px; line-height: 1.6; color: var(--muted); }
 #prices .price__order { margin: auto 0 0; padding-top: 8px; }
-#prices .prices__all { margin: clamp(24px, 4vh, 40px) 0 0; font-size: 17px; }
+/* every other service: one quiet row of five under the cards, hairlines between, no boxes */
+#prices .prices__more { list-style: none; margin: clamp(28px, 5vh, 48px) 0 0; padding: 0; display: grid; grid-template-columns: repeat(5, minmax(0, 1fr));
+  border-top: 1px solid var(--line); }
+#prices .prices__more li { display: grid; gap: 6px; align-content: start; padding: 22px 20px 0; border-inline-start: 1px solid var(--line); }
+#prices .prices__more li:first-child { border-inline-start: 0; padding-inline-start: 0; }
+#prices .prices__more b { font-size: 16px; font-weight: 500; color: var(--ink); }
+#prices .prices__more .prices__days { font-size: 14px; color: var(--muted); }
+#prices .prices__more .svc__price { font-size: 16px; color: var(--ink); }
+#prices .prices__more .svc__monthly { display: block; font-size: 13px; color: var(--muted); }
+@media (max-width: 1023px) { #prices .prices__more { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  #prices .prices__more li, #prices .prices__more li:first-child { border-inline-start: 0; padding: 18px 0 16px; border-bottom: 1px solid var(--line); } }
+@media (max-width: 479px) { #prices .prices__more { grid-template-columns: minmax(0, 1fr); } }
 #prices .price > * { align-self: stretch; text-align: start; }
 @media (max-width: 639px) { #prices .price { padding: 24px 22px; gap: 10px; } #prices .price__n { font-size: 60px; } }
+/* a work card whose screenshot is still to come: the studio's sample system fills the frame, from the top */
+#work .work__stand { position: absolute; inset: 0; overflow: hidden; }
+#work .work__stand > .pd { width: 100%; height: 100%; border-radius: 0; }
+/* the nav's work card whose shot is still to come: the sample system fills its frame */
+.menu-card__stand { position: relative; overflow: hidden; min-height: 160px; }
+.menu-card__stand > .pd { position: absolute; inset: 0; width: 100%; height: 100%; border-radius: 0; }
+/* a visitor's own page (app.js 'hero:hold'): the front frame grows, so their page reads at full size, and the
+   row under it says what it is and offers the real one */
+@media (min-width: 1024px) {
+  .hero.hero--split .hero__media--ui.is-yours { --gw: min(780px, 62vw); --gh: clamp(440px, 60vh, 600px); }
+  .hero.hero--split .hero__media--ui .hero-product[data-hero-product] { transition: width .9s cubic-bezier(.16, 1, .3, 1), height .9s cubic-bezier(.16, 1, .3, 1); }
+}
+.hero-yours { position: relative; z-index: 3; display: grid; justify-items: center; gap: 14px; max-width: 620px; margin-inline: auto; text-align: center; }
+.hero-yours[hidden] { display: none; }
+.hero-yours__note { margin: 0; font-size: 15px; color: var(--muted); }
+.hero-yours__acts { display: flex; flex-wrap: wrap; justify-content: center; gap: 10px; }
+@media (max-width: 479px) { .hero-yours__acts { flex-direction: column; align-self: stretch; } .hero-yours__acts .btn { width: 100%; justify-content: center; } }
+@media (prefers-reduced-motion: reduce) { .hero.hero--split .hero__media--ui .hero-product[data-hero-product] { transition: none; } }
+/* once a visitor's page is built, the first screen grows to hold all of it and the row under it: on a phone
+   the gallery otherwise runs past the foot of the screen, where the hero clips it (the clip stays, for the
+   neighbours that step away past the screen's sides) */
+main > section.hero.hero--split:has(.is-yours) { height: auto; min-height: 100vh; min-height: 100svh; }
+@media (max-width: 1023px) { .hero.hero--split .hero__media.hero__media--ui.is-yours { flex: none; } }
+/* the line of light that builds each piece as it comes to the front of the gallery (app.js) */
+.hero-scan { position: absolute; z-index: 4; height: 2px; pointer-events: none; opacity: 0; visibility: hidden; border-radius: 2px;
+  background: linear-gradient(90deg, transparent, rgb(29 143 184 / .9) 18%, #e6f2f7 50%, rgb(29 143 184 / .9) 82%, transparent);
+  box-shadow: 0 0 18px 2px rgb(29 143 184 / .55), 0 0 60px 6px rgb(95 179 211 / .25); }
+
+/* the hero's sea (sea.js): the canvas behind everything in the hero, the content over it, and over the content
+   the layer that shows what lies under the waterline through the water, cut to the same wavy line by sea.js */
+.hero.has-sea > .hero-sea { position: absolute; inset-block-start: 0; inset-inline-start: 0; z-index: 0; pointer-events: none; display: block; }
+[dir="rtl"] .hero.has-sea > .hero-sea { inset-inline-start: auto; inset-inline-end: 0; }
+.hero.has-sea > .wrap { position: relative; z-index: 1; }
+.hero.has-sea .hero__media.hero__media--ui::before { opacity: .5; }
+.hero-under { position: absolute; inset: 0; z-index: 2; pointer-events: none; clip-path: polygon(0 100%, 100% 100%, 100% 100%, 0 100%);
+  background: rgb(14 92 124 / .16); -webkit-backdrop-filter: blur(.9px) saturate(1.25); backdrop-filter: blur(.9px) saturate(1.25); }
+/* the pieces' reflections now fall on water: a little deeper, a little longer */
+.hero.has-sea .hero-product > .pd { -webkit-box-reflect: below 2px linear-gradient(transparent 62%, rgb(255 255 255 / .2)); }
+
+/* the real sea (ocean.js): a canvas as tall as the screen that sticks to it while the hero passes, fading
+   into the page at the hero's foot */
+.hero.has-ocean > .hero-ocean { position: absolute; inset: 0; z-index: 0; pointer-events: none; }
+.hero.has-ocean > .hero-ocean > canvas { position: sticky; top: 0; display: block; width: 100%; height: 100vh; }
+.hero.has-ocean > .hero-ocean::after { content: ""; position: absolute; inset: auto 0 0; height: 200px; background: linear-gradient(to bottom, rgb(18 18 17 / 0), #121211); }
+.hero.has-ocean > .wrap { position: relative; z-index: 1; }
+.hero.has-ocean::before { opacity: 0; }
+.hero.has-ocean .hero__media.hero__media--ui::before { opacity: .35; }
+.hero.has-ocean .hero-product > .pd { -webkit-box-reflect: below 2px linear-gradient(transparent 60%, rgb(255 255 255 / .18)); }
+.hero.has-ocean .hero__kicker, .hero.has-ocean h1, .hero.has-ocean .hero-try__label { text-shadow: 0 2px 24px rgb(0 0 0 / .45); }
+.hero.has-ocean > .hero-under { -webkit-backdrop-filter: none; backdrop-filter: none; background: rgb(12 86 116 / .22); -webkit-mask-image: linear-gradient(to bottom, #000 calc(100% - 240px), transparent calc(100% - 20px)); mask-image: linear-gradient(to bottom, #000 calc(100% - 240px), transparent calc(100% - 20px)); }
+/* the canvas over the gallery (ocean.js): above the work, letting every click through */
+.hero.has-ocean > .hero-ocean-fx { position: absolute; inset: 0; z-index: 3; pointer-events: none; }
+.hero.has-ocean > .hero-ocean-fx > canvas { position: sticky; top: 0; display: block; width: 100%; height: 100vh; }
+.hero.has-ocean .hero__kicker, .hero.has-ocean .hero-try__label { color: rgb(255 255 255 / .9); }
+.hero.has-ocean .hero__kicker, .hero.has-ocean h1, .hero.has-ocean .hero-try__label { text-shadow: 0 1px 2px rgb(4 30 56 / .35), 0 4px 30px rgb(4 30 56 / .45); }
+.hero.has-ocean .hero-ask { background: rgb(8 30 48 / .62); -webkit-backdrop-filter: blur(10px) saturate(1.2); backdrop-filter: blur(10px) saturate(1.2); border-color: rgb(255 255 255 / .16); }
+/* the gleam paints the headline's glyphs with a gradient; a text-shadow would sit over that paint and dull it,
+   so while it plays over the sea the shadow comes from a filter instead */
+.hero.has-ocean h1.is-gleam { text-shadow: none; filter: drop-shadow(0 3px 18px rgb(4 30 56 / .5)); }
+/* the invitation over the box can run to two lines: keep them even */
+.hero-try__label { text-wrap: balance; }

@@ -306,7 +306,114 @@ export function detectType(text) {
   const owned = m => toks.slice(Math.max(0, m.i - 2), m.i).some(t => HAVE.has(t));
   return (found.find(m => !owned(m)) || found[0])?.value || DEFAULTS.type;
 }
-export const detectIcon = text => firstMatch(tokens(text), ICON_WORDS) || firstMatch(tokens(text), SHOP_WORDS) || DEFAULTS.icon;
+/** The kind of business by its words, or undefined when none matched (the icon then falls back to the default). */
+export const detectKind = text => firstMatch(tokens(text), ICON_WORDS) || firstMatch(tokens(text), SHOP_WORDS);
+export const detectIcon = text => detectKind(text) || DEFAULTS.icon;
+
+// Places a visitor may name, as each language writes them. A Hebrew one is found with its prefix (בחיפה),
+// so is "in Haifa" and "en Haifa"; names that are also common words or first names are left out.
+const PLACES = [
+  ['תל אביב', 'Tel Aviv', 'Tel Aviv', 'tel aviv', 'תא'], ['ירושלים', 'Jerusalem', 'Jerusalén', 'jerusalem', 'jerusalen'],
+  ['חיפה', 'Haifa', 'Haifa', 'haifa'], ['באר שבע', 'Beersheba', 'Beerseba', 'beersheba', 'beer sheva', 'beerseba'],
+  ['אילת', 'Eilat', 'Eilat', 'eilat'], ['נתניה', 'Netanya', 'Netanya', 'netanya'], ['הרצליה', 'Herzliya', 'Herzliya', 'herzliya'],
+  ['רעננה', 'Raanana', 'Raanana', 'raanana'], ['כפר סבא', 'Kfar Saba', 'Kfar Saba', 'kfar saba'],
+  ['רמת גן', 'Ramat Gan', 'Ramat Gan', 'ramat gan'], ['גבעתיים', 'Givatayim', 'Givatayim', 'givatayim'],
+  ['חולון', 'Holon', 'Holon', 'holon'], ['בת ים', 'Bat Yam', 'Bat Yam', 'bat yam'],
+  ['ראשון לציון', 'Rishon LeZion', 'Rishon LeZion', 'rishon lezion', 'rishon', 'ראשלצ'],
+  ['פתח תקווה', 'Petah Tikva', 'Petaj Tikva', 'petah tikva', 'פתח תקוה', 'פת'], ['רחובות', 'Rehovot', 'Rejovot', 'rehovot'],
+  ['אשדוד', 'Ashdod', 'Ashdod', 'ashdod'], ['אשקלון', 'Ashkelon', 'Ashkelon', 'ashkelon'], ['מודיעין', 'Modiin', 'Modiin', 'modiin'],
+  ['נהריה', 'Nahariya', 'Nahariya', 'nahariya'], ['עכו', 'Acre', 'Acre', 'akko'], ['טבריה', 'Tiberias', 'Tiberíades', 'tiberias'],
+  ['נצרת', 'Nazareth', 'Nazaret', 'nazareth', 'nazaret'], ['צפת', 'Safed', 'Safed', 'safed', 'tzfat'],
+  ['כרמיאל', 'Karmiel', 'Karmiel', 'karmiel'], ['חדרה', 'Hadera', 'Hadera', 'hadera'], ['עפולה', 'Afula', 'Afula', 'afula'],
+  ['זכרון יעקב', 'Zichron Yaakov', 'Zijron Yaakov', 'zichron yaakov', 'זיכרון יעקב'], ['קיסריה', 'Caesarea', 'Cesarea', 'caesarea', 'cesarea'],
+  ['יפו', 'Jaffa', 'Jaffa', 'jaffa', 'yafo'], ['הוד השרון', 'Hod HaSharon', 'Hod HaSharon', 'hod hasharon'],
+  ['רמת השרון', 'Ramat HaSharon', 'Ramat HaSharon', 'ramat hasharon'], ['נס ציונה', 'Ness Ziona', 'Ness Ziona', 'ness ziona'],
+  ['בית שמש', 'Beit Shemesh', 'Beit Shemesh', 'beit shemesh'], ['ראש העין', 'Rosh HaAyin', 'Rosh HaAyin', 'rosh haayin'],
+  ['פנמה סיטי', 'Panama City', 'Ciudad de Panamá', 'panama city', 'ciudad de panama'],
+  ['פנמה', 'Panama', 'Panamá', 'panama'], ['בוקטה', 'Boquete', 'Boquete', 'boquete'],
+  ['בוקאס דל טורו', 'Bocas del Toro', 'Bocas del Toro', 'bocas del toro', 'bocas'], ['קולון', 'Colón', 'Colón', 'colon'],
+  ['קורונדו', 'Coronado', 'Coronado', 'coronado'], ['פדסי', 'Pedasí', 'Pedasí', 'pedasi'], ['צ׳יטרה', 'Chitré', 'Chitré', 'chitre'],
+  ['אל ואייה', 'El Valle', 'El Valle', 'el valle'], ['סנטה קטלינה', 'Santa Catalina', 'Santa Catalina', 'santa catalina'],
+  ['ניו יורק', 'New York', 'Nueva York', 'new york', 'nueva york'], ['מיאמי', 'Miami', 'Miami', 'miami'],
+  ['לונדון', 'London', 'Londres', 'london', 'londres'], ['מדריד', 'Madrid', 'Madrid', 'madrid'],
+  ['ברצלונה', 'Barcelona', 'Barcelona', 'barcelona'], ['בוגוטה', 'Bogotá', 'Bogotá', 'bogota'], ['מדיין', 'Medellín', 'Medellín', 'medellin'],
+  ['מקסיקו סיטי', 'Mexico City', 'Ciudad de México', 'mexico city', 'ciudad de mexico', 'cdmx'],
+  ['בואנוס איירס', 'Buenos Aires', 'Buenos Aires', 'buenos aires'], ['לימה', 'Lima', 'Lima', 'lima'],
+  ['סן חוסה', 'San José', 'San José', 'san jose'], ['קוסטה ריקה', 'Costa Rica', 'Costa Rica', 'costa rica'],
+];
+const PLACE_WORDS = compile(PLACES.map((row, i) => [i, row[0], ...row.slice(3)]));
+
+/** The place the visitor named, as the language writes it with its preposition (' בחיפה', ' in Haifa'), or ''. */
+export function detectPlace(text, lang = 'en') {
+  const i = firstMatch(tokens(text), PLACE_WORDS);
+  if (i === undefined) return '';
+  const [he, en, es] = PLACES[i];
+  return lang === 'he' ? ` ב${he}` : lang === 'es' ? ` en ${es}` : ` in ${en}`;
+}
+
+// a name ends at punctuation, or at a word that starts the next part of the request
+const NAME_STOP = new Set(tokens('ו ש עם של רוצה רוצים צריך צריכה צריכים מחפש מחפשת אני אנחנו שלי שלנו אתר דף ' +
+  'and with for that who in at i we our my want need looking website site page ' +
+  'y con para que en de quiero necesito busco mi sitio pagina'));
+const NAME_LEAD = /(?:בשם|שנקרא|שנקראת|שקוראים לו|שקוראים לה|קוראים לו|קוראים לה|called|named|llamad[oa]|se llama)\s+/iu;
+const QUOTED = /["“”«»״]([^"“”«»״]{2,40})["“”«»״]/u;
+
+/** The business's own name, when the visitor gave one: in quotes, or after "called" / "בשם" / "llamado". */
+export function detectName(text) {
+  const s = String(text);
+  const q = s.match(QUOTED);
+  if (q) return clip(q[1], LIMITS.business);
+  const lead = s.match(NAME_LEAD);
+  if (!lead) return '';
+  const rest = s.slice(lead.index + lead[0].length).split(/[,.!?;:\n()\[\]–—-]/)[0];
+  const latin = !HEBREW.test(rest.split(/\s+/)[0] || '');
+  const words = [];
+  for (const w of rest.split(/\s+/).filter(Boolean)) {
+    const t = tokens(w)[0];
+    if (!t || NAME_STOP.has(t) || firstMatch([t], PLACE_WORDS) !== undefined) break;
+    // in English and Spanish a name is capitalised: "called Sunrise Bakery in Haifa" ends before "in"
+    if (latin && words.length && !/^\p{Lu}/u.test(w)) break;
+    if (HEBREW.test(w) && words.length && /^ב/.test(w) && firstMatch([t.slice(1)], PLACE_WORDS) !== undefined) break;
+    words.push(w);
+    if (words.length === 3) break;
+  }
+  if (latin && words.length && !/^\p{Lu}/u.test(words[0])) return '';
+  return clip(words.join(' '), LIMITS.business);
+}
+
+/**
+ * The basic preview made to look like the visitor's own business: its kind's name, headline, services,
+ * offer and button (`kinds`: preview-kinds.json), their name and place when they gave them. Types with a
+ * structure of their own (a deck, an app, an automation) keep it and take the name and a fitting line.
+ */
+export function tailor(preview, text, kinds) {
+  const kind = detectKind(text);
+  const pack = kind && kinds?.kinds?.[kind]?.[preview.lang];
+  const common = kinds?.common?.[preview.lang] || {};
+  const given = detectName(text);
+  if (!pack) return given ? { ...preview, business: given } : preview;
+  const business = given || pack.names[hash(text) % pack.names.length] || preview.business;
+  const sub = pack.sub.replace('{place}', detectPlace(text, preview.lang));
+  const icons = kinds.kinds[kind].icons || [];
+  const items = pack.items.map(([title, body], i) => ({ title, text: body, icon: icons[i] || kind }));
+  const out = { ...preview, icon: kind, business };
+  switch (preview.type) {
+    case 'landing': case 'website':
+      return { ...out, headline: pack.headline, sub, cta: pack.cta, badge: pack.badge, items };
+    case 'flyer':
+      return { ...out, headline: pack.promo, sub, cta: pack.cta, badge: pack.badge, items };
+    case 'social':
+      return { ...out, headline: pack.promo, sub, cta: pack.cta, items: items.map(it => ({ ...it, text: '' })) };
+    case 'deck':
+      return { ...out, headline: pack.headline, sub: (common.deck_sub || '').replace('{business}', business) || sub };
+    case 'app':
+      return { ...out, sub: common.app_sub || sub };
+    case 'automation':
+      return { ...out, sub: common.automation_sub || sub };
+    default:
+      return out;
+  }
+}
 
 /** FNV-1a, 32 bits: the same text always gets the same colours. */
 export function hash(text) {
@@ -318,7 +425,8 @@ export function hash(text) {
 /**
  * A preview from the visitor's own words, made in the browser: the type and the business's icon by
  * keywords in three languages, colours by a hash of the text, the type's own words in the visitor's
- * language, and their text as the subtitle. `opts`: { basic, basicIcons }.
+ * language, and their text as the subtitle; with `opts.kinds`, tailored to their kind of business.
+ * `opts`: { basic, basicIcons, kinds }.
  */
 export function basicPreview(text, pageLang, opts = {}) {
   const lang = detectLang(text, pageLang);
@@ -328,7 +436,7 @@ export function basicPreview(text, pageLang, opts = {}) {
   const base = basic.types?.[type] || {};
   const icons = opts.basicIcons?.[type] || [];
   const icon = detectIcon(text);
-  return {
+  const preview = {
     type, lang, icon,
     palette: PALETTES[h % PALETTES.length],
     fonts: FONTS[(h >>> 3) % FONTS.length],
@@ -339,4 +447,5 @@ export function basicPreview(text, pageLang, opts = {}) {
     badge: base.badge || '',
     items: (base.items || []).map((item, i) => ({ ...item, icon: icons[i] || icon })),
   };
+  return opts.kinds ? tailor(preview, text, opts.kinds) : preview;
 }
