@@ -186,6 +186,14 @@ main > #zoom > .zoom__head { flex: none; height: auto; min-height: 0; }
    on screen through it, so the page's scroll turns the wall up and down; the canvas fills the stage, the
    heading lies over its foot on a shade, the full screen fixes the stage over the page */
 main > #wall.gallery.is-sphere { position: relative; display: block; height: 240svh; min-height: 0; padding: 0; overflow: clip; background: #0b0c0d; }
+/* no edge between the first screen and the gallery: the first screen's own ground (its colour and grain) runs on
+   over the top of the ball and thins out, so the pieces come up out of it. It lies at the section's top, not on
+   the stage, so it scrolls away as the stage takes the screen */
+main > #wall.gallery.is-sphere::before { content: ""; position: absolute; z-index: 3; inset: 0 0 auto; height: min(46svh, 420px); pointer-events: none;
+  background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='180'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 1 0 0 0 0 1 0 0 0 0 1 0 0 0 .055 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E") 0 0 / 180px 180px, #121211;
+  -webkit-mask: linear-gradient(to bottom, #000 0%, rgb(0 0 0 / .9) 16%, rgb(0 0 0 / .55) 48%, rgb(0 0 0 / .18) 78%, transparent);
+  mask: linear-gradient(to bottom, #000 0%, rgb(0 0 0 / .9) 16%, rgb(0 0 0 / .55) 48%, rgb(0 0 0 / .18) 78%, transparent); }
+#wall.is-immersive::before { display: none; }
 #wall.is-sphere > .gallery__stage { position: sticky; top: 0; height: 100svh; min-height: 520px; overflow: hidden; }
 #wall.is-sphere .gal { position: absolute; inset: 0; min-height: 0; perspective: none; -webkit-mask: none; mask: none; }
 #wall.is-sphere .gal__plane { display: none; }

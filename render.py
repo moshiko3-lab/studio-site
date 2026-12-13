@@ -286,7 +286,7 @@ HERO_DESK = (
     '<div class="hero-desk__screen">'
     '<div class="desk-scr desk-scr--wait"><i class="desk-caret"></i></div>'
     '<div class="desk-scr desk-scr--type"><span class="desk-prompt">&gt;</span> <span data-desk-text></span><i class="desk-caret"></i></div>'
-    '<div class="desk-scr desk-scr--build"><b class="w-bar"></b><b class="w-hero"></b><b class="w-line"></b><b class="w-line w-line--short"></b>'
+    '<div class="desk-scr desk-scr--build"><b class="w-bar"></b><b class="w-hero"><span data-desk-write dir="auto"></span></b><b class="w-line"></b><b class="w-line w-line--short"></b>'
     '<span class="w-row"><b></b><b></b><b></b></span><b class="w-btn"></b></div>'
     '</div></div>'
 )

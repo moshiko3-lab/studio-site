@@ -636,7 +636,9 @@ main > #services.is-reel > .wrap::before { content: ""; grid-area: stage; z-inde
   position: relative; isolation: isolate; overflow: clip; color: var(--ink); background: #121211; height: auto; min-height: 100vh; min-height: 100svh; padding-bottom: 0; }
 .hero.hero--split::before { content: ""; position: absolute; inset: 0; z-index: -1; pointer-events: none; background:
   radial-gradient(760px circle at var(--mx, 50%) var(--my, 26%), rgb(205 230 239 / .075), transparent 60%),
-  radial-gradient(1400px 520px at 50% 100%, rgb(205 230 239 / .07), transparent 70%); }
+  /* the floor's light, under the desk: it ends above the section's foot, so the foot is the plain ground the
+     gallery's top picks up (fx.css, #wall.is-sphere::before) and no seam shows between them */
+  radial-gradient(1400px 520px at 50% calc(100% - 400px), rgb(205 230 239 / .07), transparent 70%); }
 .hero.hero--split .hero__grid { grid-template-columns: minmax(0, 1fr); justify-items: center; text-align: center; row-gap: 0; }
 .hero.hero--split .hero__text { grid-column: 1 / -1; max-width: 1040px; margin-inline: auto; display: grid; justify-items: center; }
 .hero.hero--split .hero__kicker { font-size: 13px; letter-spacing: .2em; text-transform: uppercase; color: var(--muted); }
@@ -852,6 +854,9 @@ main > section.hero.hero--split:has(.is-yours) { height: auto; min-height: 100vh
 .desk-scr--build { display: grid; align-content: start; gap: 4cqw; padding: 6cqw; }
 .desk-scr--build b, .w-row b { display: block; border-radius: 1.5cqw; background: rgb(191 230 243 / .22); }
 .w-bar { height: 5cqw; } .w-hero { height: 22cqw; background: linear-gradient(110deg, rgb(95 196 230 / .5), rgb(29 143 184 / .3)) !important; }
+.w-hero { display: flex !important; align-items: flex-end; padding: 2.6cqw 3.6cqw; overflow: hidden; }
+.w-hero [data-desk-write] { display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden;
+  font: 700 6.6cqw/1.2 var(--font-text, inherit); color: #fff; text-shadow: 0 1px 6px rgb(4 30 44 / .5); }
 .w-line { height: 3.5cqw; width: 80%; } .w-line--short { width: 55%; }
 .w-row { display: grid; grid-template-columns: repeat(3, 1fr); gap: 3cqw; } .w-row b { height: 10cqw; }
 .w-btn { height: 5.5cqw; width: 34%; background: #5fc4e6 !important; }

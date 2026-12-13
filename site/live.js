@@ -1,15 +1,20 @@
 // The live preview (plan task 5.4), on the first screen and in the preview section. One sentence about the
 // business in the hero's box, or a request in the preview section's, becomes a page drawn from the product
-// templates. With a functions URL the AI answers (POST <functions>/preview); with none, or when it fails,
-// is busy (429), or takes over 20 seconds, the basic preview answers in the browser from the templates.
+// templates. Claude writes its words and picks its look (brief.js): on the public site through the server
+// function (POST <functions>/preview), on claude.ai through the artifact's own `sample` capability, on the
+// viewer's Claude account, after they allow it once. With neither, or when the AI fails, declines, is busy
+// (429) or the function takes over 20 seconds, the basic preview answers in the browser from the templates.
 //
 // The hero's gallery stops (app.js listens for 'hero:hold'), the visitor's words write themselves into its
 // bar, and their page builds in the front frame part by part. The preview section's phone and desktop show
 // the same page, so it is there when they scroll down. Under reduced motion it appears without the build.
 import { renderPreview, basicPreview } from './preview.js';
+import { previewPrompt, partialHeadline } from './brief.js';
 
 const WAIT = 20000;      // the AI's answer, at most
 const BUILD = 1350;      // the least time the status lines show, so the build reads as one even beat
+// the answers from `sample` that mean it will not work in this view: the basic preview from then on
+const SAMPLE_OFF = ['not_granted', 'sampling_disabled', 'not_declared', 'capability_disabled', 'capability_removed'];
 
 export function live(site) {
   const T = site.text?.preview || {};
@@ -37,9 +42,37 @@ export function live(site) {
     ? fetch(site.previewKinds).then(r => (r.ok ? r.json() : null)).catch(() => null)
     : Promise.resolve(null));
 
+  // claude.ai: the viewer's runtime gives the artifact a way to ask Claude (null anywhere else, at once where
+  // there is no runtime, within seconds where the host is not a Claude viewer)
+  let sampler = null, sampleOff = false;
+  const sampleReady = typeof window.claude?.use === 'function'
+    ? Promise.resolve(window.claude.use('sample')).then(s => (sampler = typeof s?.json === 'function' ? s : null), () => null)
+    : Promise.resolve(null);
+  const within = (p, ms) => Promise.race([p, new Promise(r => setTimeout(() => r(null), ms))]);
+
+  async function viaSample(text, basic) {
+    const s = sampler || await within(sampleReady, 4000);
+    if (!s || sampleOff) return null;
+    try {
+      const data = await s.json(previewPrompt({ text, lang: site.lang, photos: site.photos, icons: site.icons }), {
+        modelTier: 'default',
+        // the headline comes up on the desk's screen as Claude writes it
+        onText: ({ text: reply }) => {
+          const line = partialHeadline(reply);
+          if (line) document.dispatchEvent(new CustomEvent('hero:writing', { detail: line }));
+        },
+      });
+      return data && typeof data === 'object' && !Array.isArray(data) ? { data, basic: false } : basic({ failed: true });
+    } catch (e) {
+      if (SAMPLE_OFF.includes(e?.code)) sampleOff = true;
+      // a viewer who said no to Claude gets the basic preview without a note about the AI being away
+      return basic({ failed: e?.code !== 'not_granted' });
+    }
+  }
+
   async function answer(text) {
     const basic = async extra => ({ data: basicPreview(text, site.lang, { ...opts, kinds: await loadKinds() }), basic: true, ...extra });
-    if (!site.functionsUrl) return basic();
+    if (!site.functionsUrl) return (await viaSample(text, basic)) || basic();
     const ctl = new AbortController();
     const timer = setTimeout(() => ctl.abort(), WAIT);
     try {
@@ -47,10 +80,10 @@ export function live(site) {
         method: 'POST', headers: { 'content-type': 'application/json' },
         body: JSON.stringify({ text, lang: site.lang }), signal: ctl.signal,
       });
-      if (!r.ok) return basic({ limit: r.status === 429 });
+      if (!r.ok) return basic({ limit: r.status === 429, failed: true });
       return { data: await r.json(), basic: false };
     } catch {
-      return basic();
+      return basic({ failed: true });
     } finally {
       clearTimeout(timer);
     }
@@ -160,7 +193,7 @@ export function live(site) {
       busy = false;
       return;
     }
-    const note = result.limit ? T.limit : result.basic && site.functionsUrl ? T.basic : '';
+    const note = result.limit ? T.limit : result.failed ? T.basic : '';
     if (out) out.textContent = [fromHero ? T.done : T.result_label, fill(note)].filter(Boolean).join(' ');
     if (fromHero) yours(text, [T.done, fill(note)].filter(Boolean).join(' '));
     if (!fromHero && section.actions) section.actions.hidden = false;

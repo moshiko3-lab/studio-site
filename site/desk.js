@@ -129,6 +129,9 @@ export function desk() {
   });
   field?.addEventListener('keydown', e => { if (state === 'typing' && e.key.length === 1) press(); });
   field?.addEventListener('blur', () => { if (state === 'typing' && !field.value.trim()) set('idle'); });
-  document.addEventListener('hero:hold', () => { echo(); set('working'); });
+  // Claude's headline as it is written (live.js): it comes up on the screen's picture while he works
+  const draft = root.querySelector('[data-desk-write]');
+  document.addEventListener('hero:writing', e => { if (draft) draft.textContent = String(e.detail || '').slice(0, 90); });
+  document.addEventListener('hero:hold', () => { echo(); if (draft) draft.textContent = ''; set('working'); });
   document.addEventListener('hero:ready', () => set('done'));
 }
