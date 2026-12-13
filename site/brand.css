@@ -1,17 +1,19 @@
-/* Paper & Ink, the owner's approved direction, as start.mjs brand prints it:
-   start.mjs brand --page software --bg #ffffff --ink #111111 --accent #1f3cff --muted #555555 --radius soft
-   The fonts are the approved Frank Ruhl Libre 900 and Heebo 400-600 (waiver: the skill's type library has no
-   Hebrew faces). Linked after the kit's stylesheets, before components/base.css, as the starter orders it. */
+/* Atelier, the owner's approved luxury direction (it replaced Paper & Ink after "cute, but still not
+   luxurious"): bone paper and deep ink, a champagne accent on the dark bands, bronze where the accent sits
+   on paper (the champagne is too pale for text there), headlines light. Set in the shape start.mjs brand
+   prints; the fonts are Frank Ruhl Libre (variable, 300-900) and Heebo 300-600 (waiver: the skill's type
+   library has no Hebrew faces). Linked after the kit's stylesheets, before components/base.css, as the
+   starter orders it. */
 :root {
-  --p-bg: #ffffff; --p-surface: #f1f1f1; --p-ink: #111111; --p-muted: #555555;
-  --p-accent: #1f3cff; --p-accent-ink: #ffffff; --p-action: #1f3cff; --p-action-ink: #ffffff;
-  --p-inv-bg: #111111; --p-inv-surface: #1e1e1e; --p-inv-ink: #ffffff; --p-inv-muted: #9a9a9a;
-  --p-inv-accent: #ffffff; --p-inv-accent-ink: #111111; --p-inv-action: #ffffff; --p-inv-action-ink: #111111;
+  --p-bg: #f4f1ea; --p-surface: #ebe6dc; --p-ink: #0e0d0c; --p-muted: #5f5a52;
+  --p-accent: #7a5f33; --p-accent-ink: #ffffff; --p-action: #0e0d0c; --p-action-ink: #f4f1ea;
+  --p-inv-bg: #0a0a0a; --p-inv-surface: #161513; --p-inv-ink: #efe9df; --p-inv-muted: #9a948a;
+  --p-inv-accent: #c9b48a; --p-inv-accent-ink: #0a0a0a; --p-inv-action: #efe9df; --p-inv-action-ink: #0a0a0a;
   --font-display: "Frank Ruhl Libre", "Times New Roman", serif;
   --font-text: "Heebo", system-ui, sans-serif;
   --font-mono: ui-monospace, "SFMono-Regular", Menlo, Consolas, monospace;
-  --display-weight: 900;
-  --display-tracking: -0.01em;
-  --display-tracking-xl: -0.015em;
+  --display-weight: 300;
+  --display-tracking: -0.015em;
+  --display-tracking-xl: -0.025em;
   --ly-scale: 0.98;
 }

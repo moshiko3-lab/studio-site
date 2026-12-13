@@ -3,9 +3,9 @@
    one --p-h per card group, the language switch, the services grid's widths and the two forms.
    Logical properties throughout, so the Hebrew page mirrors without a second rule. */
 
-/* the ground behind the visuals (service panels, the result box, the phone column): Paper & Ink's own
-   light warm grey in place of the kit's sage, so the samples' photographs carry the colour */
-html[data-ground="sage"] { --ground-bg: #ecebe6; --ground-surface: #f4f3ef; --ground-ink: #1d1d1b; --ground-muted: #55534e; --ground-accent: #1f3cff; }
+/* the ground behind the visuals (service panels, the result box, the phone column): the Atelier's own
+   warm stone in place of the kit's sage, so the samples' photographs carry the colour */
+html[data-ground="sage"] { --ground-bg: #e8e2d6; --ground-surface: #f1ede4; --ground-ink: #1a1814; --ground-muted: #5f5a52; --ground-accent: #7a5f33; }
 
 /* ---------- with and without script */
 html:not(.js) [data-js-only] { display: none !important; }
@@ -491,15 +491,14 @@ footer.closing[data-screen="free"] { height: auto; min-height: 0; }
 
 /* the post is liked: a heart pops over it, as a double tap does */
 #services .svc__product[data-type="social"] { --m-cycle: 3.4s; }
-#services .svc__product[data-type="social"] .pd-square::after { content: ""; position: absolute; z-index: 3; left: 50%; top: 40%; width: 4.6em; height: 4.6em;
-  margin: -2.3em 0 0 -2.3em; pointer-events: none; background: #fff; filter: drop-shadow(0 .25em .7em rgb(0 0 0 / .35));
+#services .svc__product[data-type="social"] .pd-square::after { content: ""; position: absolute; z-index: 3; left: 50%; top: 40%; width: 3.4em; height: 3.4em;
+  margin: -1.7em 0 0 -1.7em; pointer-events: none; background: #fff; filter: drop-shadow(0 .25em .7em rgb(0 0 0 / .35));
   -webkit-mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M12 21s-7.5-4.6-10-9.3C.4 8.3 2.4 4 6.4 4c2.2 0 3.7 1.2 4.6 2.6l1 1.5 1-1.5C13.9 5.2 15.4 4 17.6 4c4 0 6 4.3 4.4 7.7C19.5 16.4 12 21 12 21z'/%3E%3C/svg%3E") center / contain no-repeat;
   mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M12 21s-7.5-4.6-10-9.3C.4 8.3 2.4 4 6.4 4c2.2 0 3.7 1.2 4.6 2.6l1 1.5 1-1.5C13.9 5.2 15.4 4 17.6 4c4 0 6 4.3 4.4 7.7C19.5 16.4 12 21 12 21z'/%3E%3C/svg%3E") center / contain no-repeat;
-  opacity: 0; transform: scale(0); animation: svc-heart var(--m-cycle) linear infinite; }
+  opacity: 0; transform: scale(.88); animation: svc-heart var(--m-cycle) var(--svc-ease) infinite; }
 #services .svc__product[data-type="social"] .pd-photo { animation: svc-tap var(--m-cycle) var(--svc-ease) infinite; }
-@keyframes svc-heart { 0%, 20% { opacity: 0; transform: scale(0); } 27% { opacity: 1; transform: scale(1.25); } 33% { transform: scale(.92); }
-  39% { transform: scale(1.06); } 45%, 60% { opacity: 1; transform: scale(1); } 72%, 100% { opacity: 0; transform: scale(1.12); } }
-@keyframes svc-tap { 0%, 20% { transform: none; } 27%, 64% { transform: scale(1.035); } 90%, 100% { transform: none; } }
+@keyframes svc-heart { 0%, 22% { opacity: 0; transform: scale(.88); } 38%, 62% { opacity: .92; transform: scale(1); } 80%, 100% { opacity: 0; transform: scale(1.04); } }
+@keyframes svc-tap { 0%, 100% { transform: none; } 50% { transform: scale(1.05); } }
 
 /* the deck is presented: a timer runs under each slide and the next one in the strip lights */
 #services .svc__product[data-type="deck"] .pd-slide { overflow: hidden; }
@@ -558,23 +557,22 @@ footer.closing[data-screen="free"] { height: auto; min-height: 0; }
 #services .svc__product[data-type="chat"] .pd-msgs li:nth-child(2) { animation-name: svc-msg2; }
 #services .svc__product[data-type="chat"] .pd-msgs li:nth-child(3) { animation-name: svc-msg3; }
 #services .svc__product[data-type="chat"] .pd-msgs li:nth-child(4) { animation-name: svc-msg4; }
-@keyframes svc-msg1 { 0%, 3% { opacity: 0; transform: translateY(.5em) scale(.9); } 10%, 86% { opacity: 1; transform: none; } 94%, 100% { opacity: 0; transform: none; } }
-@keyframes svc-msg2 { 0%, 19% { opacity: 0; transform: translateY(.5em) scale(.9); } 26%, 86% { opacity: 1; transform: none; } 94%, 100% { opacity: 0; transform: none; } }
-@keyframes svc-msg3 { 0%, 37% { opacity: 0; transform: translateY(.5em) scale(.9); } 44%, 86% { opacity: 1; transform: none; } 94%, 100% { opacity: 0; transform: none; } }
-@keyframes svc-msg4 { 0%, 53% { opacity: 0; transform: translateY(.5em) scale(.9); } 60%, 86% { opacity: 1; transform: none; } 94%, 100% { opacity: 0; transform: none; } }
+@keyframes svc-msg1 { 0%, 3% { opacity: 0; transform: translateY(.4em); } 10%, 86% { opacity: 1; transform: none; } 94%, 100% { opacity: 0; transform: none; } }
+@keyframes svc-msg2 { 0%, 19% { opacity: 0; transform: translateY(.4em); } 26%, 86% { opacity: 1; transform: none; } 94%, 100% { opacity: 0; transform: none; } }
+@keyframes svc-msg3 { 0%, 37% { opacity: 0; transform: translateY(.4em); } 44%, 86% { opacity: 1; transform: none; } 94%, 100% { opacity: 0; transform: none; } }
+@keyframes svc-msg4 { 0%, 53% { opacity: 0; transform: translateY(.4em); } 60%, 86% { opacity: 1; transform: none; } 94%, 100% { opacity: 0; transform: none; } }
 
 /* ---------- #services as a showreel (app.js reel(), from 1024px with motion and a script): the section
    pins while the visitor scrolls a screen and a half per service, and one large product at a time builds
    on a dark stage, its light taking the product's own accent, the list of services and the one in view
    beside it. It is the cards' own markup laid out again (the groups, grids and cards display: contents),
    so a phone, a tablet, reduced motion and no script keep the eight cards. */
-@property --glow { syntax: '<color>'; inherits: true; initial-value: #1f3cff; }
+@property --glow { syntax: '<color>'; inherits: true; initial-value: #c9b48a; }
 main > #services.is-reel {
   --seg: 62vh;
-  --ink: #f3f3f1; --muted: #a3a39d; --line: rgb(255 255 255 / .13); --bg: #0b0b0c; --card: #141416; --accent: #9aabff;
+  --ink: #efe9df; --muted: #9a948a; --line: rgb(239 233 223 / .12); --bg: #0a0a0a; --card: #161513; --accent: #c9b48a; --action: #efe9df; --action-ink: #0a0a0a;
   height: calc(100vh + (var(--n, 8) - 1) * var(--seg)); padding: 0; color: var(--ink);
-  background: #0b0b0c radial-gradient(rgb(255 255 255 / .07) 1px, transparent 1.3px) 0 0 / 28px 28px;
-  transition: --glow 1.1s ease;
+  background: #0a0a0a; transition: --glow 1.8s ease;
 }
 main > #services.is-reel > .wrap {
   position: sticky; top: 0; height: 100vh; height: 100svh;
@@ -584,7 +582,7 @@ main > #services.is-reel > .wrap {
 }
 /* the stage's light, in the accent of the product on it */
 main > #services.is-reel > .wrap::before { content: ""; grid-area: stage; z-index: 0; margin: -10% -8%; pointer-events: none; border-radius: 50%;
-  background: radial-gradient(closest-side, color-mix(in oklab, var(--glow) 52%, transparent), color-mix(in oklab, var(--glow) 18%, transparent) 48%, transparent 100%); filter: blur(64px); opacity: .85; }
+  background: radial-gradient(closest-side, color-mix(in oklab, color-mix(in oklab, var(--glow) 40%, #f3e6cf) 22%, transparent), color-mix(in oklab, #f3e6cf 6%, transparent) 55%, transparent 100%); filter: blur(70px); }
 #services.is-reel :is(.group, .svc-grid, .svc) { display: contents; }
 #services.is-reel .svc-phone-cta { display: none; }
 #services.is-reel .section-head { grid-area: head; margin: 0; max-width: 520px; }
@@ -592,7 +590,7 @@ main > #services.is-reel > .wrap::before { content: ""; grid-area: stage; z-inde
 /* the service in view: its name large, what it includes, the price, the time and the order link */
 #services.is-reel .svc__text { grid-area: text; z-index: 1; align-self: start; max-width: 480px; visibility: hidden; }
 #services.is-reel .svc__text.is-shown { visibility: visible; }
-#services.is-reel .svc__text h3 { font-family: var(--font-display); font-size: clamp(40px, 3.7vw, 62px); line-height: 1; letter-spacing: -.02em; margin: 0 0 18px; }
+#services.is-reel .svc__text h3 { font-family: var(--font-display); font-weight: 300; font-size: clamp(44px, 4vw, 68px); line-height: 1; letter-spacing: -.025em; margin: 0 0 20px; }
 #services.is-reel .svc__text > p:not([class]) { font-size: clamp(16px, 1.25vw, 19px); line-height: 1.5; color: var(--muted); }
 #services.is-reel .svc__meta { justify-content: flex-start; gap: 6px 22px; margin-top: 22px; }
 #services.is-reel .svc__price { font-size: 22px; color: var(--ink); }
@@ -601,14 +599,14 @@ main > #services.is-reel > .wrap::before { content: ""; grid-area: stage; z-inde
 #services.is-reel .svc__order .link { color: var(--ink); }
 /* the list: every service by number, the one in view lit, a line along the top filling as the reel runs */
 .reel-nav { grid-area: nav; position: relative; z-index: 1; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0 20px; margin: 0; padding: 14px 0 0; list-style: none; max-width: 520px; }
-.reel-nav::before, .reel-nav::after { content: ""; position: absolute; inset-inline: 0; top: 0; height: 2px; border-radius: 2px; background: var(--line); }
-.reel-nav::after { background: var(--ink); transform: scaleX(var(--p, 0)); transform-origin: left; }
+.reel-nav::before, .reel-nav::after { content: ""; position: absolute; inset-inline: 0; top: 0; height: 1px; background: var(--line); }
+.reel-nav::after { background: var(--accent); transform: scaleX(var(--p, 0)); transform-origin: left; }
 [dir="rtl"] .reel-nav::after { transform-origin: right; }
 .reel-nav button { display: flex; align-items: baseline; gap: 10px; width: 100%; min-height: 34px; padding: 5px 0; border: 0; background: none; cursor: pointer;
-  color: color-mix(in oklab, var(--ink) 46%, transparent); font: inherit; font-size: 16px; line-height: 1.3; text-align: start; transition: color .3s ease; }
+  color: color-mix(in oklab, var(--ink) 46%, transparent); font: inherit; font-size: 16px; font-weight: 300; line-height: 1.3; text-align: start; transition: color .5s ease; }
 .reel-nav button:hover, .reel-nav button[aria-current="true"] { color: var(--ink); }
 .reel-nav button:focus-visible { outline: 2px solid var(--ink); outline-offset: 2px; border-radius: 4px; }
-.reel-nav__no { font-size: 11px; letter-spacing: .12em; font-variant-numeric: tabular-nums; }
+.reel-nav__no { font-size: 11px; letter-spacing: .14em; font-variant-numeric: tabular-nums; color: var(--accent); opacity: .8; }
 /* the stage: each card's panel on the same place, open and large, its product centred in it */
 #services.is-reel .svc > .panel { grid-area: stage; z-index: 1; margin: 0; min-height: 0; height: auto; border-radius: 0; background: none; overflow: visible; visibility: hidden; }
 #services.is-reel .svc > .panel.is-shown { visibility: visible; }
@@ -628,46 +626,105 @@ main > #services.is-reel > .wrap::before { content: ""; grid-area: stage; z-inde
 #services .svc__product.is-building *, #services .svc__product.is-building *::before, #services .svc__product.is-building *::after { animation: none !important; }
 
 /* ---------- the header: dark glass over every section, so the dark hero runs up under it */
-.nav { --ink: #f3f3f1; --muted: #a8a8a2; --line: rgb(255 255 255 / .1); --bg: #0b0b0c; --surface: #151517; --card: #151517; background: transparent; }
+.nav { --ink: #efe9df; --muted: #9a948a; --line: rgb(239 233 223 / .1); --bg: #0a0a0a; --surface: #161513; --card: #161513;
+  --accent: #c9b48a; --action: #efe9df; --action-ink: #0a0a0a; background: transparent; }
 /* the glass is a layer of its own: a backdrop-filter on the header itself would make it the box its
    full-screen phone menu (position: fixed) is placed in, and cut the menu to the header's height */
 .nav::before { content: ""; position: absolute; inset: 0; z-index: -1; pointer-events: none;
-  background: rgb(11 11 12 / .9); -webkit-backdrop-filter: blur(16px) saturate(140%); backdrop-filter: blur(16px) saturate(140%); }
+  background: rgb(10 10 10 / .88); -webkit-backdrop-filter: blur(18px) saturate(140%); backdrop-filter: blur(18px) saturate(140%); }
 
-/* ---------- the hero on a dark stage: a light follows the pointer (app.js sets --mx, --my), the request
-   bar's edge runs with light while the AI writes, and the product stands in its own accent's glow, the
-   one before it pushed back behind it */
-@property --ang { syntax: '<angle>'; inherits: false; initial-value: 0deg; }
-@property --hglow { syntax: '<color>'; inherits: true; initial-value: #c8743a; }
-.hero.hero--split { --ink: #f3f3f1; --muted: #a8a8a2; --line: rgb(255 255 255 / .14); --bg: #0b0b0c; --surface: #151517; --card: #151517;
-  position: relative; isolation: isolate; color: var(--ink);
-  background: #0b0b0c radial-gradient(rgb(255 255 255 / .06) 1px, transparent 1.3px) 0 0 / 28px 28px; transition: --hglow 1.2s ease; }
-.hero.hero--split::before { content: ""; position: absolute; inset: 0; z-index: -1; pointer-events: none;
-  background: radial-gradient(640px circle at var(--mx, 72%) var(--my, 30%), rgb(31 60 255 / .26), transparent 62%),
-              radial-gradient(1000px circle at 100% 0%, rgb(31 60 255 / .1), transparent 60%); }
-.hero.hero--split .hero__media.hero__media--ui { background: rgb(255 255 255 / .025); border: 1px solid rgb(255 255 255 / .08); border-radius: 28px; overflow: visible; }
-.hero.hero--split .hero__media.hero__media--ui::before { content: ""; position: absolute; inset: 14% 10% 4%; z-index: 0; pointer-events: none; border-radius: 50%;
-  background: radial-gradient(closest-side, color-mix(in oklab, var(--hglow) 55%, transparent), color-mix(in oklab, var(--hglow) 16%, transparent) 50%, transparent);
-  filter: blur(56px); opacity: .9; }
-.hero.hero--split .hero__media--ui > * { position: relative; z-index: 1; }
-.hero.hero--split .hero__media--ui > .hero-pause { position: absolute; z-index: 3; background: rgb(20 20 22 / .8); color: var(--ink); border-color: var(--line); }
-.hero.hero--split .hero-ask { position: relative; background: rgb(255 255 255 / .06); border-color: rgb(255 255 255 / .12); color: var(--ink);
-  box-shadow: 0 10px 40px -12px rgb(0 0 0 / .6); }
-.hero.hero--split .hero-ask::before { content: ""; position: absolute; inset: -1px; border-radius: inherit; padding: 1.5px; pointer-events: none;
-  background: conic-gradient(from var(--ang), transparent 0 55%, #5b73ff 72%, #fff 80%, #1f3cff 88%, transparent 100%);
-  -webkit-mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0); -webkit-mask-composite: xor; mask-composite: exclude;
-  opacity: 0; transition: opacity .5s ease; }
-.hero.hero--split .hero-ask:is(.is-typing, .is-thinking)::before { opacity: 1; animation: ask-spin 1.8s linear infinite; }
-.hero.hero--split .hero-ask:is(.is-typing, .is-thinking) { box-shadow: 0 0 0 1px rgb(91 115 255 / .25), 0 10px 50px -10px rgb(31 60 255 / .55); }
-@keyframes ask-spin { to { --ang: 360deg; } }
-/* the stack: the product on show and, behind it, the one before, smaller, dimmer and soft */
-.hero-product { perspective: 1600px; }
-.hero-product > * { grid-area: 1 / 1; }
-.hero-product > .pd-ghost { pointer-events: none; }
-.hero.hero--split .hero-product > :is(.pd--site, .pd--app, .pd--flow, .pd--social), .hero.hero--split .hero-product > .pd--flyer .pd-sheet { box-shadow: 0 50px 100px -40px rgb(0 0 0 / .9), 0 18px 36px -18px rgb(0 0 0 / .55); }
-@media (prefers-reduced-motion: reduce) { .hero.hero--split .hero-ask::before { animation: none; } }
-
-/* a card's light where the pointer is (app.js polish()) */
+/* a card's light where the pointer is (app.js polish()): warm and faint */
 @media (hover: hover) and (pointer: fine) {
-  main .card.has-spot { background-image: radial-gradient(460px circle at var(--cx, 50%) var(--cy, 50%), color-mix(in oklab, var(--accent) 10%, transparent), transparent 62%); }
+  main .card.has-spot { background-image: radial-gradient(480px circle at var(--cx, 50%) var(--cy, 50%), color-mix(in oklab, var(--accent) 7%, transparent), transparent 62%); }
 }
+
+/* ---------- the hero as an atelier: the headline light and large in the middle, one cream button, and
+   the work below it shown like pieces in a gallery, the one on show in front and its neighbours turned
+   back on either side, standing on a dark floor that reflects them. app.js turns the gallery: the next
+   request types itself into the bar and the piece it names comes round to the front. */
+@property --ang { syntax: '<angle>'; inherits: false; initial-value: 0deg; }
+.hero.hero--split { --ink: #efe9df; --muted: #9a948a; --line: rgb(239 233 223 / .12); --bg: #0a0a0a; --surface: #161513; --card: #161513;
+  --accent: #c9b48a; --action: #efe9df; --action-ink: #0a0a0a;
+  position: relative; isolation: isolate; overflow: clip; color: var(--ink); background: #0a0a0a; height: auto; min-height: 100vh; min-height: 100svh; padding-bottom: 0; }
+.hero.hero--split::before { content: ""; position: absolute; inset: 0; z-index: -1; pointer-events: none; background:
+  radial-gradient(760px circle at var(--mx, 50%) var(--my, 26%), rgb(255 238 214 / .075), transparent 60%),
+  radial-gradient(1400px 520px at 50% 100%, rgb(255 238 214 / .07), transparent 70%); }
+.hero.hero--split .hero__grid { grid-template-columns: minmax(0, 1fr); justify-items: center; text-align: center; row-gap: 0; }
+.hero.hero--split .hero__text { grid-column: 1 / -1; max-width: 1040px; margin-inline: auto; display: grid; justify-items: center; }
+.hero.hero--split .hero__kicker { font-size: 12px; letter-spacing: .22em; text-transform: uppercase; color: var(--muted); }
+[lang="he"] .hero.hero--split .hero__kicker { letter-spacing: .04em; font-size: 13px; }
+.hero.hero--split .hero__kicker .dot { background: var(--accent); }
+.hero.hero--split h1 { font-weight: 300; font-size: clamp(46px, 6.2vw, 100px); line-height: 1.02; letter-spacing: -0.025em; color: var(--ink); margin-top: 22px; text-wrap: balance; }
+[lang="he"] .hero.hero--split h1 { letter-spacing: -0.01em; }
+.hero.hero--split .hero__lead { max-width: 620px; margin-top: 26px; font-size: clamp(16px, 1.25vw, 19px); font-weight: 300; line-height: 1.6; color: var(--muted); }
+.hero.hero--split .btn-row { justify-content: center; margin-top: 36px; gap: 28px; }
+.hero.hero--split .btn--primary { height: 54px; padding-inline: 30px; box-shadow: 0 0 0 1px rgb(255 255 255 / .1), 0 18px 50px -18px rgb(255 238 214 / .35); }
+.hero.hero--split .btn--secondary { background: none; border: 0; color: var(--ink); padding-inline: 0; box-shadow: inset 0 -1px 0 rgb(239 233 223 / .4); border-radius: 0; height: auto; min-height: 44px; padding-block: 4px; }
+.hero.hero--split .btn--secondary::after { content: none; }
+/* the gallery: three frames of one size, the one on show in the flow and its two neighbours placed on it
+   (absolute, from the same foot), turned back on either side; app.js moves them with transforms only */
+.hero.hero--split .hero__media.hero__media--ui { --gw: min(560px, 80vw); --gh: clamp(420px, 56vh, 560px); --gpad: clamp(80px, 12vh, 140px); --side-x: 72;
+  grid-column: 1 / -1; width: 100%; max-width: none; margin-top: clamp(40px, 7vh, 72px); padding: 0 0 var(--gpad);
+  background: none; border: 0; border-radius: 0; perspective: 1800px; align-items: center; gap: 28px; }
+.hero.hero--split .hero__media.hero__media--ui::before { content: ""; position: absolute; inset: 22% 20% 16%; z-index: 0; pointer-events: none; border-radius: 50%;
+  background: radial-gradient(closest-side, rgb(255 238 214 / .1), transparent); filter: blur(60px); }
+.hero.hero--split .hero-ask { position: relative; z-index: 4; align-self: center; max-width: 620px; border-radius: 999px; color: var(--ink); font-weight: 300;
+  background: rgb(239 233 223 / .05); border: 1px solid rgb(239 233 223 / .12); box-shadow: 0 10px 40px -12px rgb(0 0 0 / .6); }
+.hero.hero--split .hero-ask__label::before { background: var(--accent); }
+/* while the request writes itself, a thread of champagne light runs slowly round the bar's edge */
+.hero.hero--split .hero-ask::before { content: ""; position: absolute; inset: -1px; border-radius: inherit; padding: 1px; pointer-events: none;
+  background: conic-gradient(from var(--ang), transparent 0 62%, rgb(201 180 138 / .85) 78%, #f6efe2 83%, rgb(201 180 138 / .85) 88%, transparent 100%);
+  -webkit-mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0); -webkit-mask-composite: xor; mask-composite: exclude;
+  opacity: 0; transition: opacity .8s ease; }
+.hero.hero--split .hero-ask:is(.is-typing, .is-thinking)::before { opacity: 1; animation: ask-spin 3.2s linear infinite; }
+@keyframes ask-spin { to { --ang: 360deg; } }
+.hero.hero--split .hero-ask.is-typing .hero-ask__text::after { background: var(--accent); }
+.hero.hero--split .hero-product { flex: none; width: var(--gw); height: var(--gh); z-index: 2; }
+.hero.hero--split .hero-product > .pd { -webkit-box-reflect: below 2px linear-gradient(transparent 74%, rgb(255 255 255 / .12)); }
+.hero.hero--split .hero-product > :is(.pd--site, .pd--app, .pd--flow, .pd--social, .pd--deck), .hero.hero--split .hero-product > .pd--flyer .pd-sheet { box-shadow: 0 60px 120px -40px rgb(0 0 0 / .95); }
+.hero.hero--split .hero__media--ui > .hero-side { position: absolute; z-index: 1; inset-inline-start: 50%; bottom: var(--gpad); margin-inline-start: calc(var(--gw) / -2);
+  pointer-events: none; opacity: .4; filter: brightness(.62) saturate(.8); }
+.hero.hero--split .hero-side--next { transform: translateX(calc(var(--side-x) * 1%)) rotateY(-28deg) scale(.78); }
+.hero.hero--split .hero-side--prev { transform: translateX(calc(var(--side-x) * -1%)) rotateY(28deg) scale(.78); }
+[dir="rtl"] .hero.hero--split .hero-side--next { transform: translateX(calc(var(--side-x) * -1%)) rotateY(28deg) scale(.78); }
+[dir="rtl"] .hero.hero--split .hero-side--prev { transform: translateX(calc(var(--side-x) * 1%)) rotateY(-28deg) scale(.78); }
+.hero.hero--split .hero__media--ui > .hero-pause { position: absolute; z-index: 5; background: rgb(22 21 19 / .8); color: var(--ink); border-color: var(--line); }
+/* a narrower desktop: the neighbours closer in, mostly behind the piece on show */
+@media (min-width: 1024px) and (max-width: 1279px) { .hero.hero--split .hero__media.hero__media--ui { --side-x: 50; } }
+@media (max-width: 1023px) { .hero.hero--split .hero__media--ui > .hero-side { display: none; } }
+@media (prefers-reduced-motion: reduce) { .hero.hero--split .hero-ask::before { animation: none; } }
+.nav .mark { background: #efe9df; }
+
+/* ---------- the dark bands (#preview, the closing): the lit ground turns to warm charcoal there, so the
+   samples stand on it like pieces on a gallery wall; the closing is the night itself */
+.ground-inverse { --ground-bg: #141311; --ground-surface: #1c1b18; --ground-ink: #efe9df; --ground-muted: #9a948a; --ground-accent: #c9b48a; --line: rgb(239 233 223 / .12); }
+footer.footer--statement.ground-inverse { --ground-bg: #0a0a0a; --ground-surface: #161513; }
+html footer.footer--statement.ground-inverse { --action: #efe9df; --action-ink: #0a0a0a; }
+
+/* ---------- effects: the stage light over the gallery, fine film grain on the dark grounds, the
+   headline's gleam and the champagne pointer ring (app.js effects()) */
+.hero.hero--split .hero__media.hero__media--ui::before { content: none; }
+.hero.hero--split .hero__media--ui > .hero-light { position: absolute; z-index: 0; top: -40px; bottom: 0; inset-inline-start: calc(50% - 50vw); width: 100vw; pointer-events: none;
+  -webkit-mask: linear-gradient(to bottom, transparent, #000 18%, #000 82%, transparent); mask: linear-gradient(to bottom, transparent, #000 18%, #000 82%, transparent); }
+.hero.hero--split, main > #services.is-reel, .ground-inverse {
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='180'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 1 0 0 0 0 1 0 0 0 0 1 0 0 0 .055 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+  background-size: 180px 180px; }
+/* the gleam: once after the hero enters and again each time the gallery turns, a band of warm light
+   crosses the headline in the reading direction */
+.hero.hero--split h1.is-gleam { background: linear-gradient(105deg, var(--ink) 0 38%, #c9b48a 44%, #fffaf0 50%, #c9b48a 56%, var(--ink) 62% 100%) 100% 0 / 280% 100% no-repeat;
+  -webkit-background-clip: text; background-clip: text; color: transparent; animation: hero-gleam 2.6s cubic-bezier(.65, 0, .35, 1) both; }
+[dir="rtl"] .hero.hero--split h1.is-gleam { background-position: 0 0; animation-name: hero-gleam-rtl; }
+@keyframes hero-gleam { from { background-position: 100% 0; } to { background-position: 0 0; } }
+@keyframes hero-gleam-rtl { from { background-position: 0 0; } to { background-position: 100% 0; } }
+/* the pointer ring: a fine champagne circle that follows the pointer a beat behind, opens over anything
+   that can be pressed and closes to a dot on press; the system pointer stays as it is */
+.cursor-ring { position: fixed; left: 0; top: 0; z-index: 9999; width: 34px; height: 34px; margin: -17px 0 0 -17px; border-radius: 50%; pointer-events: none;
+  border: 1px solid rgb(201 180 138 / .75); background: rgb(201 180 138 / 0); opacity: 0;
+  transition: width .45s cubic-bezier(.22, 1, .36, 1), height .45s cubic-bezier(.22, 1, .36, 1), margin .45s cubic-bezier(.22, 1, .36, 1), background-color .45s ease, opacity .4s ease, border-color .45s ease; }
+.cursor-ring.is-on { opacity: 1; }
+.cursor-ring.is-over { width: 64px; height: 64px; margin: -32px 0 0 -32px; background: rgb(201 180 138 / .14); border-color: rgb(201 180 138 / .5); }
+.cursor-ring.is-down { width: 22px; height: 22px; margin: -11px 0 0 -11px; }
+@media (hover: none), (pointer: coarse), (prefers-reduced-motion: reduce) { .cursor-ring { display: none; } }
+/* the stage light reaches past the gallery's box to the screen's edges (the hero clips it) */
+.hero.hero--split .hero__media.hero__media--ui { overflow: visible; }
+.hero.hero--split .hero__text { position: relative; z-index: 2; }

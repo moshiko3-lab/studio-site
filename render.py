@@ -225,7 +225,7 @@ def render_footer(p):
     # off the home page the footer has no close above its links: it is as tall as they are
     labelled = ' aria-labelledby="close-h"' if p.home else f' aria-label="{p.t(f["nav_label"])}" data-screen="free"'
     return (
-        f'<footer class="footer closing footer--statement" id="contact"{labelled}>\n  <div class="wrap">\n' + close +
+        f'<footer class="footer closing footer--statement ground-inverse" id="contact"{labelled}>\n  <div class="wrap">\n' + close +
         '    <div class="closing__links">\n      <div class="grid">\n'
         f'        <div class="span-4 stack-4">{logo(p)}<p class="footer__lede">{p.t(f["line"])}</p></div>\n'
         f'        <div class="span-3 start-7 footer__col"><h3>{p.t(f["site"])}</h3><ul>{site_links}</ul></div>\n'
@@ -258,10 +258,20 @@ def render_hero(p):
         f'      <div class="btn-row">{p.cta()}<a class="btn btn--secondary" href="#preview">{p.t(h["cta_secondary"])}</a></div>\n'
         '    </div>\n'
         '    <div class="hero__media hero__media--ui span-6 start-7" data-ui="" data-visual data-hero-stage>\n'
+        # the stage light: a lamp above the gallery through slow haze, its pool on the gallery's floor (kit
+        # effect spotlight-cone, mounted by system.js as the hero's one live ground; a still on a phone)
+        # its palette is the hero's night, named here: the stage holds UI, so system.js would hand it the lit ground
+        '      <div class="hero-light" data-fx="spotlight-cone" data-fx-seed="11" aria-hidden="true"'
+        ' data-fx-palette=\'{"bg":"#0a0a0a","surface":"#161513","ink":"#efe9df","muted":"#9a948a","accent":"#c9b48a","accentInk":"#0a0a0a"}\''
+        ' data-fx-params=\'{"x":0.5,"lean":0.16,"width":0.2,"poolY":0.86,"haze":0.6,"edge":0.55,"intensity":1.15,"breathe":0.35,"speed":0.1,"calm":0}\'></div>\n'
         f'      <p class="sr-only">{p.t(h["sr_cycle"])}</p>\n'
         f'      <div class="hero-ask" aria-hidden="true"><span class="hero-ask__label">{p.t(h["window_label"])}</span>'
         f'<span class="hero-ask__text" data-hero-brief>{esc(brief)}</span></div>\n'
         f'      <div class="hero-product" data-hero-product>{p.product(demo)}</div>\n'
+        # the gallery's neighbours, frames of the same size: the cycle's next and last products, turned back on
+        # either side (app.js turns the gallery; below 1024px they are hidden)
+        f'      <div class="hero-product hero-side hero-side--next" aria-hidden="true">{p.product(p.shared["hero_cycle"][1])}</div>\n'
+        f'      <div class="hero-product hero-side hero-side--prev" aria-hidden="true">{p.product(p.shared["hero_cycle"][-1])}</div>\n'
         # app.js shows it once the cycle runs; with no script, or under reduced motion, the flyer stands still
         f'      <button class="hero-pause" type="button" data-hero-pause aria-pressed="false" hidden'
         f' data-label-pause="{p.t(p.c["a11y"]["pause"])}" data-label-play="{p.t(p.c["a11y"]["play"])}"'
@@ -401,7 +411,7 @@ def render_preview(p):
     # two screens as two groups (system.css .g2). Screen one: the box, with the phone beside it, so the
     # visitor sees the result where they typed. Screen two: the same result on a desktop, filling it.
     return (
-        '<section class="section g2" id="preview" aria-labelledby="preview-h">\n  <div class="wrap">\n'
+        '<section class="section g2 ground-inverse" id="preview" data-moment="iris-opens" data-moment-opts=\'{"from": "base"}\' aria-labelledby="preview-h">\n  <div class="wrap">\n'
         '    <div class="group"><div class="grid pv-top">\n'
         '      <div class="span-6 pv-ask">\n'
         f'        {head(p, "preview", v["h2"], v["lead"])}\n'
