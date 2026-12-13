@@ -33,7 +33,7 @@
     "sub": "Tell us in a few words what your business needs and get finished work: a website, flyer, deck or app. AI makes the draft; we check every detail before we deliver.",
     "cta_secondary": "Try the live preview",
     "window_label": "Preview",
-    "sr_cycle": "Five examples of work built from a short request: a bakery flyer, a landing page for a photography course, a slide from a quarterly deck, a catering app screen and a diagram of an automation for new inquiries."
+    "sr_cycle": "Five examples of work built from a short request: a bakery flyer, a landing page for a café, an Instagram post for a florist, a catering app screen and a diagram of an automation for new inquiries."
   },
   "how": {
     "h2": "From one sentence to a landing page",
@@ -445,7 +445,8 @@
     "email": "Email us",
     "accessibility": "Accessibility statement",
     "privacy": "Privacy statement",
-    "rights": "© {year} {brand}"
+    "rights": "© {year} {brand}",
+    "credits": "Photo credits"
   },
   "types": {
     "landing": "Landing page",
@@ -481,54 +482,46 @@
       ]
     },
     "h_landing": {
-      "brief": "Landing page for a smartphone photography course, four sessions",
-      "business": "Smartphone photography course",
-      "headline": "Smartphone photography in four sessions",
-      "sub": "Tuesday evenings, up to 10 people a group.",
-      "cta": "Save a place",
-      "badge": "Starts in January",
+      "brief": "Landing page for a corner café that roasts its own beans",
+      "business": "Corner roastery",
+      "headline": "Coffee roasted here every Monday",
+      "sub": "Espresso, filter and beans to take home. Open daily from 7:00.",
+      "cta": "See the menu",
+      "badge": "Fresh beans weekly",
       "items": [
         {
-          "title": "Light",
-          "text": "Where to stand and when to shoot"
+          "title": "Espresso",
+          "text": "Single origin, roasted here"
         },
         {
-          "title": "Composition",
-          "text": "What goes in the frame"
+          "title": "Beans",
+          "text": "In 250 g bags"
         },
         {
-          "title": "Editing",
-          "text": "On the phone, no extra software"
+          "title": "Breakfast",
+          "text": "Until noon"
         }
       ]
     },
-    "h_deck": {
-      "brief": "Deck for a moving company's quarterly team meeting",
-      "business": "Moving company",
-      "headline": "Third quarter review",
-      "sub": "Deliveries, delivery times and next quarter's goals",
-      "cta": "Slide 1 of 8",
-      "badge": "Q3",
+    "h_social": {
+      "brief": "Instagram post for a florist, spring bouquets",
+      "business": "Little flower shop",
+      "headline": "Spring bouquets are in",
+      "sub": "Seasonal flowers, wrapped to order. Delivery in town the same day.",
+      "cta": "Order a bouquet",
+      "badge": "New this week",
       "items": [
         {
-          "title": "Deliveries this quarter",
-          "text": "By region"
+          "title": "Spring bouquets",
+          "text": "Seasonal flowers"
         },
         {
-          "title": "Delivery times",
-          "text": "Average and peak"
+          "title": "Delivery",
+          "text": "Same day in town"
         },
         {
-          "title": "New clients",
-          "text": "Where they came from"
-        },
-        {
-          "title": "Next quarter's goals",
-          "text": "Three goals"
-        },
-        {
-          "title": "Questions",
-          "text": "Summary"
+          "title": "Friday workshop",
+          "text": "Make your own bouquet"
         }
       ]
     },
@@ -611,24 +604,24 @@
       ]
     },
     "svc_landing": {
-      "brief": "Landing page for a dental clinic",
-      "business": "Dental clinic",
-      "headline": "Check-up and cleaning in one visit",
-      "sub": "Appointments in the evening and on Friday mornings.",
-      "cta": "Book an appointment",
-      "badge": "Slots this week",
+      "brief": "Landing page for a guesthouse by the sea",
+      "business": "Cliffside guesthouse",
+      "headline": "Four rooms above the bay",
+      "sub": "Breakfast on the terrace, a path down to the beach.",
+      "cta": "Check dates",
+      "badge": "Open from April",
       "items": [
         {
-          "title": "Appointments",
-          "text": "Evenings too"
+          "title": "Rooms",
+          "text": "Four, all facing the sea"
         },
         {
-          "title": "X-ray",
-          "text": "In the same visit"
+          "title": "Breakfast",
+          "text": "Served until 11"
         },
         {
-          "title": "Parking",
-          "text": "Next to the clinic"
+          "title": "Beach",
+          "text": "Ten minutes on foot"
         }
       ]
     },
@@ -655,38 +648,38 @@
       ]
     },
     "svc_flyer": {
-      "brief": "Flyer for a pottery workshop for couples",
-      "business": "Pottery workshop",
-      "headline": "Pottery workshop for couples",
-      "sub": "Three hours at the wheel, all materials included.",
-      "cta": "Sign up on WhatsApp",
-      "badge": "Friday 10:00",
+      "brief": "Flyer for a wine tasting evening",
+      "business": "Hill winery",
+      "headline": "Harvest tasting at the winery",
+      "sub": "Six wines from this year's harvest, with cheese and bread from the village.",
+      "cta": "Book on WhatsApp",
+      "badge": "Thursday 19:00",
       "items": [
         {
-          "title": "3 hours",
-          "text": "At the wheel"
+          "title": "6 wines",
+          "text": "From the new harvest"
         },
         {
-          "title": "Couples",
-          "text": "Up to 6 couples"
+          "title": "2 hours",
+          "text": "In the barrel room"
         },
         {
-          "title": "Firing",
-          "text": "Pieces ready the week after"
+          "title": "24 seats",
+          "text": "Booking required"
         }
       ]
     },
     "svc_posts10": {
       "brief": "10 Instagram posts for a restaurant",
       "business": "Neighborhood restaurant",
-      "headline": "Dish of the week",
-      "sub": "Green shakshuka with feta and bread from the oven",
+      "headline": "Salad of the week",
+      "sub": "Roasted peppers, red cabbage and herbs from the garden",
       "cta": "Book a table",
       "badge": "New on the menu",
       "items": [
         {
           "title": "Dish of the week",
-          "text": "Green shakshuka"
+          "text": "Garden salad"
         },
         {
           "title": "Lunch deals",
@@ -893,6 +886,23 @@
           ]
         }
       ]
+    },
+    "credits": {
+      "title": "Photo credits | {brand}",
+      "description": "Who took the photographs in the sample products, and under which licence each one is used.",
+      "h1": "Photo credits",
+      "sections": [
+        {
+          "h2": "Where the photographs come from",
+          "body": [
+            "The photographs inside the sample products on this site come from Wikimedia Commons. Each is used under the licence shown next to it.",
+            "They show the kind of business a sample is made for. They are not photographs of our clients."
+          ]
+        }
+      ],
+      "list_h2": "The photographs",
+      "by": "Photo:",
+      "source": "Source"
     }
   },
   "wa": {

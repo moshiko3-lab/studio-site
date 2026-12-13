@@ -3,6 +3,10 @@
    one --p-h per card group, the language switch, the services grid's widths and the two forms.
    Logical properties throughout, so the Hebrew page mirrors without a second rule. */
 
+/* the ground behind the visuals (service panels, the result box, the phone column): Paper & Ink's own
+   light warm grey in place of the kit's sage, so the samples' photographs carry the colour */
+html[data-ground="sage"] { --ground-bg: #ecebe6; --ground-surface: #f4f3ef; --ground-ink: #1d1d1b; --ground-muted: #55534e; --ground-accent: #1f3cff; }
+
 /* ---------- with and without script */
 html:not(.js) [data-js-only] { display: none !important; }
 html.js [data-nojs] { display: none !important; }
@@ -58,6 +62,24 @@ html.js [data-nojs] { display: none !important; }
 .hero-product > .pd--flyer { height: 100%; aspect-ratio: 4 / 5; }
 .hero-product > .pd--flyer .pd-sheet { height: 100%; box-shadow: 0 1px 2px rgb(0 0 0 / .06), 0 24px 48px -24px rgb(0 0 0 / .3); }
 .hero-product > :is(.pd--site, .pd--app, .pd--flow, .pd--deck) { width: 100%; }
+.hero-product > .pd--social { --w: min(100cqw, 66cqh, 400px); width: var(--w); --pd-fs: calc(var(--w) * .045); box-shadow: 0 1px 2px rgb(0 0 0 / .06), 0 24px 48px -24px rgb(0 0 0 / .3); }
+.hero-product > :is(.pd--site, .pd--app, .pd--flow) { box-shadow: 0 1px 2px rgb(0 0 0 / .06), 0 24px 48px -24px rgb(0 0 0 / .3); }
+/* the cycle (app.js): the request's caret while it types, the headline's words in their clipping boxes,
+   and the pause button in the stage's corner */
+.hero__media--ui { position: relative; }
+.hero-ask.is-typing .hero-ask__text::after { content: ""; display: inline-block; width: 2px; height: 1.05em; margin-inline-start: 2px; vertical-align: -.18em;
+  background: var(--accent); animation: hero-caret 1s steps(1) infinite; }
+@keyframes hero-caret { 50% { opacity: 0; } }
+.pd-w { display: inline-block; overflow: hidden; vertical-align: top; padding-block: .14em; margin-block: -.14em; }
+.pd-w__i { display: inline-block; }
+.hero-pause { position: absolute; inset-block-end: 12px; inset-inline-end: 12px; z-index: 3; display: grid; place-items: center; width: 44px; height: 44px;
+  padding: 0; border: 1px solid var(--line); border-radius: 50%; background: rgb(255 255 255 / .82); color: var(--ink); cursor: pointer;
+  -webkit-backdrop-filter: blur(8px); backdrop-filter: blur(8px); transition: transform .16s var(--ease-out, ease-out), background-color .2s; }
+.hero-pause:active { transform: scale(.94); }
+.hero-pause[hidden] { display: none; }
+.hero-pause > span { width: 10px; height: 12px; border-inline: 3px solid currentColor; }
+.hero-pause[aria-pressed="true"] > span { width: 0; height: 0; border-block: 6px solid transparent; border-inline-start: 10px solid currentColor; border-inline-end: 0; margin-inline-start: 3px; }
+[dir="rtl"] .hero-pause[aria-pressed="true"] > span { transform: scaleX(-1); }
 /* a phone: the brief alone in the pill (the label is the preview box's, shown in its own section), so it
    keeps two lines and the product keeps the rest of the panel */
 @media (max-width: 639px) {
@@ -104,6 +126,11 @@ html.js [data-nojs] { display: none !important; }
 .svc__monthly { font-weight: 400; color: var(--muted); font-size: var(--t-small); }
 .svc__days { font-size: var(--t-small); color: var(--muted); white-space: nowrap; }
 #services .panel { --p-h: 236px; --calm-k: 0%; }
+#services .svc__product > .pd { box-shadow: 0 1px 2px rgb(0 0 0 / .06), 0 18px 36px -18px rgb(0 0 0 / .28); }
+/* the panels stand flat: the kit's tech mesh tints its corner with the accent, a blue smudge over the photographs */
+:is(#services, #work) .panel:not([data-fx], .panel--device) { background-image: none; }
+/* the landing page is cut by the panel's edge: its words hold to the part in view */
+.svc__product[data-type="landing"] .pd-hero__text { max-width: 56%; }
 /* Each sample scales with its panel, so the same share of it shows at every width and the panel's edge
    cuts through its picture side, never through its headline (a product's sizes are all in em).
    --W: its width, the panel less its inset over --seen, the share in view; --k: its type size over its
@@ -117,8 +144,7 @@ html.js [data-nojs] { display: none !important; }
 .svc__product.at-rise { --ax: 12cqw; --ay: 48px; }   /* rising out of the panel's foot, cut by its far edge */
 .svc__product[data-type="landing"] { --seen: .62; --k: .0273; --wmax: 440px; }   /* reaches .53 */
 .svc__product[data-type="website"] { --seen: .7; --k: .0273; --wmax: 440px; }    /* reaches .6 with the banner text at 60% */
-.svc__product[data-type="website"] .pd-banner > :is(.pd-h, .pd-sub) { max-width: 60%; }
-.svc__product[data-type="deck"] { --seen: .65; --k: .031; --wmax: 420px; }       /* reaches .56 */
+.svc__product[data-type="deck"] { --seen: 1; --k: .034; --wmax: 420px; }         /* whole: its photograph is on the far side */
 .svc__product[data-type="app"] { --seen: .48; --k: .027; --wmax: 500px; }        /* reaches .40 */
 .svc__product[data-type="automation"] { --seen: .82; --k: .0433; --wmax: 300px; }  /* reaches .71 */
 .svc__product[data-type="social"] { --seen: .87; --k: .0508; --wmax: 236px; }    /* reaches .76 */
@@ -160,7 +186,6 @@ html.js [data-nojs] { display: none !important; }
     --W: min(calc(100cqw - 2 * var(--ax)), calc((100cqh - var(--ay) - var(--fade-h)) / var(--span)), 236px); }
   /* the website whole across the strip: cut at its side, its dark banner smudged into the fade */
   #services .svc__product[data-type="website"] { --seen: 1; }
-  #services .svc__product[data-type="website"] .pd-banner > :is(.pd-h, .pd-sub) { max-width: none; }
   #services .svc__product[data-type="chat"] { --W: min(calc(100cqw - 2 * var(--ax)), 280px); }
 }
 /* 640-1279: the card lies down, its words beside its product, the words a step smaller, so four cards
@@ -239,8 +264,11 @@ html.js [data-nojs] { display: none !important; }
 .pv-phone-col { display: grid; place-items: center; border-radius: var(--r-lg); background: var(--ground-bg); overflow: hidden; min-height: 0; }
 .pv-phone { width: min(300px, 86%); padding: 10px; border-radius: 40px; background: #111; box-shadow: 0 30px 60px -30px rgb(0 0 0 / .45); }
 .pv-phone > .pd { --pd-fs: 12px; border-radius: 30px; overflow: hidden; }
-.pv-phone .pd-bar, .pv-phone .pd-art { display: none; }
+.pv-phone .pd-bar { display: none; }
 .pv-phone .pd-hero, .pv-phone .pd-items { grid-template-columns: minmax(0, 1fr); }
+/* on the phone the site's photograph runs across the top of its banner, the words under it */
+.pv-phone .pd-banner:has(.pd-photo) { grid-template-columns: minmax(0, 1fr); }
+.pv-phone .pd-banner > .pd-art:has(.pd-photo) { order: -1; min-height: 0; aspect-ratio: 4 / 3; }
 .pv-bottom { gap: var(--s-4); }
 .pv-result { display: grid; grid-template-columns: minmax(0, 1fr); place-items: center; padding: clamp(20px, 3vw, 48px); border-radius: var(--r-lg); background: var(--ground-bg); container-type: size; }
 /* the desktop is as wide as the screen's height lets its picture stand (the art is square, so width sets height) */
@@ -251,6 +279,9 @@ html.js [data-nojs] { display: none !important; }
    stand (heights from their widths: 1.25, 1.46 and .67), the flow on a wide panel (upright below 1024px). --W is the picture's
    width and its type scales with it, by the same factors as the service cards. */
 .pv-desk[data-frame] { width: var(--W, min(100%, 150cqh)); }
+/* a site with a photograph is no taller than wide enough to read: it takes the whole box, its type with it */
+.pv-desk[data-frame="laptop-phone"]:has(.pd-photo) { --W: 100%; }
+.pv-desk[data-frame="laptop-phone"]:has(.pd-photo) > .pd { --pd-fs: clamp(10px, min(1.15cqi, 2.3cqh), 16px); }
 .pv-desk[data-frame="laptop"] { --W: min(100cqw, 177cqh); }
 .pv-desk[data-frame="laptop"] > .pd { --pd-fs: clamp(10px, calc(var(--W) * .017), 18px); min-height: calc(var(--W) * .5625); }
 .pv-desk[data-frame="poster"] { --W: min(100cqw, 80cqh, 560px); }
@@ -265,7 +296,7 @@ html.js [data-nojs] { display: none !important; }
    shape. Each part keeps its lines and ends in an ellipsis, so nothing runs out of the picture or under its
    edge. Live results only ([data-frame]): the built pictures carry short copy and keep their own line breaks. */
 :is(.pv-desk, .pv-phone)[data-frame] .pd [data-slot] { min-width: 0; overflow-wrap: break-word; }
-:is(.pv-desk, .pv-phone)[data-frame] .pd :is(.pd-page, .pd-banner, .pd-hero__text, .pd-main, .pd-flow, .pd-square, .pd-slide) { grid-template-columns: minmax(0, 1fr); }   /* a one-line part never widens its column */
+:is(.pv-desk, .pv-phone)[data-frame] .pd :is(.pd-page, .pd-banner:not(:has(.pd-photo)), .pd-banner__text, .pd-hero__text, .pd-main, .pd-flow, .pd-square, .pd-slide) { grid-template-columns: minmax(0, 1fr); }   /* a one-line part never widens its column */
 :is(.pv-desk, .pv-phone)[data-frame] .pd :is(.pd-h, .pd-sub, :is(.pd-items, .pd-tiles, .pd-stats, .pd-nodes) li > span[data-slot],
   :is(.pd-thumbs, .pd-strip) li > b):not(:empty) { display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 2; overflow: hidden; }
 :is(.pv-desk, .pv-phone)[data-frame] :is(.pd--site, .pd--social) :is(.pd-h, .pd-sub):not(:empty) { -webkit-line-clamp: 3; }
@@ -405,3 +436,238 @@ footer.closing[data-screen="free"] { height: auto; min-height: 0; }
 .legal__body p + p { margin-top: var(--s-3); }
 .legal__body ul { margin: var(--s-3) 0 0; padding-inline-start: 1.2em; list-style: disc; }
 .legal__body li::marker { color: var(--muted); }
+
+/* a narrow site stacks its banner: the photograph across the top, the words under it */
+@media (max-width: 639px) {
+  .pv-desk .pd-banner:has(.pd-photo) { grid-template-columns: minmax(0, 1fr); }
+  .pv-desk .pd-banner > .pd-art:has(.pd-photo) { order: -1; min-height: 0; aspect-ratio: 16 / 9; }
+}
+
+/* a small laptop (1024-1179) in English or Spanish: six menu words, three language links and the button
+   do not fit (Spanish was 145px short at 1024, the words ran into the languages). The languages leave the
+   bar there and stay in the footer; the bar's gaps close a step. Hebrew's words are short and keep both. */
+@media (min-width: 1024px) and (max-width: 1179px) {
+  html:not([lang="he"]) .nav__actions > .lang { display: none; }
+  html:not([lang="he"]) .nav__bar { gap: var(--s-4); }
+}
+
+/* ---------- the service cards come alive: each sample loops what it does, one cycle in --m-cycle
+   (2.5-4 s, motion.css). motion.js pauses a loop off screen, restarts it when the pointer enters the
+   card and gives its panel the pause button; on a phone and under reduced motion it holds the frame at
+   --m-still, which is the sample as drawn. Every animation runs the whole cycle (no delays), so that
+   held frame is the same moment for every part. */
+#services .svc__product[data-m-loop] { --m-cycle: 3.6s; --m-still: 0; --svc-ease: cubic-bezier(.65, 0, .35, 1); padding-bottom: 0; }
+[dir="rtl"] #services .panel > .loop-pause { right: auto; left: 12px; }
+
+/* the landing page scrolls to its rooms and back, its photograph moving slower than the page */
+#services .svc__product[data-type="landing"] { --m-cycle: 4s; }
+#services .svc__product[data-type="landing"] .pd-bar { position: relative; z-index: 3; }
+#services .svc__product[data-type="landing"] .pd-page { animation: svc-scroll var(--m-cycle) var(--svc-ease) infinite; }
+#services .svc__product[data-type="landing"] .pd-photo { animation: svc-parallax var(--m-cycle) var(--svc-ease) infinite; }
+@keyframes svc-scroll { 0%, 20% { transform: none; } 48%, 72% { transform: translateY(-5.5em); } 96%, 100% { transform: none; } }
+@keyframes svc-parallax { 0%, 20% { transform: none; } 48%, 72% { transform: translateY(1.5em) scale(1.16); } 96%, 100% { transform: none; } }
+
+/* the website's photograph drifts and its sections are visited one after another */
+#services .svc__product[data-type="website"] .pd-photo { animation: svc-drift var(--m-cycle) var(--svc-ease) infinite; }
+@keyframes svc-drift { 0%, 100% { transform: none; } 50% { transform: scale(1.1) translateX(-4%); } }
+#services .svc__product[data-type="website"] .pd-tiles li { animation: var(--m-cycle) var(--svc-ease) infinite; }
+#services .svc__product[data-type="website"] .pd-tiles li:nth-child(1) { animation-name: svc-mark1; }
+#services .svc__product[data-type="website"] .pd-tiles li:nth-child(2) { animation-name: svc-mark2; }
+#services .svc__product[data-type="website"] .pd-tiles li:nth-child(3) { animation-name: svc-mark3; }
+@keyframes svc-mark1 { 0%, 4%, 34%, 100% { box-shadow: inset 0 0 0 transparent; } 8%, 30% { box-shadow: inset 0 .16em 0 var(--pd-accent); } }
+@keyframes svc-mark2 { 0%, 37%, 67%, 100% { box-shadow: inset 0 0 0 transparent; } 41%, 63% { box-shadow: inset 0 .16em 0 var(--pd-accent); } }
+@keyframes svc-mark3 { 0%, 70%, 100% { box-shadow: inset 0 0 0 transparent; } 74%, 96% { box-shadow: inset 0 .16em 0 var(--pd-accent); } }
+
+/* the printed flyer catches the light and its photograph breathes */
+#services .svc__product[data-type="flyer"] .pd-sheet { position: relative; }
+#services .svc__product[data-type="flyer"] .pd-sheet::after { content: ""; position: absolute; inset: 0; z-index: 2; pointer-events: none;
+  background: linear-gradient(105deg, transparent 38%, rgb(255 255 255 / .5) 50%, transparent 62%); transform: translateX(-110%);
+  animation: svc-sheen var(--m-cycle) var(--svc-ease) infinite; }
+[dir="rtl"] #services .svc__product[data-type="flyer"] .pd-sheet::after { background: linear-gradient(-105deg, transparent 38%, rgb(255 255 255 / .5) 50%, transparent 62%); animation-name: svc-sheen-rtl; }
+#services .svc__product[data-type="flyer"] .pd-photo { animation: svc-breathe var(--m-cycle) var(--svc-ease) infinite; }
+@keyframes svc-sheen { 0%, 42% { transform: translateX(-110%); } 78%, 100% { transform: translateX(110%); } }
+@keyframes svc-sheen-rtl { 0%, 42% { transform: translateX(110%); } 78%, 100% { transform: translateX(-110%); } }
+@keyframes svc-breathe { 0%, 100% { transform: none; } 50% { transform: scale(1.07); } }
+
+/* the post is liked: a heart pops over it, as a double tap does */
+#services .svc__product[data-type="social"] { --m-cycle: 3.4s; }
+#services .svc__product[data-type="social"] .pd-square::after { content: ""; position: absolute; z-index: 3; left: 50%; top: 40%; width: 4.6em; height: 4.6em;
+  margin: -2.3em 0 0 -2.3em; pointer-events: none; background: #fff; filter: drop-shadow(0 .25em .7em rgb(0 0 0 / .35));
+  -webkit-mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M12 21s-7.5-4.6-10-9.3C.4 8.3 2.4 4 6.4 4c2.2 0 3.7 1.2 4.6 2.6l1 1.5 1-1.5C13.9 5.2 15.4 4 17.6 4c4 0 6 4.3 4.4 7.7C19.5 16.4 12 21 12 21z'/%3E%3C/svg%3E") center / contain no-repeat;
+  mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M12 21s-7.5-4.6-10-9.3C.4 8.3 2.4 4 6.4 4c2.2 0 3.7 1.2 4.6 2.6l1 1.5 1-1.5C13.9 5.2 15.4 4 17.6 4c4 0 6 4.3 4.4 7.7C19.5 16.4 12 21 12 21z'/%3E%3C/svg%3E") center / contain no-repeat;
+  opacity: 0; transform: scale(0); animation: svc-heart var(--m-cycle) linear infinite; }
+#services .svc__product[data-type="social"] .pd-photo { animation: svc-tap var(--m-cycle) var(--svc-ease) infinite; }
+@keyframes svc-heart { 0%, 20% { opacity: 0; transform: scale(0); } 27% { opacity: 1; transform: scale(1.25); } 33% { transform: scale(.92); }
+  39% { transform: scale(1.06); } 45%, 60% { opacity: 1; transform: scale(1); } 72%, 100% { opacity: 0; transform: scale(1.12); } }
+@keyframes svc-tap { 0%, 20% { transform: none; } 27%, 64% { transform: scale(1.035); } 90%, 100% { transform: none; } }
+
+/* the deck is presented: a timer runs under each slide and the next one in the strip lights */
+#services .svc__product[data-type="deck"] .pd-slide { overflow: hidden; }
+#services .svc__product[data-type="deck"] .pd-slide::after { content: ""; position: absolute; z-index: 3; inset-inline: 0; bottom: 0; height: .22em;
+  background: var(--pd-accent); transform-origin: left; transform: scaleX(0); animation: svc-timer var(--m-cycle) linear infinite; }
+[dir="rtl"] #services .svc__product[data-type="deck"] .pd-slide::after { transform-origin: right; }
+#services .svc__product[data-type="deck"] .pd-strip li { animation: var(--m-cycle) var(--svc-ease) infinite; }
+#services .svc__product[data-type="deck"] .pd-strip li:nth-child(1) { animation-name: svc-slide1; }
+#services .svc__product[data-type="deck"] .pd-strip li:nth-child(2) { animation-name: svc-slide2; }
+#services .svc__product[data-type="deck"] .pd-strip li:nth-child(3) { animation-name: svc-slide3; }
+@keyframes svc-timer { 0% { transform: scaleX(0); } 33.2% { transform: scaleX(1); } 33.3% { transform: scaleX(0); } 66.5% { transform: scaleX(1); }
+  66.6% { transform: scaleX(0); } 99.9% { transform: scaleX(1); } 100% { transform: scaleX(0); } }
+@keyframes svc-slide1 { 0%, 30%, 100% { box-shadow: 0 0 0 .16em var(--pd-accent); } 34%, 96% { box-shadow: 0 0 0 0 transparent; } }
+@keyframes svc-slide2 { 0%, 31%, 70%, 100% { box-shadow: 0 0 0 0 transparent; } 35%, 63% { box-shadow: 0 0 0 .16em var(--pd-accent); } }
+@keyframes svc-slide3 { 0%, 64%, 100% { box-shadow: 0 0 0 0 transparent; } 68%, 96% { box-shadow: 0 0 0 .16em var(--pd-accent); } }
+
+/* the app is in use: the selection moves down its menu and across its figures together */
+#services .svc__product[data-type="app"] .pd-side__item { display: grid; place-items: center; width: 2em; height: 2em; border-radius: .55em; animation: var(--m-cycle) var(--svc-ease) infinite; }
+#services .svc__product[data-type="app"] .pd-stats li { animation: var(--m-cycle) var(--svc-ease) infinite; }
+#services .svc__product[data-type="app"] :is(.pd-side__item:nth-child(1 of .pd-side__item), .pd-stats li:nth-child(1)) { animation-name: svc-pick1; }
+#services .svc__product[data-type="app"] :is(.pd-side__item:nth-child(2 of .pd-side__item), .pd-stats li:nth-child(2)) { animation-name: svc-pick2; }
+#services .svc__product[data-type="app"] :is(.pd-side__item:nth-child(3 of .pd-side__item), .pd-stats li:nth-child(3)) { animation-name: svc-pick3; }
+@keyframes svc-pick1 { 0%, 28%, 100% { color: var(--pd-accent); background-color: var(--pd-tint); border-color: color-mix(in oklab, var(--pd-accent) 55%, transparent); }
+  34%, 94% { color: var(--pd-muted); background-color: var(--pd-surface); border-color: var(--pd-line); } }
+@keyframes svc-pick2 { 0%, 28%, 66%, 100% { color: var(--pd-muted); background-color: var(--pd-surface); border-color: var(--pd-line); }
+  34%, 60% { color: var(--pd-accent); background-color: var(--pd-tint); border-color: color-mix(in oklab, var(--pd-accent) 55%, transparent); } }
+@keyframes svc-pick3 { 0%, 60%, 100% { color: var(--pd-muted); background-color: var(--pd-surface); border-color: var(--pd-line); }
+  66%, 94% { color: var(--pd-accent); background-color: var(--pd-tint); border-color: color-mix(in oklab, var(--pd-accent) 55%, transparent); } }
+/* the figure itself keeps its ink; only its label takes the accent with the frame */
+#services .svc__product[data-type="app"] .pd-stats li b { color: var(--pd-ink); }
+
+/* the automation runs: a pulse travels down the line and each step lights as it arrives */
+#services .svc__product[data-type="automation"] { --m-still: .8; }
+#services .svc__product[data-type="automation"] .pd-nodes li:not(:last-child)::before { content: ""; position: absolute; z-index: 2; inset-block-start: 100%;
+  inset-inline-start: calc(.8em + 1.1em - .35em); width: .7em; height: .7em; margin-top: -.35em; border-radius: 50%; background: var(--pd-accent);
+  box-shadow: 0 0 0 .3em color-mix(in oklab, var(--pd-accent) 24%, transparent); opacity: 0; animation: var(--m-cycle) var(--svc-ease) infinite; }
+#services .svc__product[data-type="automation"] .pd-nodes li:nth-child(1)::before { animation-name: svc-pulse1; }
+#services .svc__product[data-type="automation"] .pd-nodes li:nth-child(2)::before { animation-name: svc-pulse2; }
+@keyframes svc-pulse1 { 0%, 9% { opacity: 0; transform: none; } 12% { opacity: 1; transform: none; } 28% { opacity: 1; transform: translateY(1.2em); } 31%, 100% { opacity: 0; transform: translateY(1.2em); } }
+@keyframes svc-pulse2 { 0%, 39% { opacity: 0; transform: none; } 42% { opacity: 1; transform: none; } 58% { opacity: 1; transform: translateY(1.2em); } 61%, 100% { opacity: 0; transform: translateY(1.2em); } }
+#services .svc__product[data-type="automation"] .pd-node__icon { animation: var(--m-cycle) var(--svc-ease) infinite; }
+#services .svc__product[data-type="automation"] .pd-nodes li:nth-child(1) .pd-node__icon { animation-name: svc-step1; }
+#services .svc__product[data-type="automation"] .pd-nodes li:nth-child(2) .pd-node__icon { animation-name: svc-step2; }
+#services .svc__product[data-type="automation"] .pd-nodes li:nth-child(3) .pd-node__icon { animation-name: svc-step3; }
+@keyframes svc-step1 { 0%, 2%, 94%, 100% { background-color: var(--pd-tint); color: var(--pd-accent); } 8%, 88% { background-color: var(--pd-accent); color: var(--pd-accent-ink); } }
+@keyframes svc-step2 { 0%, 28%, 94%, 100% { background-color: var(--pd-tint); color: var(--pd-accent); } 34%, 88% { background-color: var(--pd-accent); color: var(--pd-accent-ink); } }
+@keyframes svc-step3 { 0%, 58%, 94%, 100% { background-color: var(--pd-tint); color: var(--pd-accent); } 64%, 88% { background-color: var(--pd-accent); color: var(--pd-accent-ink); } }
+
+/* the chat happens: each message arrives in turn, from its own side */
+#services .svc__product[data-type="chat"] { --m-cycle: 4s; --m-still: .8; }
+#services .svc__product[data-type="chat"] .pd-msgs li { transform-origin: bottom left; animation: var(--m-cycle) var(--svc-ease) infinite; }
+#services .svc__product[data-type="chat"] .pd-msgs li:nth-child(even) { transform-origin: bottom right; }
+[dir="rtl"] #services .svc__product[data-type="chat"] .pd-msgs li { transform-origin: bottom right; }
+[dir="rtl"] #services .svc__product[data-type="chat"] .pd-msgs li:nth-child(even) { transform-origin: bottom left; }
+#services .svc__product[data-type="chat"] .pd-msgs li:nth-child(1) { animation-name: svc-msg1; }
+#services .svc__product[data-type="chat"] .pd-msgs li:nth-child(2) { animation-name: svc-msg2; }
+#services .svc__product[data-type="chat"] .pd-msgs li:nth-child(3) { animation-name: svc-msg3; }
+#services .svc__product[data-type="chat"] .pd-msgs li:nth-child(4) { animation-name: svc-msg4; }
+@keyframes svc-msg1 { 0%, 3% { opacity: 0; transform: translateY(.5em) scale(.9); } 10%, 86% { opacity: 1; transform: none; } 94%, 100% { opacity: 0; transform: none; } }
+@keyframes svc-msg2 { 0%, 19% { opacity: 0; transform: translateY(.5em) scale(.9); } 26%, 86% { opacity: 1; transform: none; } 94%, 100% { opacity: 0; transform: none; } }
+@keyframes svc-msg3 { 0%, 37% { opacity: 0; transform: translateY(.5em) scale(.9); } 44%, 86% { opacity: 1; transform: none; } 94%, 100% { opacity: 0; transform: none; } }
+@keyframes svc-msg4 { 0%, 53% { opacity: 0; transform: translateY(.5em) scale(.9); } 60%, 86% { opacity: 1; transform: none; } 94%, 100% { opacity: 0; transform: none; } }
+
+/* ---------- #services as a showreel (app.js reel(), from 1024px with motion and a script): the section
+   pins while the visitor scrolls a screen and a half per service, and one large product at a time builds
+   on a dark stage, its light taking the product's own accent, the list of services and the one in view
+   beside it. It is the cards' own markup laid out again (the groups, grids and cards display: contents),
+   so a phone, a tablet, reduced motion and no script keep the eight cards. */
+@property --glow { syntax: '<color>'; inherits: true; initial-value: #1f3cff; }
+main > #services.is-reel {
+  --seg: 62vh;
+  --ink: #f3f3f1; --muted: #a3a39d; --line: rgb(255 255 255 / .13); --bg: #0b0b0c; --card: #141416; --accent: #9aabff;
+  height: calc(100vh + (var(--n, 8) - 1) * var(--seg)); padding: 0; color: var(--ink);
+  background: #0b0b0c radial-gradient(rgb(255 255 255 / .07) 1px, transparent 1.3px) 0 0 / 28px 28px;
+  transition: --glow 1.1s ease;
+}
+main > #services.is-reel > .wrap {
+  position: sticky; top: 0; height: 100vh; height: 100svh;
+  display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); column-gap: clamp(40px, 5vw, 96px);
+  grid-template-rows: auto auto minmax(0, 1fr); grid-template-areas: "head stage" "nav stage" "text stage";
+  align-content: stretch; row-gap: clamp(20px, 3.4vh, 36px); padding-block: calc(var(--nav, 72px) + clamp(24px, 5vh, 56px)) clamp(24px, 5vh, 56px);
+}
+/* the stage's light, in the accent of the product on it */
+main > #services.is-reel > .wrap::before { content: ""; grid-area: stage; z-index: 0; margin: -10% -8%; pointer-events: none; border-radius: 50%;
+  background: radial-gradient(closest-side, color-mix(in oklab, var(--glow) 52%, transparent), color-mix(in oklab, var(--glow) 18%, transparent) 48%, transparent 100%); filter: blur(64px); opacity: .85; }
+#services.is-reel :is(.group, .svc-grid, .svc) { display: contents; }
+#services.is-reel .svc-phone-cta { display: none; }
+#services.is-reel .section-head { grid-area: head; margin: 0; max-width: 520px; }
+#services.is-reel .section-head .t-lead { color: var(--muted); }
+/* the service in view: its name large, what it includes, the price, the time and the order link */
+#services.is-reel .svc__text { grid-area: text; z-index: 1; align-self: start; max-width: 480px; visibility: hidden; }
+#services.is-reel .svc__text.is-shown { visibility: visible; }
+#services.is-reel .svc__text h3 { font-family: var(--font-display); font-size: clamp(40px, 3.7vw, 62px); line-height: 1; letter-spacing: -.02em; margin: 0 0 18px; }
+#services.is-reel .svc__text > p:not([class]) { font-size: clamp(16px, 1.25vw, 19px); line-height: 1.5; color: var(--muted); }
+#services.is-reel .svc__meta { justify-content: flex-start; gap: 6px 22px; margin-top: 22px; }
+#services.is-reel .svc__price { font-size: 22px; color: var(--ink); }
+#services.is-reel .svc__days { font-size: 16px; color: var(--muted); }
+#services.is-reel .svc__order { margin-top: 18px; font-size: 17px; }
+#services.is-reel .svc__order .link { color: var(--ink); }
+/* the list: every service by number, the one in view lit, a line along the top filling as the reel runs */
+.reel-nav { grid-area: nav; position: relative; z-index: 1; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0 20px; margin: 0; padding: 14px 0 0; list-style: none; max-width: 520px; }
+.reel-nav::before, .reel-nav::after { content: ""; position: absolute; inset-inline: 0; top: 0; height: 2px; border-radius: 2px; background: var(--line); }
+.reel-nav::after { background: var(--ink); transform: scaleX(var(--p, 0)); transform-origin: left; }
+[dir="rtl"] .reel-nav::after { transform-origin: right; }
+.reel-nav button { display: flex; align-items: baseline; gap: 10px; width: 100%; min-height: 34px; padding: 5px 0; border: 0; background: none; cursor: pointer;
+  color: color-mix(in oklab, var(--ink) 46%, transparent); font: inherit; font-size: 16px; line-height: 1.3; text-align: start; transition: color .3s ease; }
+.reel-nav button:hover, .reel-nav button[aria-current="true"] { color: var(--ink); }
+.reel-nav button:focus-visible { outline: 2px solid var(--ink); outline-offset: 2px; border-radius: 4px; }
+.reel-nav__no { font-size: 11px; letter-spacing: .12em; font-variant-numeric: tabular-nums; }
+/* the stage: each card's panel on the same place, open and large, its product centred in it */
+#services.is-reel .svc > .panel { grid-area: stage; z-index: 1; margin: 0; min-height: 0; height: auto; border-radius: 0; background: none; overflow: visible; visibility: hidden; }
+#services.is-reel .svc > .panel.is-shown { visibility: visible; }
+#services.is-reel .svc > .panel::before, #services.is-reel .svc > .panel::after { content: none; }
+#services.is-reel .svc > .panel:not(.is-shown) * { animation-play-state: paused !important; }
+#services.is-reel .svc > .panel > .stage { -webkit-mask: none; mask: none; container-type: size; }
+#services.is-reel .svc__product { left: 50%; top: 50%; right: auto; translate: -50% -50%; max-width: none; padding: 0; --W: min(var(--rw), 100cqw); }
+#services.is-reel .svc__product > .pd { box-shadow: 0 60px 120px -40px rgb(0 0 0 / .85), 0 20px 40px -20px rgb(0 0 0 / .5); }
+#services.is-reel .svc__product:is([data-type="landing"], [data-type="website"]) { --rw: min(780px, 112cqh); }
+#services.is-reel .svc__product[data-type="app"] { --rw: min(780px, 124cqh); }
+#services.is-reel .svc__product[data-type="deck"] { --rw: min(780px, 116cqh); }
+#services.is-reel .svc__product[data-type="flyer"] { --rw: min(480px, 74cqh); }
+#services.is-reel .svc__product[data-type="social"] { --rw: min(440px, 58cqh); }
+#services.is-reel .svc__product[data-type="automation"] { --rw: min(500px, 96cqh); }
+#services.is-reel .svc__product[data-type="chat"] { --rw: min(440px, 96cqh); }
+/* while a product builds its own loop waits, so the two never move the same part */
+#services .svc__product.is-building *, #services .svc__product.is-building *::before, #services .svc__product.is-building *::after { animation: none !important; }
+
+/* ---------- the header: dark glass over every section, so the dark hero runs up under it */
+.nav { --ink: #f3f3f1; --muted: #a8a8a2; --line: rgb(255 255 255 / .1); --bg: #0b0b0c; --surface: #151517; --card: #151517; background: transparent; }
+/* the glass is a layer of its own: a backdrop-filter on the header itself would make it the box its
+   full-screen phone menu (position: fixed) is placed in, and cut the menu to the header's height */
+.nav::before { content: ""; position: absolute; inset: 0; z-index: -1; pointer-events: none;
+  background: rgb(11 11 12 / .9); -webkit-backdrop-filter: blur(16px) saturate(140%); backdrop-filter: blur(16px) saturate(140%); }
+
+/* ---------- the hero on a dark stage: a light follows the pointer (app.js sets --mx, --my), the request
+   bar's edge runs with light while the AI writes, and the product stands in its own accent's glow, the
+   one before it pushed back behind it */
+@property --ang { syntax: '<angle>'; inherits: false; initial-value: 0deg; }
+@property --hglow { syntax: '<color>'; inherits: true; initial-value: #c8743a; }
+.hero.hero--split { --ink: #f3f3f1; --muted: #a8a8a2; --line: rgb(255 255 255 / .14); --bg: #0b0b0c; --surface: #151517; --card: #151517;
+  position: relative; isolation: isolate; color: var(--ink);
+  background: #0b0b0c radial-gradient(rgb(255 255 255 / .06) 1px, transparent 1.3px) 0 0 / 28px 28px; transition: --hglow 1.2s ease; }
+.hero.hero--split::before { content: ""; position: absolute; inset: 0; z-index: -1; pointer-events: none;
+  background: radial-gradient(640px circle at var(--mx, 72%) var(--my, 30%), rgb(31 60 255 / .26), transparent 62%),
+              radial-gradient(1000px circle at 100% 0%, rgb(31 60 255 / .1), transparent 60%); }
+.hero.hero--split .hero__media.hero__media--ui { background: rgb(255 255 255 / .025); border: 1px solid rgb(255 255 255 / .08); border-radius: 28px; overflow: visible; }
+.hero.hero--split .hero__media.hero__media--ui::before { content: ""; position: absolute; inset: 14% 10% 4%; z-index: 0; pointer-events: none; border-radius: 50%;
+  background: radial-gradient(closest-side, color-mix(in oklab, var(--hglow) 55%, transparent), color-mix(in oklab, var(--hglow) 16%, transparent) 50%, transparent);
+  filter: blur(56px); opacity: .9; }
+.hero.hero--split .hero__media--ui > * { position: relative; z-index: 1; }
+.hero.hero--split .hero__media--ui > .hero-pause { position: absolute; z-index: 3; background: rgb(20 20 22 / .8); color: var(--ink); border-color: var(--line); }
+.hero.hero--split .hero-ask { position: relative; background: rgb(255 255 255 / .06); border-color: rgb(255 255 255 / .12); color: var(--ink);
+  box-shadow: 0 10px 40px -12px rgb(0 0 0 / .6); }
+.hero.hero--split .hero-ask::before { content: ""; position: absolute; inset: -1px; border-radius: inherit; padding: 1.5px; pointer-events: none;
+  background: conic-gradient(from var(--ang), transparent 0 55%, #5b73ff 72%, #fff 80%, #1f3cff 88%, transparent 100%);
+  -webkit-mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0); -webkit-mask-composite: xor; mask-composite: exclude;
+  opacity: 0; transition: opacity .5s ease; }
+.hero.hero--split .hero-ask:is(.is-typing, .is-thinking)::before { opacity: 1; animation: ask-spin 1.8s linear infinite; }
+.hero.hero--split .hero-ask:is(.is-typing, .is-thinking) { box-shadow: 0 0 0 1px rgb(91 115 255 / .25), 0 10px 50px -10px rgb(31 60 255 / .55); }
+@keyframes ask-spin { to { --ang: 360deg; } }
+/* the stack: the product on show and, behind it, the one before, smaller, dimmer and soft */
+.hero-product { perspective: 1600px; }
+.hero-product > * { grid-area: 1 / 1; }
+.hero-product > .pd-ghost { pointer-events: none; }
+.hero.hero--split .hero-product > :is(.pd--site, .pd--app, .pd--flow, .pd--social), .hero.hero--split .hero-product > .pd--flyer .pd-sheet { box-shadow: 0 50px 100px -40px rgb(0 0 0 / .9), 0 18px 36px -18px rgb(0 0 0 / .55); }
+@media (prefers-reduced-motion: reduce) { .hero.hero--split .hero-ask::before { animation: none; } }
+
+/* a card's light where the pointer is (app.js polish()) */
+@media (hover: hover) and (pointer: fine) {
+  main .card.has-spot { background-image: radial-gradient(460px circle at var(--cx, 50%) var(--cy, 50%), color-mix(in oklab, var(--accent) 10%, transparent), transparent 62%); }
+}

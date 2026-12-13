@@ -34,7 +34,7 @@
     "sub": "Cuéntenos en pocas palabras qué necesita su negocio y reciba el trabajo terminado: una web, un flyer, una presentación o una app. La IA hace el borrador; nosotros revisamos cada detalle antes de entregar.",
     "cta_secondary": "Probar la vista previa",
     "window_label": "Vista previa",
-    "sr_cycle": "Cinco ejemplos de trabajos hechos a partir de un pedido corto: un flyer para una panadería, una landing page para un curso de fotografía, una diapositiva de una presentación trimestral, una pantalla de una app de catering y el diagrama de una automatización de consultas."
+    "sr_cycle": "Cinco ejemplos de trabajos hechos a partir de una solicitud corta: un flyer para una panadería, una landing page para una cafetería, una publicación de Instagram para una floristería, una pantalla de una app de catering y un diagrama de una automatización para consultas nuevas."
   },
   "how": {
     "h2": "De una frase a una landing page",
@@ -446,7 +446,8 @@
     "email": "Escribir un correo",
     "accessibility": "Declaración de accesibilidad",
     "privacy": "Declaración de privacidad",
-    "rights": "© {year} {brand}"
+    "rights": "© {year} {brand}",
+    "credits": "Créditos de las fotos"
   },
   "types": {
     "landing": "Landing page",
@@ -482,54 +483,46 @@
       ]
     },
     "h_landing": {
-      "brief": "Landing page para un curso de fotografía con el celular, cuatro sesiones",
-      "business": "Curso de fotografía con celular",
-      "headline": "Fotografía con el celular en cuatro sesiones",
-      "sub": "Los martes en la noche, hasta 10 personas por grupo.",
-      "cta": "Reservar un cupo",
-      "badge": "Empieza en enero",
+      "brief": "Landing page para una cafetería de barrio que tuesta su café",
+      "business": "Tostadores de la esquina",
+      "headline": "Café tostado aquí cada lunes",
+      "sub": "Espresso, filtrado y café en grano para llevar. Abierto a diario desde las 7:00.",
+      "cta": "Ver la carta",
+      "badge": "Grano fresco cada semana",
       "items": [
         {
-          "title": "Luz",
-          "text": "Dónde pararse y cuándo disparar"
+          "title": "Espresso",
+          "text": "De origen único, tostado aquí"
         },
         {
-          "title": "Composición",
-          "text": "Qué entra en la foto"
+          "title": "Café en grano",
+          "text": "En bolsas de 250 g"
         },
         {
-          "title": "Edición",
-          "text": "En el celular, sin otros programas"
+          "title": "Desayunos",
+          "text": "Hasta el mediodía"
         }
       ]
     },
-    "h_deck": {
-      "brief": "Presentación para la reunión trimestral de una empresa de mudanzas",
-      "business": "Empresa de mudanzas",
-      "headline": "Resumen del tercer trimestre",
-      "sub": "Envíos, tiempos de entrega y metas para el próximo trimestre",
-      "cta": "Diapositiva 1 de 8",
-      "badge": "T3",
+    "h_social": {
+      "brief": "Publicación de Instagram para una floristería, ramos de primavera",
+      "business": "La pequeña floristería",
+      "headline": "Llegaron los ramos de primavera",
+      "sub": "Flores de temporada, envueltas por encargo. Entrega en la ciudad el mismo día.",
+      "cta": "Pedir un ramo",
+      "badge": "Nuevo esta semana",
       "items": [
         {
-          "title": "Envíos del trimestre",
-          "text": "Por región"
+          "title": "Ramos de primavera",
+          "text": "Flores de temporada"
         },
         {
-          "title": "Tiempos de entrega",
-          "text": "Promedio y pico"
+          "title": "Entregas",
+          "text": "El mismo día en la ciudad"
         },
         {
-          "title": "Clientes nuevos",
-          "text": "De dónde llegaron"
-        },
-        {
-          "title": "Metas del próximo trimestre",
-          "text": "Tres metas"
-        },
-        {
-          "title": "Preguntas",
-          "text": "Resumen"
+          "title": "Taller del viernes",
+          "text": "Arme su propio ramo"
         }
       ]
     },
@@ -612,24 +605,24 @@
       ]
     },
     "svc_landing": {
-      "brief": "Landing page para una clínica dental",
-      "business": "Clínica dental",
-      "headline": "Chequeo y limpieza en una sola cita",
-      "sub": "Citas en la noche y los sábados en la mañana.",
-      "cta": "Reservar una cita",
-      "badge": "Citas esta semana",
+      "brief": "Landing page para una casa de huéspedes junto al mar",
+      "business": "Casa del acantilado",
+      "headline": "Cuatro habitaciones sobre la bahía",
+      "sub": "Desayuno en la terraza y un camino que baja a la playa.",
+      "cta": "Ver fechas",
+      "badge": "Abierto desde abril",
       "items": [
         {
-          "title": "Citas",
-          "text": "También de noche"
+          "title": "Habitaciones",
+          "text": "Cuatro, todas con vista al mar"
         },
         {
-          "title": "Radiografía",
-          "text": "En la misma cita"
+          "title": "Desayuno",
+          "text": "Hasta las 11"
         },
         {
-          "title": "Estacionamiento",
-          "text": "Junto a la clínica"
+          "title": "Playa",
+          "text": "A diez minutos a pie"
         }
       ]
     },
@@ -656,38 +649,38 @@
       ]
     },
     "svc_flyer": {
-      "brief": "Flyer para un taller de cerámica para parejas",
-      "business": "Taller de cerámica",
-      "headline": "Taller de cerámica para parejas",
-      "sub": "Tres horas en el torno, con todos los materiales incluidos.",
-      "cta": "Inscribirse por WhatsApp",
-      "badge": "Sábado 10:00",
+      "brief": "Flyer para una cata de vinos",
+      "business": "Bodega de la colina",
+      "headline": "Cata de vendimia en la bodega",
+      "sub": "Seis vinos de la cosecha de este año, con quesos y pan del pueblo.",
+      "cta": "Reservar por WhatsApp",
+      "badge": "Jueves 19:00",
       "items": [
         {
-          "title": "3 horas",
-          "text": "En el torno"
+          "title": "6 vinos",
+          "text": "De la nueva cosecha"
         },
         {
-          "title": "Parejas",
-          "text": "Hasta 6 parejas"
+          "title": "2 horas",
+          "text": "En la sala de barricas"
         },
         {
-          "title": "Horneado",
-          "text": "Piezas listas la semana siguiente"
+          "title": "24 plazas",
+          "text": "Con reserva"
         }
       ]
     },
     "svc_posts10": {
       "brief": "10 posts de Instagram para un restaurante",
       "business": "Restaurante de barrio",
-      "headline": "Plato de la semana",
-      "sub": "Corvina al ajillo con patacones",
+      "headline": "Ensalada de la semana",
+      "sub": "Pimientos asados, col lombarda y hierbas del huerto",
       "cta": "Reservar una mesa",
       "badge": "Nuevo en el menú",
       "items": [
         {
           "title": "Plato de la semana",
-          "text": "Corvina al ajillo"
+          "text": "Ensalada del huerto"
         },
         {
           "title": "Almuerzo ejecutivo",
@@ -894,6 +887,23 @@
           ]
         }
       ]
+    },
+    "credits": {
+      "title": "Créditos de las fotos | {brand}",
+      "description": "Quién hizo las fotos de los productos de ejemplo y con qué licencia se usa cada una.",
+      "h1": "Créditos de las fotos",
+      "sections": [
+        {
+          "h2": "De dónde vienen las fotos",
+          "body": [
+            "Las fotos de los productos de ejemplo de este sitio vienen de Wikimedia Commons. Cada una se usa con la licencia que aparece a su lado.",
+            "Muestran el tipo de negocio para el que se hizo cada ejemplo. No son fotos de nuestros clientes."
+          ]
+        }
+      ],
+      "list_h2": "Las fotos",
+      "by": "Foto:",
+      "source": "Fuente"
     }
   },
   "wa": {

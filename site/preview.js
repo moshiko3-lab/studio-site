@@ -96,6 +96,24 @@ function setIcons(scope, href, name) {
  * `opts`: { templates (where the <template data-product> live; default document), iconHref (the sprite's
  * URL), icons, lang, basic, basicIcons, typeNames (for the picture's name) }. Returns the safe data.
  */
+/**
+ * The business's photograph: only a name on the build's list (opts.photos, by icon name), from the
+ * site's own folder (opts.photoDir). Without one the slot goes, and the icon on the tint shows.
+ */
+function setPhoto(root, name, opts) {
+  const ok = ICON_NAME.test(name) && Array.isArray(opts.photos) && opts.photos.includes(name) && !!opts.photoDir;
+  for (const img of root.querySelectorAll('img[data-photo]')) {
+    if (!ok) { img.remove(); continue; }
+    const src = `${opts.photoDir}${name}`;
+    img.setAttribute('data-photo', name);
+    img.setAttribute('loading', 'lazy');
+    img.setAttribute('decoding', 'async');
+    img.setAttribute('sizes', opts.photoSizes || '360px');
+    img.setAttribute('srcset', `${src}-360.webp 360w, ${src}-720.webp 720w`);
+    img.setAttribute('src', `${src}-360.webp`);
+  }
+}
+
 export function renderPreview(data, mount, opts = {}) {
   const safe = sanitize(data, opts);
   const scope = opts.templates || document;
@@ -117,6 +135,7 @@ export function renderPreview(data, mount, opts = {}) {
   }
   fillSlots(root, safe, ROOT_SLOTS);
   setIcons(root, href, safe.icon);
+  setPhoto(root, safe.icon, opts);
 
   root.removeAttribute('data-look');
   root.setAttribute('data-ui', '');

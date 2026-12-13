@@ -13,5 +13,12 @@ Fill rules (both fillers keep them):
 - `<use data-icon="icon">` gets `href=".../icons.svg#i-NAME"` from the product's icon (inside an
   item: the item's icon).
 - `<template data-each="items">` repeats its content once per item, in place of the template.
+- `<img class="pd-photo" data-photo alt="">` gets the photograph of the product's business
+  (`content/photos.json`, named like the icons: `coffee`, `croissant`...): `src`, `srcset` and `sizes`
+  from `assets/img/pv/NAME-360.webp` and `-720.webp`, `data-photo="NAME"`, lazy loading. A product
+  whose business has no photograph loses the element, and its icon on the tint shows instead. The icon
+  stays under the photograph as well, so a file that fails to load still leaves a picture.
+  The photograph is the product's look (`photo` in a demo, else its icon), never an address from
+  outside: the live preview takes only a name on the build's list.
 
 Palettes (`data-palette`, p1-p8) and font pairs (`data-fonts`, f1-f4) are in `products.css`.

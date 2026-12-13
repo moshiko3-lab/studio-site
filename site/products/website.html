@@ -3,10 +3,13 @@
   <div class="pd-page" aria-hidden="true">
     <div class="pd-nav"><span class="pd-logo"><svg class="i"><use data-icon="icon"></use></svg><span data-slot="business"></span></span><span class="pd-links"><template data-each="items"><span data-slot="title"></span></template></span></div>
     <div class="pd-banner">
-      <span class="pd-badge" data-slot="badge"></span>
-      <p class="pd-h" data-slot="headline"></p>
-      <p class="pd-sub" data-slot="sub"></p>
-      <span class="pd-cta" data-slot="cta"></span>
+      <div class="pd-banner__text">
+        <span class="pd-badge" data-slot="badge"></span>
+        <p class="pd-h" data-slot="headline"></p>
+        <p class="pd-sub" data-slot="sub"></p>
+        <span class="pd-cta" data-slot="cta"></span>
+      </div>
+      <div class="pd-art"><svg class="i"><use data-icon="icon"></use></svg><img class="pd-photo" data-photo alt=""></div>
     </div>
     <ul class="pd-tiles"><template data-each="items"><li><span class="pd-tile__art"><svg class="i"><use data-icon="icon"></use></svg></span><b data-slot="title"></b><span data-slot="text"></span></li></template></ul>
   </div>

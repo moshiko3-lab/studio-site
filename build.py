@@ -10,12 +10,14 @@ absolute, from site_url. content.py reads the content; render.py writes the mark
 """
 import argparse
 import pathlib
+import re
 import shutil
 import sys
 
 from content import (CONTENT, LIMIT_TOKENS, ROOT, RUNTIME_TOKENS, SITE, TEMPLATE_TOKENS, BuildError,  # noqa: F401
                      fill, filled, format_month, format_price, load_language, read_json)
-from render import PAGES, Products, esc, page_path, relative, render_page, whatsapp_link  # noqa: F401
+from render import (PAGES, PHOTO_DIR, Products, esc, page_path, relative, render_page,  # noqa: F401
+                    whatsapp_link)
 
 
 # ---------------------------------------------------------------- checks
@@ -43,6 +45,41 @@ def missing_keys(langs):
     paths = {lang: key_paths(c) for lang, c in langs.items()}
     every = set().union(*paths.values())
     return {lang: sorted(every - own) for lang, own in paths.items() if every - own}
+
+
+PHOTO_FIELDS = ("subject", "by", "licence", "licence_url", "page", "source")
+PHOTO_NAME = re.compile(r"[a-z][a-z0-9-]{0,31}")
+
+
+def read_photos(content_dir, site_dir, shared, allow_missing_images):
+    """content/photos.json: the business photographs, by icon name. Returns (photos on disk, warnings).
+
+    A wrong entry stops the build. A file not made yet stops it too, unless the build is a local draft:
+    then the photograph is left out, and its products show their icon.
+    """
+    path = pathlib.Path(content_dir) / "photos.json"
+    if not path.is_file():
+        return {}, []
+    photos = read_json(path)["photos"]
+    problems, absent = [], []
+    for name, ph in photos.items():
+        if not PHOTO_NAME.fullmatch(name) or name not in shared["icons"]:
+            problems.append(f"{name}: not an icon name in content/shared.json")
+            continue
+        gaps = [k for k in PHOTO_FIELDS if not ph.get(k)]
+        gaps += [f"subject.{lang}" for lang in shared["languages"] if not (ph.get("subject") or {}).get(lang)]
+        gaps += [k for k in ("licence_url", "page") if ph.get(k) and not str(ph[k]).startswith("https://")]
+        if gaps:
+            problems.append(f"{name}: missing or wrong {', '.join(gaps)}")
+        if any(not (pathlib.Path(site_dir) / PHOTO_DIR.removeprefix("assets/") / f"{name}-{w}.webp").is_file()
+               for w in (360, 720)):
+            absent.append(name)
+    if problems:
+        raise BuildError("content/photos.json:\n  " + "\n  ".join(problems))
+    if absent and not allow_missing_images:
+        raise BuildError(f"photographs missing in site/img/pv/: {', '.join(absent)} (360 and 720 wide, WebP)")
+    warnings = [f"photographs missing in site/img/pv/: {', '.join(absent)} (allowed for a local draft build only)"] if absent else []
+    return {k: v for k, v in photos.items() if k not in absent}, warnings
 
 
 def sitemap(site_url, shared):
@@ -95,8 +132,11 @@ def build(out, content_dir=CONTENT, site_dir=SITE, functions_url=None, site_url=
     if not functions_url:
         warnings.append("no functions URL: the preview runs in basic mode and the form opens WhatsApp")
 
+    photos, photo_warnings = read_photos(content_dir, site_dir, shared, allow_missing_images)
+    warnings += photo_warnings
+
     template = (site_dir / "template.html").read_text(encoding="utf-8")
-    products = Products(site_dir)
+    products = Products(site_dir, photos)
     pages = [render_page(template, langs[lang], page, site_url, functions_url, products)
              for lang in shared["languages"] for page in PAGES]
 

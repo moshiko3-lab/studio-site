@@ -1,0 +1,109 @@
+{
+  "_note": "One photograph per business, named like its icon. Files: site/img/pv/NAME-360.webp and -720.webp, square crops. Each is a stand-in for the kind of business, used under its licence; the credits page lists them.",
+  "photos": {
+    "croissant": {
+      "subject": {
+        "he": "מאפייה",
+        "en": "Bakery",
+        "es": "Panadería"
+      },
+      "by": "Herry Wibisono ( herryway )",
+      "licence": "CC0",
+      "licence_url": "https://creativecommons.org/publicdomain/zero/1.0/",
+      "page": "https://commons.wikimedia.org/wiki/File:Croissants_au_beurre_(18953292873).jpg",
+      "source": "Wikimedia Commons",
+      "file": "f45733817"
+    },
+    "coffee": {
+      "subject": {
+        "he": "בית קפה",
+        "en": "Café",
+        "es": "Cafetería"
+      },
+      "by": "Takeaway",
+      "licence": "CC BY-SA 3.0",
+      "licence_url": "https://creativecommons.org/licenses/by-sa/3.0/",
+      "page": "https://commons.wikimedia.org/wiki/File:Double_ristretto_naked_portafilter.jpg",
+      "source": "Wikimedia Commons",
+      "file": "m28989985"
+    },
+    "flower-2": {
+      "subject": {
+        "he": "חנות פרחים",
+        "en": "Florist",
+        "es": "Floristería"
+      },
+      "by": "Leo219",
+      "licence": "CC BY-SA 4.0",
+      "licence_url": "https://creativecommons.org/licenses/by-sa/4.0/",
+      "page": "https://commons.wikimedia.org/wiki/File:Buds_and_flowers_of_Leucadendron_Plumosum_in_a_black_bucket.jpg",
+      "source": "Wikimedia Commons",
+      "file": "m183016636"
+    },
+    "home": {
+      "subject": {
+        "he": "בניין מודרני מדורג מול שמיים",
+        "en": "Stepped modern building against the sky",
+        "es": "Edificio moderno escalonado contra el cielo"
+      },
+      "by": "Julien Moreau",
+      "licence": "Unsplash License",
+      "licence_url": "https://unsplash.com/license",
+      "page": "https://unsplash.com/photos/688Fna1pwOQ",
+      "source": "Unsplash",
+      "file": "picsum 1081"
+    },
+    "waves": {
+      "subject": {
+        "he": "מפרץ וחוף בין הרים ירוקים",
+        "en": "A bay and beach between green mountains",
+        "es": "Una bahía y una playa entre montañas verdes"
+      },
+      "by": "Dominik Schröder",
+      "licence": "Unsplash License",
+      "licence_url": "https://unsplash.com/license",
+      "page": "https://unsplash.com/photos/9PCmMdc4Crw",
+      "source": "Unsplash",
+      "file": "picsum 702"
+    },
+    "wine": {
+      "subject": {
+        "he": "אשכולות ענבים על הגפן",
+        "en": "Grape clusters on the vine",
+        "es": "Racimos de uva en la vid"
+      },
+      "by": "Jassy Onyae",
+      "licence": "Unsplash License",
+      "licence_url": "https://unsplash.com/license",
+      "page": "https://unsplash.com/photos/1gBUXhf0PtA",
+      "source": "Unsplash",
+      "file": "picsum 75"
+    },
+    "utensils": {
+      "subject": {
+        "he": "קערת סלט על קרש עץ",
+        "en": "A bowl of salad on a wooden board",
+        "es": "Un bol de ensalada sobre una tabla de madera"
+      },
+      "by": "Monstruo Estudio",
+      "licence": "Unsplash License",
+      "licence_url": "https://unsplash.com/license",
+      "page": "https://unsplash.com/photos/lQy6mHZ7fYk",
+      "source": "Unsplash",
+      "file": "picsum 488"
+    },
+    "building": {
+      "subject": {
+        "he": "שולחן וכיסאות לבנים ליד חלונות גדולים",
+        "en": "A table and white chairs by tall windows",
+        "es": "Una mesa y sillas blancas junto a ventanales"
+      },
+      "by": "Breather",
+      "licence": "Unsplash License",
+      "licence_url": "https://unsplash.com/license",
+      "page": "https://unsplash.com/photos/DEdM9Vs6s8w",
+      "source": "Unsplash",
+      "file": "picsum 625"
+    }
+  }
+}

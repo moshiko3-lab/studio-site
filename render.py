@@ -12,7 +12,7 @@ import urllib.parse
 
 from content import BuildError, fill, filled, format_price
 
-PAGES = ("home", "accessibility", "privacy")
+PAGES = ("home", "accessibility", "privacy", "credits")
 FONT_PRELOAD = {"he": "frank-ruhl-libre-hebrew.woff2"}
 FONT_PRELOAD_DEFAULT = "frank-ruhl-libre-latin.woff2"
 
@@ -56,6 +56,9 @@ SEND = ('<svg viewBox="0 0 16 16" width="16" height="16" aria-hidden="true"><pat
 SLOT = re.compile(r'(<([a-z0-9]+)\b[^>]*?\bdata-slot="([a-z_]+)"[^>]*>)(</\2>)')
 EACH = re.compile(r'<template data-each="items">(.*?)</template>', re.S)
 ICON = re.compile(r'<use data-icon="icon"></use>')
+PHOTO = re.compile(r'<img class="pd-photo" data-photo alt="">')
+PHOTO_DIR = "assets/img/pv"          # NAME-360.webp and NAME-720.webp, square, from content/photos.json
+PHOTO_SIZES = "(max-width: 640px) 90vw, 440px"
 PRODUCT_TYPES = ("landing", "website", "flyer", "social", "deck", "app", "automation", "chat")
 PREVIEW_TYPES = PRODUCT_TYPES[:7]   # the live preview draws these; the bot is shown, not previewed
 
@@ -63,9 +66,19 @@ PREVIEW_TYPES = PRODUCT_TYPES[:7]   # the live preview draws these; the bot is s
 class Products:
     """The product templates, filled the way site/products/README.md says (preview.js fills the same ones)."""
 
-    def __init__(self, site_dir):
+    def __init__(self, site_dir, photos=None):
         folder = pathlib.Path(site_dir) / "products"
         self.templates = {t: (folder / f"{t}.html").read_text(encoding="utf-8").strip() for t in PRODUCT_TYPES}
+        self.photos = dict(photos or {})   # the business photographs on disk, by name (content/photos.json)
+
+    def photo(self, base, name):
+        """The photograph's <img>, or nothing when the business has none: then its icon shows."""
+        if name not in self.photos:
+            return ""
+        src = f"{base}{PHOTO_DIR}/{esc(name)}"
+        return (f'<img class="pd-photo" data-photo="{esc(name)}" src="{src}-360.webp" '
+                f'srcset="{src}-360.webp 360w, {src}-720.webp 720w" sizes="{PHOTO_SIZES}" alt="" '
+                'loading="lazy" decoding="async">')
 
     def render(self, p, demo_id):
         look = p.shared["demos"][demo_id]
@@ -85,6 +98,7 @@ class Products:
 
         out = EACH.sub(each, self.templates[look["type"]])
         out = slots(icon(out, look["icon"]), words)
+        out = PHOTO.sub(lambda m: self.photo(p.base, look.get("photo", look["icon"])), out)
         # data-ui marks a drawn mock for the kit and its checker; it stays empty, because a name would
         # make ui.js fetch assets/kit/ui/<name>/fragment.css, and the product's style is products.css
         attrs = (f'data-ui="" data-palette="{esc(look["palette"])}" data-fonts="{esc(look["fonts"])}" role="img" '
@@ -206,7 +220,8 @@ def render_footer(p):
     info_links = (
         f'<li><a href="mailto:{esc(p.shared["email"])}">{p.t(f["email"])}</a></li>'
         f'<li><a href="{p.link(page="accessibility")}">{p.t(f["accessibility"])}</a></li>'
-        f'<li><a href="{p.link(page="privacy")}">{p.t(f["privacy"])}</a></li>')
+        f'<li><a href="{p.link(page="privacy")}">{p.t(f["privacy"])}</a></li>'
+        f'<li><a href="{p.link(page="credits")}">{p.t(f["credits"])}</a></li>')
     # off the home page the footer has no close above its links: it is as tall as they are
     labelled = ' aria-labelledby="close-h"' if p.home else f' aria-label="{p.t(f["nav_label"])}" data-screen="free"'
     return (
@@ -247,6 +262,10 @@ def render_hero(p):
         f'      <div class="hero-ask" aria-hidden="true"><span class="hero-ask__label">{p.t(h["window_label"])}</span>'
         f'<span class="hero-ask__text" data-hero-brief>{esc(brief)}</span></div>\n'
         f'      <div class="hero-product" data-hero-product>{p.product(demo)}</div>\n'
+        # app.js shows it once the cycle runs; with no script, or under reduced motion, the flyer stands still
+        f'      <button class="hero-pause" type="button" data-hero-pause aria-pressed="false" hidden'
+        f' data-label-pause="{p.t(p.c["a11y"]["pause"])}" data-label-play="{p.t(p.c["a11y"]["play"])}"'
+        f' aria-label="{p.t(p.c["a11y"]["pause"])}"><span aria-hidden="true"></span></button>\n'
         '    </div>\n'
         '  </div></div>\n'
         '</section>')
@@ -312,7 +331,7 @@ def render_services(p):
             f'<p class="svc__order"><a class="link" href="#order" data-service="{esc(key)}">{p.t(s["order_link"])}'
             f'<span class="sr-only">: {p.t(item["name"])}</span></a></p></div>'
             f'<div class="panel" data-visual><div class="stage stage--fade-br">'
-            f'<div class="{SERVICE_PLACE[key]} svc__product" data-type="{esc(p.shared["demos"][demo]["type"])}">{p.product(demo)}</div>'
+            f'<div class="{SERVICE_PLACE[key]} svc__product" data-type="{esc(p.shared["demos"][demo]["type"])}" data-m-loop>{p.product(demo)}</div>'
             '</div></div></article>')
     # two screens as two groups (system.css .g2): the heading and four cards, then four more; each row
     # runs to its screen's foot, so neither screen is a short row over an empty ground
@@ -551,9 +570,22 @@ def render_statement_page(p):
         parts += [f"      <p>{p.t(b)}</p>" for b in sec.get("body", [])]
         if sec.get("list"):
             parts.append("      <ul>" + "".join(f"<li>{p.t(li)}</li>" for li in sec["list"]) + "</ul>")
+    if p.page == "credits":
+        parts += photo_credits(p, page)
     parts.append(f'      <p><a class="link" href="{p.link(page="home")}">{p.t(p.c["pages"]["back"])}</a></p>\n'
                  '    </div>\n  </div>\n</section>')
     return "\n".join(parts)
+
+
+def photo_credits(p, page):
+    """The credits page's list: every business photograph, its photographer, licence and source page."""
+    rows = []
+    for name, ph in sorted(p.products.photos.items(), key=lambda kv: kv[1]["subject"][p.lang]):
+        rows.append(
+            f'<li><b>{esc(ph["subject"][p.lang])}</b>. {p.t(page["by"])} <bdi>{esc(ph["by"])}</bdi> · '
+            f'<a class="link" href="{esc(ph["licence_url"])}" rel="license noopener"><bdi>{esc(ph["licence"])}</bdi></a> · '
+            f'<a class="link" href="{esc(ph["page"])}" rel="noopener">{p.t(page["source"])}</a></li>')
+    return [f'      <h2>{p.t(page["list_h2"])}</h2>', '      <ul class="credits">' + "".join(rows) + "</ul>"]
 
 
 # ---------------------------------------------------------------- head: alternates, structured data, page data
@@ -615,6 +647,10 @@ def page_data(p):
         "heroCycle": shared["hero_cycle"],
         "sceneDemo": shared["scene_demo"],
         "iconSprite": f"{p.base}assets/icons.svg",
+        # the live preview shows a business's photograph only by a name on this list
+        "photos": sorted(p.products.photos),
+        "photoDir": f"{p.base}{PHOTO_DIR}/",
+        "photoSizes": PHOTO_SIZES,
         # the basic preview answers in the visitor's language, which may not be the page's
         "basic": c["_basic_all"],
         "basicIcons": shared["basic_icons"],
@@ -642,6 +678,8 @@ def scripts_home(p):
     b = p.base
     return "\n".join([
         f'<script type="module" src="{b}assets/kit/scenes/scenes.js"></script>',
+        f'<script src="{b}assets/vendor/gsap.min.js" defer></script>',
+        f'<script type="module" src="{b}assets/app.js"></script>',
         '<script type="module">',
         f"  import init from '{b or './'}assets/kit/components/fx-prompt/component.js';",
         "  const root = document.querySelector('.cx-prompt');",

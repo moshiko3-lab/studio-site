@@ -88,7 +88,7 @@
   "hero_cycle": [
     "h_flyer",
     "h_landing",
-    "h_deck",
+    "h_social",
     "h_app",
     "h_automation"
   ],
@@ -97,7 +97,7 @@
     "h_flyer": {
       "type": "flyer",
       "palette": "p3",
-      "fonts": "f2",
+      "fonts": "f1",
       "icon": "croissant",
       "item_icons": [
         "wheat",
@@ -107,26 +107,24 @@
     },
     "h_landing": {
       "type": "landing",
-      "palette": "p5",
+      "palette": "p8",
       "fonts": "f1",
-      "icon": "camera",
+      "icon": "coffee",
       "item_icons": [
-        "sun",
-        "layout-grid",
-        "wand"
+        "coffee",
+        "package",
+        "sunrise"
       ]
     },
-    "h_deck": {
-      "type": "deck",
-      "palette": "p2",
-      "fonts": "f3",
-      "icon": "truck",
+    "h_social": {
+      "type": "social",
+      "palette": "p4",
+      "fonts": "f1",
+      "icon": "flower-2",
       "item_icons": [
-        "package",
-        "clock",
-        "users",
-        "target",
-        "message-circle"
+        "flower-2",
+        "truck",
+        "calendar"
       ]
     },
     "h_app": {
@@ -169,17 +167,17 @@
       "type": "landing",
       "palette": "p7",
       "fonts": "f1",
-      "icon": "smile",
+      "icon": "waves",
       "item_icons": [
-        "calendar",
-        "shield-check",
+        "sun",
+        "coffee",
         "map-pin"
       ]
     },
     "svc_website": {
       "type": "website",
       "palette": "p8",
-      "fonts": "f3",
+      "fonts": "f1",
       "icon": "home",
       "item_icons": [
         "layout-grid",
@@ -189,19 +187,19 @@
     },
     "svc_flyer": {
       "type": "flyer",
-      "palette": "p3",
-      "fonts": "f2",
-      "icon": "palette",
+      "palette": "p8",
+      "fonts": "f1",
+      "icon": "wine",
       "item_icons": [
+        "wine",
         "clock",
-        "users",
-        "gift"
+        "users"
       ]
     },
     "svc_posts10": {
       "type": "social",
       "palette": "p5",
-      "fonts": "f2",
+      "fonts": "f1",
       "icon": "utensils",
       "item_icons": [
         "star",
@@ -212,13 +210,14 @@
     "svc_deck": {
       "type": "deck",
       "palette": "p2",
-      "fonts": "f3",
+      "fonts": "f4",
       "icon": "sparkles",
       "item_icons": [
         "building",
         "calendar",
         "badge-check"
-      ]
+      ],
+      "photo": "building"
     },
     "svc_app": {
       "type": "app",

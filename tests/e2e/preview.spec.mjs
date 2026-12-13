@@ -4,13 +4,13 @@
 import { test, expect } from '@playwright/test';
 
 const TYPES = {
-  landing: { cls: 'pd--landing', frame: 'laptop-phone' },
-  website: { cls: 'pd--website', frame: 'laptop-phone' },
-  flyer: { cls: 'pd--flyer', frame: 'poster' },
-  social: { cls: 'pd--social', frame: 'square' },
-  deck: { cls: 'pd--deck', frame: 'slide' },
-  app: { cls: 'pd--app', frame: 'laptop' },
-  automation: { cls: 'pd--flow', frame: 'panel' },
+  landing: { cls: 'pd--landing', frame: 'laptop-phone', photo: true },
+  website: { cls: 'pd--website', frame: 'laptop-phone', photo: true },
+  flyer: { cls: 'pd--flyer', frame: 'poster', photo: true },
+  social: { cls: 'pd--social', frame: 'square', photo: true },
+  deck: { cls: 'pd--deck', frame: 'slide', photo: true },
+  app: { cls: 'pd--app', frame: 'laptop', photo: false },
+  automation: { cls: 'pd--flow', frame: 'panel', photo: false },
 };
 
 // what the AI answers, in the schema's shape: once with ordinary copy, once at every limit (40, 60, 120, 24)
@@ -41,10 +41,15 @@ async function draw(page, data) {
     const site = JSON.parse(document.getElementById('site-data').textContent);
     const mount = document.querySelector('.pv-desk');
     const safe = pv.renderPreview(data, mount, { iconHref: site.iconSprite, icons: site.icons, lang: site.lang,
-      basic: site.basic, basicIcons: site.basicIcons, typeNames: site.text.types });
+      basic: site.basic, basicIcons: site.basicIcons, typeNames: site.text.types,
+      photos: site.photos, photoDir: site.photoDir, photoSizes: site.photoSizes });
     await document.fonts.ready;
+    const img = mount.querySelector('img.pd-photo');
+    if (img) { img.loading = 'eager'; await img.decode().catch(() => {}); }
     await new Promise(r => requestAnimationFrame(() => requestAnimationFrame(r)));
     const root = mount.firstElementChild;
+    const I = img?.getBoundingClientRect();
+    const R = root.getBoundingClientRect();
     const box = document.querySelector('.pv-result');
     const pad = parseFloat(getComputedStyle(box).paddingTop);
     const B = box.getBoundingClientRect();
@@ -56,6 +61,8 @@ async function draw(page, data) {
       leftovers: root.querySelectorAll('template, [data-look], use:not([href])').length,
       inside: P.left >= B.left + pad - 1 && P.right <= B.right - pad + 1 && P.top >= B.top + pad - 1 && P.bottom <= B.bottom - pad + 1,
       scroll: document.documentElement.scrollWidth - innerWidth,
+      photo: img && { src: img.getAttribute('src'), drawn: img.naturalWidth > 0, w: I.width, h: I.height,
+        inside: I.left >= R.left - 1 && I.right <= R.right + 1 && I.top >= R.top - 1 && I.bottom <= R.bottom + 1 },
     };
   }, data);
 }
@@ -78,6 +85,15 @@ for (const lang of ['en', 'he']) {
         expect(got.leftovers).toBe(0);   // every template expanded, every icon pointed at the sprite
         expect(got.inside).toBe(true);
         expect(got.scroll).toBeLessThanOrEqual(0);
+        if (want.photo) {   // the business's photograph, from the build's list, drawn whole inside the product
+          expect(got.photo?.src).toMatch(/assets\/img\/pv\/croissant-360\.webp$/);
+          expect(got.photo.drawn).toBe(true);
+          expect(got.photo.w).toBeGreaterThan(40);
+          expect(got.photo.h).toBeGreaterThan(40);
+          expect(got.photo.inside).toBe(true);
+        } else {
+          expect(got.photo).toBeFalsy();
+        }
       });
     }
   }
@@ -105,6 +121,14 @@ test('test 7: markup in the data is shown as text, makes no element and runs not
   const hrefs = await mount.locator('use').evaluateAll(us => us.map(u => u.getAttribute('href')));
   expect(hrefs.every(h => /assets\/icons\.svg#i-[a-z0-9-]+$/.test(h))).toBe(true);
   expect(dialogs).toEqual([]);
+});
+
+test('a category with no photograph on the list keeps its icon and gets no picture', async ({ page }) => {
+  await page.goto('/en/');
+  const got = await draw(page, { ...answer('flyer', 'en', false), icon: 'calendar' });
+  expect(got.safe.icon).toBe('calendar');
+  expect(got.photo).toBeFalsy();
+  expect(await page.locator('.pv-desk .pd-art use').count()).toBe(1);
 });
 
 test('test 7: an unknown type falls back to the landing page, and a type cannot break out of the selector', async ({ page }) => {

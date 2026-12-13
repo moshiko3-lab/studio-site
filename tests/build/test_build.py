@@ -139,11 +139,12 @@ class BuiltSite(unittest.TestCase):
         self.assertFalse((self.out / "assets/template.html").exists())
 
     # 9
-    def test_sitemap_lists_nine_pages_and_robots_points_to_it(self):
+    def test_sitemap_lists_twelve_pages_and_robots_points_to_it(self):
         sitemap = (self.out / "sitemap.xml").read_text(encoding="utf-8")
         locs = re.findall(r"<loc>([^<]+)</loc>", sitemap)
-        self.assertEqual(len(locs), 9)
-        self.assertEqual(len(set(locs)), 9)
+        self.assertEqual(len(locs), 12)
+        self.assertEqual(len(set(locs)), 12)
+        self.assertIn(SITE_URL + "en/credits/", locs)
         self.assertIn(SITE_URL + "es/accessibility/", locs)
         self.assertTrue(all(loc.startswith(SITE_URL) for loc in locs))
         robots = (self.out / "robots.txt").read_text(encoding="utf-8")
@@ -220,6 +221,108 @@ class BuildFailures(unittest.TestCase):
         edit_json(self.content / "shared.json", lambda d: d.update(whatsapp="972500000000", whatsapp_is_demo=False))
         warnings = build.build(self.out, content_dir=self.content, site_dir=self.site, site_url=SITE_URL)
         self.assertFalse(any("WhatsApp" in w and "demo" in w for w in warnings), warnings)
+
+
+
+def photo_entry(by):
+    return {"subject": {"he": "נושא", "en": "Subject", "es": "Tema"}, "by": by, "licence": "CC0 1.0",
+            "licence_url": "https://creativecommons.org/publicdomain/zero/1.0/",
+            "page": "https://commons.wikimedia.org/wiki/File:Example.jpg", "source": "Wikimedia Commons"}
+
+
+SITE_DATA = re.compile(r'<script type="application/json" id="site-data">(.*?)</script>', re.S)
+INNER_TEMPLATE = re.compile(r'<template\b[^>]*>(?:(?!<template\b).)*?</template>', re.S)
+
+
+def without_templates(html):
+    """The page with every <template> removed, inner ones first (the website product nests its tiles)."""
+    while True:
+        stripped = INNER_TEMPLATE.sub("", html)
+        if stripped == html:
+            return html
+        html = stripped
+
+
+class Photos(unittest.TestCase):
+    """content/photos.json: a business's photograph in its products, the list for the live preview, the credits."""
+
+    def setUp(self):
+        self.tmp = tempfile.TemporaryDirectory()
+        self.root = pathlib.Path(self.tmp.name)
+        self.content = copy_content(self.tmp.name)
+        self.site = make_site(self.tmp.name)
+        shutil.rmtree(self.site / "img" / "pv", ignore_errors=True)
+        (self.site / "img" / "pv").mkdir(parents=True)
+        self.out = self.root / "dist"
+        # the hero's flyer is a bakery (croissant); the hero's landing page a photography course (camera)
+        self.write_photos({"croissant": photo_entry("Baker One"), "camera": photo_entry("Lens Two")})
+
+    def tearDown(self):
+        self.tmp.cleanup()
+
+    def write_photos(self, photos, files=True):
+        (self.content / "photos.json").write_text(json.dumps({"photos": photos}), encoding="utf-8")
+        if files:
+            for name in photos:
+                for w in (360, 720):
+                    (self.site / "img" / "pv" / f"{name}-{w}.webp").write_bytes(b"RIFF0000WEBP")
+
+    def build(self, **kw):
+        return build.build(self.out, content_dir=self.content, site_dir=self.site, site_url=SITE_URL, **kw)
+
+    def test_a_product_shows_its_business_photograph(self):
+        self.build()
+        page = Tags()
+        page.feed(without_templates((self.out / "en/index.html").read_text(encoding="utf-8")))
+        imgs = [a for a in page.find("img") if "pd-photo" in (a.get("class") or "")]
+        names = {a.get("data-photo") for a in imgs}
+        self.assertIn("croissant", names)
+        self.assertTrue(names <= {"croissant", "camera"}, names)
+        bakery = next(a for a in imgs if a["data-photo"] == "croissant")
+        self.assertEqual(bakery["src"], "../assets/img/pv/croissant-360.webp")
+        self.assertIn("../assets/img/pv/croissant-720.webp 720w", bakery["srcset"])
+        self.assertEqual((bakery["alt"], bakery["loading"]), ("", "lazy"))
+
+    def test_a_product_without_a_photograph_keeps_its_icon_and_no_empty_img(self):
+        self.build()
+        text = without_templates((self.out / "en/index.html").read_text(encoding="utf-8"))
+        self.assertNotIn('data-photo alt=""', text)
+        self.assertNotIn('<img class="pd-photo" data-photo ', text)
+
+    def test_the_live_preview_gets_the_list_and_the_folder(self):
+        self.build()
+        data = json.loads(SITE_DATA.search((self.out / "es/index.html").read_text(encoding="utf-8")).group(1))
+        self.assertEqual(data["photos"], ["camera", "croissant"])
+        self.assertEqual(data["photoDir"], "../assets/img/pv/")
+        self.assertTrue((self.out / "assets/img/pv/croissant-720.webp").is_file())
+
+    def test_the_credits_page_lists_every_photograph_and_the_footer_links_to_it(self):
+        self.build()
+        text = (self.out / "credits/index.html").read_text(encoding="utf-8")
+        self.assertIn("Baker One", text)
+        self.assertIn("Lens Two", text)
+        self.assertIn('href="https://commons.wikimedia.org/wiki/File:Example.jpg"', text)
+        hrefs = [a.get("href") for a in parse(self.out / "en/index.html").find("a")]
+        self.assertIn("../en/credits/", hrefs)
+
+    def test_a_missing_photograph_stops_the_build_unless_it_is_a_draft(self):
+        (self.site / "img" / "pv" / "camera-720.webp").unlink()
+        with self.assertRaises(build.BuildError) as caught:
+            self.build()
+        self.assertIn("camera", str(caught.exception))
+        warnings = self.build(allow_missing_images=True)
+        self.assertTrue(any("camera" in w for w in warnings), warnings)
+        data = json.loads(SITE_DATA.search((self.out / "en/index.html").read_text(encoding="utf-8")).group(1))
+        self.assertEqual(data["photos"], ["croissant"])
+
+    def test_a_wrong_entry_stops_the_build(self):
+        bad = photo_entry("X")
+        bad["page"] = "javascript:alert(1)"
+        self.write_photos({"croissant": bad, "../evil": photo_entry("Y")})
+        with self.assertRaises(build.BuildError) as caught:
+            self.build()
+        self.assertIn("croissant: missing or wrong page", str(caught.exception))
+        self.assertIn("../evil: not an icon name", str(caught.exception))
 
 
 if __name__ == "__main__":
