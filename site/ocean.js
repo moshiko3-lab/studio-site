@@ -382,11 +382,11 @@ export function heroOcean(hero) {
     size();
     const r = hero.getBoundingClientRect();
     const ask = hero.querySelector('.hero-ask')?.getBoundingClientRect();
-    const piece = hero.querySelector('[data-hero-product]')?.getBoundingClientRect();
     horRest = ask && ask.height ? ask.top - r.top + ask.height * 0.5 - VH * 0.035 : VH * 0.58;
     horRest = clamp(horRest, VH * 0.42, VH * 0.7);
-    const pTop = piece && piece.height > 40 ? piece.top - r.top : VH * 0.78;
-    splitRest = clamp(pTop + (VH - pTop) * 0.5, horRest + VH * 0.12, VH - (small.matches ? 36 : 54));
+    // at rest the waterline waits just below the bottom edge: the first screen is all sea and sky, and the
+    // water only climbs into view once the visitor starts to scroll
+    splitRest = VH + 24;
     if (yours) splitRest = VH * 1.2;
     if (!horAt) { horAt = horRest; splitAt = splitRest; }
   }

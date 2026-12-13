@@ -782,7 +782,7 @@ def render_wall(p):
     def card(demo):
         kind = p.shared["demos"][demo]["type"]
         name = p.c["demos"][demo]["business"]
-        return (f'<div class="gal__card"><div class="gal__shot" data-type="{esc(kind)}">{p.product(demo)}</div>'
+        return (f'<div class="gal__card" data-demo="{esc(demo)}"><div class="gal__shot" data-type="{esc(kind)}">{p.product(demo)}</div>'
                 f'<p class="gal__meta"><span class="gal__name">{p.t(name)}</span><span class="gal__tag">{p.t(p.c["types"][kind])}</span></p></div>')
     return (
         '<section class="section gallery" id="wall" style="--h: 1; --hm: 1" aria-labelledby="wall-h">\n'

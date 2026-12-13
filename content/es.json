@@ -68,7 +68,11 @@
     "h2": "La mesa del estudio",
     "lead": "Muestras de las páginas, folletos, presentaciones y bots que hacemos. Arrastre en cualquier dirección: la galería no termina.",
     "hint": "Arrastre, o use las flechas",
-    "label": "Galería de muestras. Las flechas la mueven; Inicio la devuelve al principio."
+    "label": "Galería de muestras. Las flechas la mueven; Inicio la devuelve al principio.",
+    "tag_client": "Cliente",
+    "tag_sample": "Ejemplo",
+    "open": "Abrir en pantalla completa",
+    "close": "Cerrar"
   },
   "pricing": {
     "h2": "Cuánto cuesta",

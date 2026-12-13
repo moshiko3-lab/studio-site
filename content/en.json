@@ -67,7 +67,11 @@
     "h2": "The studio's desk",
     "lead": "Samples of the pages, flyers, decks and bots we make. Drag in any direction; the gallery never ends.",
     "hint": "Drag, or use the arrow keys",
-    "label": "Gallery of samples. The arrow keys move it, Home brings it back."
+    "label": "Gallery of samples. The arrow keys move it, Home brings it back.",
+    "tag_client": "Client",
+    "tag_sample": "Sample",
+    "open": "Open full screen",
+    "close": "Close"
   },
   "pricing": {
     "h2": "What it costs",
