@@ -54,6 +54,15 @@
       "state": "Vista previa lista"
     }
   },
+  "wall": {
+    "h2": "Todo lo que puede pedir, en movimiento",
+    "lead": "Landings, sitios web, flyers, posts, presentaciones, apps, automatizaciones y bots. Son ejemplos; el suyo se hace a partir de su brief."
+  },
+  "pricing": {
+    "h2": "Cuánto cuesta",
+    "lead": "Tres puntos de partida: una página, un sitio y un sistema. Los demás servicios y precios, más abajo.",
+    "all": "Todos los servicios y precios"
+  },
   "services": {
     "h2": "Servicios y precios",
     "lead": "Precios iniciales en dólares. Los trabajos de diseño incluyen dos rondas de cambios.",
@@ -135,6 +144,10 @@
       }
     }
   },
+  "zoom": {
+    "h2": "Cada detalle, de cerca",
+    "lead": "Colores, tipografías y fotos elegidos para cada negocio. Desplácese, y se acerca hasta que la página llena la pantalla."
+  },
   "preview": {
     "h2": "Dígalo. Aparece.",
     "lead": "Escriba en español, inglés o hebreo. La vista previa se arma en el idioma en que escribió, en pocos segundos.",
@@ -162,7 +175,11 @@
     "limit": "Vista básica: ya hizo {previews_per_hour} vistas en esta hora. Puede intentarlo de nuevo en una hora.",
     "too_short": "Escriba al menos {preview_min} caracteres: qué es el negocio y qué necesita.",
     "too_long": "Hasta {preview_max} caracteres. Acórtelo un poco e inténtelo de nuevo.",
-    "nojs": "La vista previa necesita JavaScript. Puede enviarnos el pedido directamente por WhatsApp."
+    "nojs": "La vista previa necesita JavaScript. Puede enviarnos el pedido directamente por WhatsApp.",
+    "try_label": "Cuéntenos su negocio en una frase y vea su página armarse aquí",
+    "try_placeholder": "Por ejemplo: una barbería en Haifa",
+    "try_submit": "Armar mi página",
+    "done": "Esta es su página, en una versión básica. La versión real la hace una persona."
   },
   "preview_basic": {
     "business": "Su negocio",

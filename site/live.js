@@ -1,0 +1,158 @@
+// The live preview (plan task 5.4), on the first screen and in the preview section. One sentence about the
+// business in the hero's box, or a request in the preview section's, becomes a page drawn from the product
+// templates. With a functions URL the AI answers (POST <functions>/preview); with none, or when it fails,
+// is busy (429), or takes over 20 seconds, the basic preview answers in the browser from the templates.
+//
+// The hero's gallery stops (app.js listens for 'hero:hold'), the visitor's words write themselves into its
+// bar, and their page builds in the front frame part by part. The preview section's phone and desktop show
+// the same page, so it is there when they scroll down. Under reduced motion it appears without the build.
+import { renderPreview, basicPreview } from './preview.js';
+
+const WAIT = 20000;      // the AI's answer, at most
+const BUILD = 1350;      // the least time the status lines show, so the build reads as one even beat
+
+export function live(site) {
+  const T = site.text?.preview || {};
+  const L = site.limits || { preview_min_chars: 3, preview_max_chars: 300 };
+  const fill = s => String(s || '').replace('{preview_min}', L.preview_min_chars).replace('{preview_max}', L.preview_max_chars)
+    .replace('{previews_per_hour}', L.previews_per_hour);
+  const opts = {
+    iconHref: site.iconSprite, icons: site.icons, lang: site.lang, basic: site.basic, basicIcons: site.basicIcons,
+    typeNames: site.text?.types, photos: site.photos, photoDir: site.photoDir, photoSizes: site.photoSizes,
+  };
+  const reduce = matchMedia('(prefers-reduced-motion: reduce)');
+  const gsap = () => (reduce.matches ? null : window.gsap);
+  const stage = document.querySelector('[data-hero-stage]');
+  const section = {
+    status: document.querySelector('[data-preview-status]'),
+    actions: document.querySelector('[data-preview-actions]'),
+    phone: document.querySelector('.pv-phone'),
+    desk: document.querySelector('.pv-desk'),
+  };
+  let busy = false;
+
+  async function answer(text) {
+    const basic = extra => ({ data: basicPreview(text, site.lang, opts), basic: true, ...extra });
+    if (!site.functionsUrl) return basic();
+    const ctl = new AbortController();
+    const timer = setTimeout(() => ctl.abort(), WAIT);
+    try {
+      const r = await fetch(`${String(site.functionsUrl).replace(/\/$/, '')}/preview`, {
+        method: 'POST', headers: { 'content-type': 'application/json' },
+        body: JSON.stringify({ text, lang: site.lang }), signal: ctl.signal,
+      });
+      if (!r.ok) return basic({ limit: r.status === 429 });
+      return { data: await r.json(), basic: false };
+    } catch {
+      return basic();
+    } finally {
+      clearTimeout(timer);
+    }
+  }
+
+  // the status lines turn while the page is made; resolves once at least BUILD ms have passed
+  function statuses(out) {
+    const lines = T.statuses || [];
+    let i = 0;
+    const show = () => { if (out && lines.length) out.textContent = lines[Math.min(i++, lines.length - 1)]; };
+    show();
+    const timer = setInterval(show, BUILD / Math.max(lines.length, 1));
+    return { min: new Promise(r => setTimeout(r, BUILD)), stop: () => clearInterval(timer) };
+  }
+
+  // the visitor's words write themselves into the hero's bar, the way the gallery's requests do
+  function write(text) {
+    const ask = stage?.querySelector('.hero-ask');
+    const brief = stage?.querySelector('[data-hero-brief]');
+    if (!brief) return;
+    const g = gsap();
+    if (!g) { brief.textContent = text; return; }
+    const n = { v: 0 };
+    ask?.classList.add('is-typing');
+    g.to(n, { v: text.length, duration: Math.min(1.1, .3 + text.length * .015), ease: 'none',
+      onUpdate: () => { brief.textContent = text.slice(0, Math.round(n.v)); },
+      onComplete: () => { ask?.classList.remove('is-typing'); ask?.classList.add('is-thinking'); } });
+  }
+
+  // the page builds: the frame comes up, then its parts one after another, top to foot
+  function build(mount) {
+    const root = mount?.firstElementChild;
+    const g = gsap();
+    if (!root || !g) return;
+    const parts = root.querySelectorAll(':scope > *, :scope > * > *');
+    g.fromTo(root, { autoAlpha: 0, y: 28, scale: .965 }, { autoAlpha: 1, y: 0, scale: 1, duration: 1, ease: 'expo.out', clearProps: 'transform,opacity,visibility' });
+    g.from(parts, { autoAlpha: 0, y: 18, duration: .8, ease: 'expo.out', stagger: .045, delay: .12, clearProps: 'transform,opacity,visibility' });
+  }
+
+  async function run(form) {
+    const field = form.querySelector('[name="text"]');
+    const error = form.querySelector('.field__error');
+    const text = field.value.trim();
+    const wrong = text.length < L.preview_min_chars ? T.too_short : text.length > L.preview_max_chars ? T.too_long : '';
+    if (wrong) {
+      error.textContent = fill(wrong);
+      error.hidden = false;
+      field.setAttribute('aria-invalid', 'true');
+      field.focus();
+      return;
+    }
+    error.hidden = true;
+    field.removeAttribute('aria-invalid');
+    if (busy) return;
+    busy = true;
+    const fromHero = form.matches('[data-try-form]');
+    const out = fromHero ? form.querySelector('[data-try-status]') : section.status;
+    if (section.actions) section.actions.hidden = true;
+    if (fromHero && stage) {
+      document.dispatchEvent(new Event('hero:hold'));
+      // the gallery comes up under the bar, so the page builds where the visitor is looking
+      const nav = document.querySelector('.nav, header')?.offsetHeight || 0;
+      const top = stage.getBoundingClientRect().top + scrollY - nav - 12;
+      if (top > scrollY + 40) scrollTo({ top, behavior: reduce.matches ? 'auto' : 'smooth' });
+      write(text);
+    }
+    const shown = statuses(out);
+    const [result] = await Promise.all([answer(text), shown.min]);
+    shown.stop();
+
+    const centre = stage?.querySelector('[data-hero-product]');
+    try {
+      if (fromHero && centre) {
+        renderPreview(result.data, centre, opts);
+        stage.querySelector('.hero-ask')?.classList.remove('is-thinking', 'is-typing');
+        build(centre);
+      }
+      for (const mount of [section.phone, section.desk]) if (mount) renderPreview(result.data, mount, opts);
+      if (!fromHero) build(section.desk);
+    } catch {
+      // a type with no template: sanitize() falls back to the landing page, so this is a broken page only
+      busy = false;
+      return;
+    }
+    const note = result.limit ? T.limit : result.basic && site.functionsUrl ? T.basic : '';
+    if (out) out.textContent = [fromHero ? T.done : T.result_label, fill(note)].filter(Boolean).join(' ');
+    if (!fromHero && section.actions) section.actions.hidden = false;
+    busy = false;
+  }
+
+  for (const form of document.querySelectorAll('[data-try-form], [data-preview-form]')) {
+    const field = form.querySelector('[name="text"]');
+    const error = form.querySelector('.field__error');
+    if (!field || !error) continue;
+    form.addEventListener('submit', e => { e.preventDefault(); run(form); });
+    field.addEventListener('input', () => {
+      if (error.hidden) return;
+      error.hidden = true;
+      field.removeAttribute('aria-invalid');
+    });
+    // a request in the textarea goes with Enter; Shift+Enter is a new line
+    if (field.tagName === 'TEXTAREA') field.addEventListener('keydown', e => {
+      if (e.key === 'Enter' && !e.shiftKey && !e.isComposing) { e.preventDefault(); form.requestSubmit(); }
+    });
+  }
+  section.actions?.querySelector('[data-preview-retry]')?.addEventListener('click', () => {
+    const field = document.getElementById('pv-input');
+    field?.focus();
+    field?.select();
+  });
+}

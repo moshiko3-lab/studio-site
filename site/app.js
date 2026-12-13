@@ -8,6 +8,7 @@
 // stands still. The hero stops while the tab is hidden or it is off screen, and its pause button holds it.
 
 import { renderPreview } from './preview.js';
+import { live } from './live.js';
 
 const site = readSite();
 const reduce = matchMedia('(prefers-reduced-motion: reduce)');
@@ -213,6 +214,16 @@ function heroCycle() {
     tl.call(() => { slot.centre = next; slot.next = prev; slot.prev = centre; assign(); });
     return tl;
   };
+
+  // a visitor's own page takes the front frame (live.js): the gallery stops for good where it stands
+  document.addEventListener('hero:hold', () => {
+    held = true;
+    active?.kill();
+    active = null;
+    place();
+    ask?.classList.remove('is-typing', 'is-thinking');
+    if (button) button.hidden = true;
+  }, { once: true });
 
   pointerLight(gsap, stage.closest('.hero'));
   place();
@@ -479,6 +490,7 @@ function effects() {
 }
 
 heroCycle();
+live(site);
 reel();
 polish();
 effects();

@@ -5,6 +5,7 @@
    library has no Hebrew faces). Linked after the kit's stylesheets, before components/base.css, as the
    starter orders it. */
 :root {
+  --t-small: 15px;   /* the kit's 14px, one step up: the small print read too small on the dark grounds */
   --p-bg: #f4f1ea; --p-surface: #ebe6dc; --p-ink: #0e0d0c; --p-muted: #5f5a52;
   --p-accent: #7a5f33; --p-accent-ink: #ffffff; --p-action: #0e0d0c; --p-action-ink: #f4f1ea;
   --p-inv-bg: #0a0a0a; --p-inv-surface: #161513; --p-inv-ink: #efe9df; --p-inv-muted: #9a948a;

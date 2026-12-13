@@ -244,6 +244,8 @@ def head(p, sid, h2, lead=None, cls="section-head"):
 
 def render_hero(p):
     h = p.c["hero"]
+    v = p.c["preview"]
+    limits = p.shared["limits"]
     demo = p.shared["hero_cycle"][0]
     brief = fill(p.c["demos"][demo]["brief"], p.c)
     return (
@@ -255,7 +257,18 @@ def render_hero(p):
         f'      <p class="hero__kicker"><span class="dot" aria-hidden="true"></span>{p.t(h["fact"])}</p>\n'
         f'      <h1 id="hero-h">{p.t(h["h1"])}</h1>\n'
         f'      <p class="hero__lead">{p.t(h["sub"])}</p>\n'
-        f'      <div class="btn-row">{p.cta()}<a class="btn btn--secondary" href="#preview">{p.t(h["cta_secondary"])}</a></div>\n'
+        # the live demo on the first screen: one sentence about the business builds its page in the gallery
+        # (live.js); with no script the form is hidden and the WhatsApp button is the way in
+        '      <form class="hero-try" data-try-form data-js-only novalidate>\n'
+        f'        <label class="hero-try__label" for="hero-try">{p.t(v["try_label"])}</label>\n'
+        f'        <div class="hero-try__box"><input id="hero-try" class="hero-try__input" name="text" type="text" autocomplete="off" '
+        f'minlength="{limits["preview_min_chars"]}" maxlength="{limits["preview_max_chars"]}" placeholder="{p.t(v["try_placeholder"])}" '
+        'aria-describedby="hero-try-error">'
+        f'<button class="btn btn--primary hero-try__go" type="submit">{p.t(v["try_submit"])}{ARROW}</button></div>\n'
+        '        <p class="field__error hero-try__error" id="hero-try-error" hidden></p>\n'
+        '        <p class="hero-try__status" role="status" aria-live="polite" data-try-status></p>\n'
+        '      </form>\n'
+        f'      <div class="btn-row hero__order">{p.cta("btn btn--secondary")}</div>\n'
         '    </div>\n'
         '    <div class="hero__media hero__media--ui span-6 start-7" data-ui="" data-visual data-hero-stage>\n'
         # the stage light: a lamp above the gallery through slow haze, its pool on the gallery's floor (kit
@@ -314,6 +327,32 @@ def render_how(p):
         '    </div>\n'
         '  </div>\n'
         '</section>')
+
+
+# three prices in large type, ahead of the full list: the page, the website and the system, at the prices the
+# services section lists (content/shared.json); nothing here is a price of its own
+PRICE_KEYS = ("landing", "website", "app")
+
+
+def render_prices(p):
+    pr, s = p.c["pricing"], p.c["services"]
+    cards = []
+    for key in PRICE_KEYS:
+        item = s["items"][key]
+        amount = p.t(s["from"]).replace("{price}", f'<b class="price__n">{esc(p.price(key))}</b>')
+        cards.append(
+            f'<article class="card price span-4 m-nolift"><h3>{p.t(item["name"])}</h3>'
+            f'<p class="price__from">{amount}</p>'
+            f'<p class="price__days"><span class="sr-only">{p.t(s["delivery_label"])}: </span>{p.t(item["delivery"])}</p>'
+            f'<p class="price__inc">{p.t(item["includes"])}</p>'
+            f'<p class="price__order"><a class="link" href="#order" data-service="{esc(key)}">{p.t(s["order_link"])}'
+            f'<span class="sr-only">: {p.t(item["name"])}</span></a></p></article>')
+    return (
+        '<section class="section prices" id="prices" aria-labelledby="prices-h">\n  <div class="wrap">\n'
+        f'    {head(p, "prices", pr["h2"], pr["lead"])}\n'
+        f'    <div class="grid prices__grid">{"".join(cards)}</div>\n'
+        f'    <p class="prices__all"><a class="link" href="#services">{p.t(pr["all"])}</a></p>\n'
+        '  </div>\n</section>')
 
 
 SERVICE_DEMO = {k: f"svc_{k}" for k in ("landing", "website", "flyer", "posts10", "deck", "app", "automation", "bot")}
@@ -614,16 +653,48 @@ def render_band(p):
     return f'<div class="band" aria-hidden="true">{row("")}{row(" band__row--back")}</div>'
 
 
-def render_intro(p):
-    """The curtain the first visit of a session opens on (fx.js plays it; the head line decides if it shows)."""
-    letters = "".join(f'<span>{esc(ch)}</span>' for ch in p.shared["brand"])
-    return ('<div class="intro" aria-hidden="true"><div class="intro__cols"><i></i><i></i><i></i><i></i><i></i></div>'
-            f'<div class="intro__mid"><p class="intro__brand">{letters}</p>'
-            '<p class="intro__count"><span>000</span></p><i class="intro__line"></i></div></div>\n')
+# the wall: Hero Parallax (21st.dev/@manuarora700/components/hero-parallax) rebuilt for GSAP in fx.js. Three
+# rows of the studio's own products, lying askew and turned back, right themselves as the section comes up and
+# slide apart with the scroll. Fourteen demos in fifteen frames: the one repeat sits rows apart.
+WALL_ROWS = (("h_landing", "svc_flyer", "h_app", "svc_deck", "h_social"),
+             ("svc_website", "h_automation", "s_pilates", "svc_bot", "svc_posts10"),
+             ("svc_app", "h_flyer", "svc_landing", "svc_automation", "svc_deck"))
 
 
-HOME_SECTIONS = (render_hero, render_band, render_how, render_services, render_statement, render_work, render_preview,
-                 render_process, render_faq, render_order)
+def render_wall(p):
+    w = p.c["wall"]
+    def card(demo):
+        kind = p.shared["demos"][demo]["type"]
+        return f'<div class="wall__card"><div class="wall__frame" data-type="{esc(kind)}">{p.product(demo)}</div></div>'
+    rows = "".join(f'<div class="wall__row{" wall__row--back" if i == 1 else ""}">{"".join(card(d) for d in row)}</div>'
+                   for i, row in enumerate(WALL_ROWS))
+    return (
+        '<section class="section wall" id="wall" style="--h: 3; --hm: 2" aria-labelledby="wall-h">\n'
+        f'  <div class="wrap wall__head"><h2 id="wall-h">{p.t(w["h2"])}</h2><p class="wall__lead">{p.t(w["lead"])}</p></div>\n'
+        # decoration: the services section names and prices every one of them
+        f'  <div class="wall__tilt" aria-hidden="true">{rows}</div>\n'
+        '</section>')
+
+
+# the zoom: Zoom Parallax (21st.dev/@shaban/components/zoom-parallax) rebuilt for GSAP in fx.js. Seven products
+# held on one screen grow at seven speeds (4x to 9x) until the landing page in the middle fills the screen.
+ZOOM_TILES = ("h_landing", "svc_website", "h_flyer", "svc_deck", "h_social", "h_app", "svc_bot")
+
+
+def render_zoom(p):
+    z = p.c["zoom"]
+    tiles = "".join(
+        f'<div class="zoom__tile zoom__tile--{i}"><div class="zoom__box" data-type="{esc(p.shared["demos"][d]["type"])}">'
+        f'{p.product(d)}</div></div>' for i, d in enumerate(ZOOM_TILES))
+    return (
+        '<section class="section zoom" id="zoom" aria-labelledby="zoom-h">\n'
+        f'  <div class="wrap zoom__head"><h2 id="zoom-h">{p.t(z["h2"])}</h2><p class="zoom__lead">{p.t(z["lead"])}</p></div>\n'
+        f'  <div class="zoom__track"><div class="zoom__pin" aria-hidden="true">{tiles}</div></div>\n'
+        '</section>')
+
+
+HOME_SECTIONS = (render_hero, render_band, render_wall, render_how, render_prices, render_services, render_statement, render_work,
+                 render_zoom, render_preview, render_process, render_faq, render_order)
 
 
 def render_statement_page(p):
@@ -736,10 +807,6 @@ def head_home(p):
         f'<link rel="stylesheet" href="{b}assets/kit/scenes/product-assembles-into-its-action/scene.css">',
         f'<link rel="stylesheet" href="{b}assets/kit/components/fx-prompt/component.css">',
         f'<link rel="stylesheet" href="{b}assets/fx.css">',
-        # the curtain shows once a session, never under reduced motion or to a headless shot (as the kit's hero)
-        "<script>(()=>{const h=document.documentElement;try{if(matchMedia('(prefers-reduced-motion: reduce)').matches"
-        "||(/HeadlessChrome/.test(navigator.userAgent)&&h.dataset.motion!=='live')||sessionStorage.getItem('abraka-intro'))return;}catch(e){return;}"
-        "h.classList.add('fx-intro');setTimeout(()=>h.classList.add('fx-intro-done'),6000)})()</script>",
     ])
 
 
@@ -787,7 +854,7 @@ def render_page(template, c, page, site_url, functions_url, products):
         "head_home": head_home(p) if p.home else "<script>document.documentElement.classList.add('js')</script>",
         "rtl_css": f'<link rel="stylesheet" href="{p.base}assets/rtl.css">' if values["dir"] == "rtl" else "",
         "ld": structured_data(p) if p.home else "",
-        "nav": (render_intro(p) if p.home else "") + render_nav(p),
+        "nav": render_nav(p),
         "main": "\n".join(fn(p) for fn in HOME_SECTIONS) if p.home else render_statement_page(p),
         "footer": render_footer(p),
         "data": page_data(p) if p.home else "",

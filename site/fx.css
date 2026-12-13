@@ -3,21 +3,6 @@
    fx.js plays all of it; without it (or under reduced motion) every piece rests in a still state that
    still reads: no curtain, a still band, the road drawn whole beside a plain list. */
 
-/* ---------- the curtain (once a session; the head line sets html.fx-intro) */
-.intro { display: none; }
-html.fx-intro:not(.fx-intro-done) { overflow: hidden; }
-html.fx-intro:not(.fx-intro-done) .intro { display: block; position: fixed; inset: 0; z-index: 10000; }
-.intro__cols { position: absolute; inset: 0; display: flex; }
-.intro__cols i { flex: 1; margin-inline-end: -1px; background: #0a0a0a; }
-.intro__mid { position: absolute; inset: 0; display: grid; place-content: center; justify-items: center; gap: 22px; color: #efe9df; }
-.intro__brand { display: flex; margin: 0; overflow: clip; direction: ltr; padding-bottom: .06em;
-  font: 300 clamp(64px, 11vw, 168px)/1 var(--font-display); letter-spacing: -.025em; }
-.intro__brand span { display: inline-block; }
-.intro__count { margin: 0; overflow: clip; font: 400 12px/1.2 var(--font-mono); letter-spacing: .32em; color: #9a948a; font-variant-numeric: tabular-nums; }
-.intro__count span { display: inline-block; }
-.intro__line { display: block; width: min(280px, 56vw); height: 1px; background: #c9b48a; box-shadow: 0 0 14px #c9b48a; transform: scaleX(0); transform-origin: 0 50%; }
-[dir="rtl"] .intro__line { transform-origin: 100% 50%; }
-
 /* ---------- the band: the services' names in two rows running against each other */
 .band { position: relative; overflow: clip; direction: ltr; padding-block: clamp(20px, 3.2vw, 44px); background: #0a0a0a; color: #efe9df;
   border-top: 1px solid rgb(239 233 223 / .07); }
@@ -29,11 +14,11 @@ html.fx-intro:not(.fx-intro-done) .intro { display: block; position: fixed; inse
 .band__run { display: flex; flex: none; align-items: center; }
 .band__run span { padding-inline: .3em; white-space: nowrap; font: 300 clamp(46px, 7.4vw, 120px)/1.08 var(--font-display); letter-spacing: -.025em; }
 .band__run i { font-style: normal; font-size: clamp(16px, 1.8vw, 28px); color: #c9b48a; text-shadow: 0 0 16px rgb(201 180 138 / .6); }
-.band__row--back span { color: transparent; -webkit-text-stroke: 1px rgb(239 233 223 / .5); }
+.band__row--back span { color: transparent; -webkit-text-stroke: 1.3px rgb(239 233 223 / .82); }
 .band__row--back { transform: translateX(-25%); }   /* at rest the two rows start out of step */
 
 /* ---------- the road (#process): a night map tilted away from the eye, a light driving along it */
-main > #process.road { --ink: #efe9df; --muted: #9a948a; --line: rgb(239 233 223 / .12); --bg: #070706; --surface: #141311; --card: #141311;
+main > #process.road { --ink: #efe9df; --muted: #bdb6aa; --line: rgb(239 233 223 / .12); --bg: #070706; --surface: #141311; --card: #141311;
   --accent: #c9b48a; --action: #efe9df; --action-ink: #0a0a0a;
   position: relative; isolation: isolate; padding: 0; color: var(--ink); background: #070706; }
 .road__pin { position: sticky; top: 0; height: 100vh; height: 100svh; display: flex; align-items: center;
@@ -47,9 +32,9 @@ main > #process.road { --ink: #efe9df; --muted: #9a948a; --line: rgb(239 233 223
 .road__steps::after { height: calc((100% - 8px) * var(--road-p, 1)); background: var(--accent); box-shadow: 0 0 12px var(--accent); }
 .road__step { display: grid; grid-template-columns: auto minmax(0, 1fr); gap: 16px; transition: opacity .7s cubic-bezier(.22, 1, .36, 1); }
 .road__no { padding-top: .3em; font: 400 12px/1.4 var(--font-mono); letter-spacing: .16em; color: var(--accent); }
-.road__step h3 { margin: 0 0 6px; font-size: clamp(18px, 1.45vw, 22px); color: var(--ink); }
-.road__step p { margin: 0; max-width: 44ch; font-size: 15px; line-height: 1.55; color: var(--muted); }
-.road.is-live .road__step { opacity: .32; }
+.road__step h3 { margin: 0 0 6px; font-size: clamp(19px, 1.6vw, 24px); color: var(--ink); }
+.road__step p { margin: 0; max-width: 44ch; font-size: 16.5px; line-height: 1.6; color: var(--muted); }
+.road.is-live .road__step { opacity: .62; }
 .road.is-live .road__step.is-on { opacity: 1; }
 
 .road__stage { position: relative; height: 100%; max-height: 860px; min-height: 0; overflow: hidden; border-radius: var(--r-lg);
@@ -118,7 +103,7 @@ main > #process.road:not(.is-live) { height: auto; min-height: 100vh; min-height
   .road.is-live .road__steps::before, .road.is-live .road__steps::after { display: none; }
   .road.is-live .road__step { grid-area: 1 / 1; opacity: 0; transform: translateY(10px); transition: opacity .5s ease, transform .5s ease; }
   .road.is-live .road__step.is-on { opacity: 1; transform: none; }
-  .road__step p { font-size: 14px; }
+  .road__step p { font-size: 15.5px; }
   .road__sign { width: min(78%, 320px); }
   .road:not(.is-live) .road__stage { height: 64svh; }
 }
@@ -136,3 +121,53 @@ html .cursor-ring.is-view { width: 96px; height: 96px; margin: -48px 0 0 -48px; 
 html .cursor-ring.is-view svg { opacity: 1; transform: none; }
 
 @media (prefers-reduced-motion: reduce) { .road__stage::before { animation: none; } }
+
+/* ---------- the wall (#wall): Hero Parallax from 21st.dev (@manuarora700), rebuilt; fx.js moves it.
+   Three rows of the studio's products under a large heading, on the band's black. */
+main > #wall.wall { --ink: #efe9df; --muted: #bdb6aa; --card-w: clamp(220px, 33vw, 480px); --card-h: calc(var(--card-w) * .8); --wall-gap: clamp(20px, 5.5vw, 80px);
+  position: relative; isolation: isolate; overflow: hidden; padding: 0 0 clamp(48px, 8vh, 96px); color: var(--ink); background: #0a0a0a;
+  perspective: 1000px; }
+main > #wall.wall:not(.is-live) { height: auto; min-height: 100vh; min-height: 100svh; }
+.wall__head { position: relative; z-index: 2; padding-block: calc(var(--nav) + clamp(40px, 11vh, 140px)) clamp(40px, 9vh, 112px); }
+.wall__head h2 { max-width: 13ch; margin: 0; color: var(--ink); font-size: clamp(40px, 6vw, 96px); line-height: 1; }
+.wall__lead { max-width: 52ch; margin: clamp(18px, 3vh, 32px) 0 0; color: var(--muted); font-size: var(--t-lead); line-height: 1.55; }
+/* the kit stretches a section's .wrap to the section's height: the heading keeps its own here */
+main > #wall > .wall__head, main > #zoom > .zoom__head { flex: none; height: auto; min-height: 0; }
+.wall__tilt { display: grid; grid-template-columns: minmax(0, 1fr); gap: var(--wall-gap); transform-origin: 50% 50%; }
+.wall__row { display: flex; min-width: 0; gap: var(--wall-gap); }
+.wall__row:not(.wall__row--back) { flex-direction: row-reverse; }
+.wall__card { flex: none; width: var(--card-w); height: var(--card-h); }
+.wall__frame { position: relative; display: grid; height: 100%; overflow: hidden; container-type: size; border-radius: 14px;
+  background: radial-gradient(120% 90% at 50% 0%, #22201c, #121110 70%);
+  box-shadow: inset 0 0 0 1px rgb(239 233 223 / .07), 0 40px 70px -40px rgb(0 0 0 / .9);
+  transition: transform .6s cubic-bezier(.22, 1, .36, 1), box-shadow .6s cubic-bezier(.22, 1, .36, 1); }
+.wall__card:hover .wall__frame { transform: translateY(-20px); box-shadow: inset 0 0 0 1px rgb(201 180 138 / .35), 0 50px 80px -40px rgb(0 0 0 / .95); }
+
+/* the products in the wall's and the zoom's frames: pages fill the frame from the top like a screen,
+   the deck and the flow stand whole, the flyer, the post and the chat stand upright in the middle */
+:is(.wall__frame, .zoom__box) > .pd { --pd-fs: calc(100cqw * .027); width: 100%; min-height: 100%; align-self: start; border-radius: 0; border: 0; box-shadow: none; }
+:is(.wall__frame, .zoom__box)[data-type="deck"] > .pd { --pd-fs: calc(100cqw * .03); min-height: 0; align-self: center; width: 86%; justify-self: center; }
+:is(.wall__frame, .zoom__box)[data-type="automation"] > .pd { --pd-fs: calc(100cqw * .034); min-height: 0; align-self: center; width: 84%; justify-self: center; }
+:is(.wall__frame, .zoom__box)[data-type="flyer"] > .pd { --pd-fs: 2.2cqh; width: auto; height: 88cqh; min-height: 0; aspect-ratio: 4 / 5; align-self: center; justify-self: center; }
+:is(.wall__frame, .zoom__box)[data-type="flyer"] .pd-sheet { height: 100%; }
+:is(.wall__frame, .zoom__box)[data-type="social"] > .pd { --w: min(56cqh, 88cqw); --pd-fs: calc(var(--w) * .045); width: var(--w); min-height: 0; align-self: start; justify-self: center; margin-top: 6cqh; }
+:is(.wall__frame, .zoom__box)[data-type="chat"] > .pd { --w: min(62cqh, 88cqw); --pd-fs: calc(var(--w) * .046); width: var(--w); min-height: 0; align-self: start; justify-self: center; margin-top: 6cqh; }
+
+/* ---------- the zoom (#zoom): Zoom Parallax from 21st.dev (@shaban), rebuilt; fx.js grows the frames.
+   Seven frames on one held screen; at the end the landing page in the middle fills it. */
+main > #zoom.zoom { --ink: #efe9df; --muted: #bdb6aa; height: auto; min-height: 0; padding: 0; color: var(--ink); background: #070706; }
+.zoom__head { padding-block: calc(var(--nav) + clamp(32px, 7vh, 88px)) clamp(28px, 5vh, 56px); }
+.zoom__head h2 { max-width: 16ch; margin: 0; color: var(--ink); font-size: clamp(40px, 6vw, 96px); line-height: 1; }
+.zoom__lead { max-width: 52ch; margin: clamp(18px, 3vh, 32px) 0 0; color: var(--muted); font-size: var(--t-lead); line-height: 1.55; }
+.zoom__pin { position: relative; height: 100vh; height: 100svh; overflow: hidden; }
+.zoom.is-live .zoom__track { height: 300vh; height: 300svh; }
+.zoom.is-live .zoom__pin { position: sticky; top: 0; }
+.zoom__tile { position: absolute; inset: 0; display: flex; align-items: center; justify-content: center; pointer-events: none; }
+.zoom__box { position: relative; display: grid; width: 25vw; height: 25svh; overflow: hidden; container-type: size;
+  background: radial-gradient(120% 90% at 50% 0%, #22201c, #121110 70%); box-shadow: 0 30px 60px -30px rgb(0 0 0 / .9); }
+.zoom__tile--1 .zoom__box { top: -30svh; inset-inline-start: 5vw; width: 35vw; height: 30svh; }
+.zoom__tile--2 .zoom__box { top: -10svh; inset-inline-start: -25vw; width: 20vw; height: 45svh; }
+.zoom__tile--3 .zoom__box { inset-inline-start: 27.5vw; width: 25vw; height: 25svh; }
+.zoom__tile--4 .zoom__box { top: 27.5svh; inset-inline-start: 5vw; width: 20vw; height: 25svh; }
+.zoom__tile--5 .zoom__box { top: 27.5svh; inset-inline-start: -22.5vw; width: 30vw; height: 25svh; }
+.zoom__tile--6 .zoom__box { top: 22.5svh; inset-inline-start: 25vw; width: 15vw; height: 15svh; }

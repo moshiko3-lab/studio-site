@@ -1,10 +1,10 @@
-// The loud layer (fx.css holds its looks): the curtain a session opens on, the band of service names
+// The loud layer (fx.css holds its looks): the band of service names
 // that runs with the scroll, the night road the three steps are driven along, the scroll line at the
-// top, and cards that lean with the speed of the scroll.
+// top, and cards that lean with the speed of the scroll. Two scroll scenes come from 21st.dev library
+// components, rebuilt here without React: the wall (Hero Parallax) and the zoom (Zoom Parallax).
 //
 // It needs GSAP and its ScrollTrigger plugin (vendor/). Under reduced motion, or
-// without them, nothing here runs: the curtain never shows (the head line does not set it), the band
-// stands still and the road lies drawn beside its plain list.
+// without them, nothing here runs: the band stands still and the road lies drawn beside its plain list.
 
 const gsap = window.gsap;
 const ST = window.ScrollTrigger;
@@ -14,28 +14,6 @@ const rtl = html.dir === 'rtl';
 
 /** The scroll's speed in px/s, shared by the band and the lean; eased back to zero between scrolls. */
 const speed = { v: 0 };
-
-function intro() {
-  if (!html.classList.contains('fx-intro') || html.classList.contains('fx-intro-done')) return;
-  const el = document.querySelector('.intro');
-  const done = () => {
-    html.classList.add('fx-intro-done');
-    try { sessionStorage.setItem('abraka-intro', '1'); } catch { /* private mode */ }
-    document.dispatchEvent(new Event('hero:turn'));      // the headline's gleam as the curtain clears
-    ST?.refresh();
-  };
-  if (!el || !gsap) return done();
-  const count = el.querySelector('.intro__count span');
-  const n = { v: 0 };
-  gsap.timeline({ onComplete: done })
-    .from(el.querySelectorAll('.intro__brand span'), { yPercent: 115, duration: 1, stagger: .055, ease: 'expo.out' })
-    .from(count, { yPercent: 120, duration: .6, ease: 'expo.out' }, .2)
-    .to(n, { v: 100, duration: 1.35, ease: 'power2.inOut', onUpdate: () => { count.textContent = String(Math.round(n.v)).padStart(3, '0'); } }, .25)
-    .to(el.querySelector('.intro__line'), { scaleX: 1, duration: 1.35, ease: 'power2.inOut' }, '<')
-    .to(el.querySelector('.intro__mid'), { yPercent: -14, autoAlpha: 0, duration: .55, ease: 'power3.in' }, '+=.12')
-    .to(el.querySelectorAll('.intro__cols i'), { yPercent: -100, duration: 1.05, ease: 'expo.inOut',
-      stagger: { each: .075, from: rtl ? 'end' : 'start' } }, '-=.2');
-}
 
 function scrollSpeed() {
   ST.create({
@@ -176,6 +154,36 @@ function road() {
   draw(0);
 }
 
+/* The wall (Hero Parallax from 21st.dev, rebuilt): the three rows lie askew and turned back while the
+   section comes up, right themselves over its first fifth, and slide apart all the way through, the middle
+   row the other way. Distances follow the screen (on 1440 x 900: 700px down, 1000px across). */
+function wall() {
+  const sec = document.querySelector('#wall');
+  if (!sec) return;
+  sec.classList.add('is-live');
+  const side = rtl ? -1 : 1;
+  const across = () => Math.max(innerWidth * .7, 420);
+  const tl = gsap.timeline({ defaults: { ease: 'none' },
+    scrollTrigger: { trigger: sec, start: 'top top', end: 'bottom top', scrub: .6, invalidateOnRefresh: true } });
+  tl.fromTo(sec.querySelector('.wall__tilt'),
+    { rotateX: 15, rotateZ: 20 * side, y: () => -.78 * innerHeight, autoAlpha: .2 },
+    { rotateX: 0, rotateZ: 0, y: () => .56 * innerHeight, autoAlpha: 1, duration: .2 }, 0);
+  sec.querySelectorAll('.wall__row').forEach((row, i) =>
+    tl.fromTo(row, { x: 0 }, { x: () => (i % 2 ? -1 : 1) * side * across(), duration: 1 }, 0));
+}
+
+/* The zoom (Zoom Parallax from 21st.dev, rebuilt): while the stage is held, the seven frames grow from the
+   middle of the screen at seven speeds; the landing page in the middle ends filling the screen. */
+function zoom() {
+  const sec = document.querySelector('#zoom');
+  if (!sec) return;
+  sec.classList.add('is-live');
+  const scales = [4, 5, 6, 5, 6, 8, 9];
+  const tl = gsap.timeline({ defaults: { ease: 'none' },
+    scrollTrigger: { trigger: sec.querySelector('.zoom__track'), start: 'top top', end: 'bottom bottom', scrub: .5 } });
+  sec.querySelectorAll('.zoom__tile').forEach((tile, i) => tl.fromTo(tile, { scale: 1 }, { scale: scales[i], duration: 1 }, 0));
+}
+
 function progress() {
   const bar = document.createElement('div');
   bar.className = 'fx-progress';
@@ -194,12 +202,11 @@ function lean() {
 
 if (gsap && ST && !reduce) {
   gsap.registerPlugin(ST);
-  intro();
   scrollSpeed();
   band();
+  wall();
+  zoom();
   road();
   progress();
   lean();
-} else {
-  html.classList.add('fx-intro-done');
 }

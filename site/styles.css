@@ -408,7 +408,7 @@ html.js [data-nojs] { display: none !important; }
   .chip span { padding-inline: 12px; font-size: 14px; }
   .wizard .field textarea, .lead-form .field textarea { min-height: 72px; }
   .wz-set legend { margin-bottom: var(--s-2); }
-  .wz-send p, .lead-form > p.t-small { font-size: 13px; }
+  .wz-send p, .lead-form > p.t-small { font-size: 14px; }
 }
 /* a phone: the form on the page ground, its fields full width, no second box around them */
 @media (max-width: 639px) { .lead-form, .lead-form .field-row { grid-template-columns: minmax(0, 1fr); gap: 12px; } .lead-form { padding: 0; background: none; border-radius: 0; } .order-phone { padding-top: var(--s-5); } .phone { height: auto; min-height: 260px; } }
@@ -558,7 +558,7 @@ footer.closing[data-screen="free"] { height: auto; min-height: 0; }
 @property --glow { syntax: '<color>'; inherits: true; initial-value: #c9b48a; }
 main > #services.is-reel {
   --seg: 62vh;
-  --ink: #efe9df; --muted: #9a948a; --line: rgb(239 233 223 / .12); --bg: #0a0a0a; --card: #161513; --accent: #c9b48a; --action: #efe9df; --action-ink: #0a0a0a;
+  --ink: #efe9df; --muted: #bdb6aa; --line: rgb(239 233 223 / .12); --bg: #0a0a0a; --card: #161513; --accent: #c9b48a; --action: #efe9df; --action-ink: #0a0a0a;
   height: calc(100vh + (var(--n, 8) - 1) * var(--seg)); padding: 0; color: var(--ink);
   background: #0a0a0a; transition: --glow 1.8s ease;
 }
@@ -614,7 +614,7 @@ main > #services.is-reel > .wrap::before { content: ""; grid-area: stage; z-inde
 #services .svc__product.is-building *, #services .svc__product.is-building *::before, #services .svc__product.is-building *::after { animation: none !important; }
 
 /* ---------- the header: dark glass over every section, so the dark hero runs up under it */
-.nav { --ink: #efe9df; --muted: #9a948a; --line: rgb(239 233 223 / .1); --bg: #0a0a0a; --surface: #161513; --card: #161513;
+.nav { --ink: #efe9df; --muted: #bdb6aa; --line: rgb(239 233 223 / .1); --bg: #0a0a0a; --surface: #161513; --card: #161513;
   --accent: #c9b48a; --action: #efe9df; --action-ink: #0a0a0a; background: transparent; }
 /* the glass is a layer of its own: a backdrop-filter on the header itself would make it the box its
    full-screen phone menu (position: fixed) is placed in, and cut the menu to the header's height */
@@ -631,7 +631,7 @@ main > #services.is-reel > .wrap::before { content: ""; grid-area: stage; z-inde
    back on either side, standing on a dark floor that reflects them. app.js turns the gallery: the next
    request types itself into the bar and the piece it names comes round to the front. */
 @property --ang { syntax: '<angle>'; inherits: false; initial-value: 0deg; }
-.hero.hero--split { --ink: #efe9df; --muted: #9a948a; --line: rgb(239 233 223 / .12); --bg: #0a0a0a; --surface: #161513; --card: #161513;
+.hero.hero--split { --ink: #efe9df; --muted: #bdb6aa; --line: rgb(239 233 223 / .12); --bg: #0a0a0a; --surface: #161513; --card: #161513;
   --accent: #c9b48a; --action: #efe9df; --action-ink: #0a0a0a;
   position: relative; isolation: isolate; overflow: clip; color: var(--ink); background: #0a0a0a; height: auto; min-height: 100vh; min-height: 100svh; padding-bottom: 0; }
 .hero.hero--split::before { content: ""; position: absolute; inset: 0; z-index: -1; pointer-events: none; background:
@@ -639,8 +639,8 @@ main > #services.is-reel > .wrap::before { content: ""; grid-area: stage; z-inde
   radial-gradient(1400px 520px at 50% 100%, rgb(255 238 214 / .07), transparent 70%); }
 .hero.hero--split .hero__grid { grid-template-columns: minmax(0, 1fr); justify-items: center; text-align: center; row-gap: 0; }
 .hero.hero--split .hero__text { grid-column: 1 / -1; max-width: 1040px; margin-inline: auto; display: grid; justify-items: center; }
-.hero.hero--split .hero__kicker { font-size: 12px; letter-spacing: .22em; text-transform: uppercase; color: var(--muted); }
-[lang="he"] .hero.hero--split .hero__kicker { letter-spacing: .04em; font-size: 13px; }
+.hero.hero--split .hero__kicker { font-size: 13px; letter-spacing: .2em; text-transform: uppercase; color: var(--muted); }
+[lang="he"] .hero.hero--split .hero__kicker { letter-spacing: .04em; font-size: 14.5px; }
 .hero.hero--split .hero__kicker .dot { background: var(--accent); }
 .hero.hero--split h1 { font-weight: 300; font-size: clamp(46px, 6.2vw, 100px); line-height: 1.02; letter-spacing: -0.025em; color: var(--ink); margin-top: 22px; text-wrap: balance; }
 [lang="he"] .hero.hero--split h1 { letter-spacing: -0.01em; }
@@ -649,6 +649,26 @@ main > #services.is-reel > .wrap::before { content: ""; grid-area: stage; z-inde
 .hero.hero--split .btn--primary { height: 54px; padding-inline: 30px; box-shadow: 0 0 0 1px rgb(255 255 255 / .1), 0 18px 50px -18px rgb(255 238 214 / .35); }
 .hero.hero--split .btn--secondary { background: none; border: 0; color: var(--ink); padding-inline: 0; box-shadow: inset 0 -1px 0 rgb(239 233 223 / .4); border-radius: 0; height: auto; min-height: 44px; padding-block: 4px; }
 .hero.hero--split .btn--secondary::after { content: none; }
+/* the live demo on the first screen (live.js): one sentence in a lit pill, its button inside it; the
+   visitor's page then builds in the gallery's front frame. With no script the form is hidden. */
+.hero.hero--split .hero-try { width: min(660px, 100%); margin-top: 32px; display: grid; gap: 12px; }
+.hero-try__label { font-size: 15px; line-height: 1.5; color: var(--ink); text-align: center; }
+.hero-try__box { display: flex; align-items: center; gap: 8px; padding: 6px; padding-inline-start: 24px; border-radius: 999px;
+  background: rgb(22 21 19 / .86); box-shadow: inset 0 0 0 1px rgb(239 233 223 / .18), 0 30px 70px -34px rgb(0 0 0 / .95);
+  transition: box-shadow .4s cubic-bezier(.22, 1, .36, 1); }
+.hero-try__box:focus-within { box-shadow: inset 0 0 0 1px #c9b48a, 0 0 0 4px rgb(201 180 138 / .2), 0 30px 70px -34px rgb(0 0 0 / .95); }
+.hero-try__input { flex: 1; min-width: 0; height: 50px; padding: 0; border: 0; background: none; color: var(--ink); font: inherit; font-size: 17px; font-weight: 300; outline: none; }
+.hero-try__input::placeholder { color: #a39d93; opacity: 1; }
+.hero.hero--split .hero-try__go { flex: none; height: 50px; padding-inline: 26px; border-radius: 999px; }
+.hero-try__error { margin: 0; color: #f2b29e; font-size: 14px; text-align: center; }
+.hero-try__status { min-height: 1.5em; margin: 0; color: #d9c69e; font-size: 14px; line-height: 1.5; text-align: center; }
+.hero-try__status:empty { min-height: 0; }
+.hero.hero--split .hero__order { margin-top: 14px; }
+@media (max-width: 639px) {
+  .hero-try__box { flex-direction: column; align-items: stretch; padding: 8px; border-radius: 24px; }
+  .hero-try__input { padding-inline: 14px; }
+  .hero.hero--split .hero-try__go { width: 100%; justify-content: center; }
+}
 /* the gallery: three frames of one size, the one on show in the flow and its two neighbours placed on it
    (absolute, from the same foot), turned back on either side; app.js moves them with transforms only */
 .hero.hero--split .hero__media.hero__media--ui { --gw: min(560px, 80vw); --gh: clamp(420px, 56vh, 560px); --gpad: clamp(80px, 12vh, 140px); --side-x: 72;
@@ -685,7 +705,7 @@ main > #services.is-reel > .wrap::before { content: ""; grid-area: stage; z-inde
 
 /* ---------- the dark bands (#preview, the closing): the lit ground turns to warm charcoal there, so the
    samples stand on it like pieces on a gallery wall; the closing is the night itself */
-.ground-inverse { --ground-bg: #141311; --ground-surface: #1c1b18; --ground-ink: #efe9df; --ground-muted: #9a948a; --ground-accent: #c9b48a; --line: rgb(239 233 223 / .12); }
+.ground-inverse { --ground-bg: #141311; --ground-surface: #1c1b18; --ground-ink: #efe9df; --ground-muted: #bdb6aa; --ground-accent: #c9b48a; --line: rgb(239 233 223 / .12); }
 footer.footer--statement.ground-inverse { --ground-bg: #0a0a0a; --ground-surface: #161513; }
 html footer.footer--statement.ground-inverse { --action: #efe9df; --action-ink: #0a0a0a; }
 
@@ -716,3 +736,16 @@ html footer.footer--statement.ground-inverse { --action: #efe9df; --action-ink: 
 /* the stage light reaches past the gallery's box to the screen's edges (the hero clips it) */
 .hero.hero--split .hero__media.hero__media--ui { overflow: visible; }
 .hero.hero--split .hero__text { position: relative; z-index: 2; }
+
+/* ---------- three prices in large type (#prices), ahead of the full list: the number is the picture */
+#prices .prices__grid { align-items: stretch; }
+#prices .price { display: flex; flex-direction: column; gap: 14px; padding: clamp(24px, 2.6vw, 40px); border-top: 2px solid #c9b48a; }
+#prices .price h3 { margin: 0; font-size: clamp(20px, 1.6vw, 24px); }
+#prices .price__from { margin: 0; font-size: clamp(18px, 1.4vw, 22px); line-height: 1; color: var(--muted); }
+#prices .price__n { font: 300 clamp(64px, 7.2vw, 120px)/.95 var(--font-display); letter-spacing: -.03em; color: var(--ink); font-variant-numeric: lining-nums; }
+#prices .price__days { margin: 0; font-size: 16px; font-weight: 500; color: var(--ink); }
+#prices .price__inc { margin: 0; font-size: 16px; line-height: 1.6; color: var(--muted); }
+#prices .price__order { margin: auto 0 0; padding-top: 8px; }
+#prices .prices__all { margin: clamp(24px, 4vh, 40px) 0 0; font-size: 17px; }
+#prices .price > * { align-self: stretch; text-align: start; }
+@media (max-width: 639px) { #prices .price { padding: 24px 22px; gap: 10px; } #prices .price__n { font-size: 60px; } }

@@ -53,6 +53,15 @@
       "state": "Preview ready"
     }
   },
+  "wall": {
+    "h2": "Everything you can order, in motion",
+    "lead": "Landing pages, websites, flyers, posts, decks, apps, automations and chat bots. These are samples; yours is built from your brief."
+  },
+  "pricing": {
+    "h2": "What it costs",
+    "lead": "Three starting points: a page, a website and a system. The other services and prices follow below.",
+    "all": "All services and prices"
+  },
   "services": {
     "h2": "Services and prices",
     "lead": "Starting prices in dollars. Design work includes two rounds of changes.",
@@ -134,6 +143,10 @@
       }
     }
   },
+  "zoom": {
+    "h2": "Every detail, up close",
+    "lead": "Colors, fonts and photographs chosen for each business. Scroll, and it comes closer until the page fills the screen."
+  },
   "preview": {
     "h2": "Say it. It appears.",
     "lead": "Write in English, Hebrew or Spanish. The preview is built in the language you wrote in, in a few seconds.",
@@ -161,7 +174,11 @@
     "limit": "A basic preview: you have reached {previews_per_hour} previews this hour. Try again in an hour.",
     "too_short": "Write at least {preview_min} characters: what the business is, and what it needs.",
     "too_long": "Up to {preview_max} characters. Shorten it a little and try again.",
-    "nojs": "The live preview needs JavaScript. You can send us the request on WhatsApp directly."
+    "nojs": "The live preview needs JavaScript. You can send us the request on WhatsApp directly.",
+    "try_label": "Tell us your business in one sentence, and watch its page build here",
+    "try_placeholder": "For example: a barber shop in Haifa",
+    "try_submit": "Build my page",
+    "done": "This is your page, in a basic version. A person builds the real one."
   },
   "preview_basic": {
     "business": "Your business",
