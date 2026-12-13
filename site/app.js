@@ -10,6 +10,7 @@
 import { renderPreview } from './preview.js';
 import { live } from './live.js';
 import { gallery } from './gallery.js';
+import { sphere } from './sphere.js';
 import { heroSea } from './sea.js';
 import { heroOcean } from './ocean.js';
 
@@ -535,7 +536,9 @@ function effects() {
 }
 heroCycle();
 live(site);
-try { gallery(); } catch (e) { console.warn('app: gallery', e); }
+let ball = false;
+try { ball = sphere(); } catch (e) { console.warn('app: sphere', e); }
+if (!ball) try { gallery(); } catch (e) { console.warn('app: gallery', e); }
 reel();
 polish();
 effects();

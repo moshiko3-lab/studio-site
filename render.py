@@ -787,7 +787,10 @@ def render_wall(p):
     return (
         '<section class="section gallery" id="wall" style="--h: 1; --hm: 1" aria-labelledby="wall-h">\n'
         f'  <div class="wrap gallery__head">{head(p, "wall", w["h2"], w["lead"])}'
-        f'<p class="gallery__hint" aria-hidden="true"><span class="gallery__hand"></span>{p.t(w["hint"])}</p></div>\n'
+        f'<div class="gallery__acts"><p class="gallery__hint" aria-hidden="true"><span class="gallery__hand"></span>{p.t(w["hint"])}</p>'
+        # the full screen (sphere.js): shown only once the ball is drawn
+        f'<button type="button" class="btn btn--secondary gallery__open" data-gallery-open>{p.t(w["open"])}</button></div></div>\n'
+        f'  <button type="button" class="gallery__close" data-gallery-close hidden><span aria-hidden="true"></span>{p.t(w["close"])}</button>\n'
         # the samples are decoration here (the services section names and prices every kind): the plane is one
         # named stop for the keyboard, its cards hidden from screen readers
         f'  <div class="gal" data-gallery data-cols="{GALLERY_COLS}" tabindex="0" role="region" aria-label="{p.t(w["label"])}">'

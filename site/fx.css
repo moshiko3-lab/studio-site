@@ -181,3 +181,44 @@ main > #zoom > .zoom__head { flex: none; height: auto; min-height: 0; }
 .zoom__tile--4 .zoom__box { top: 27.5svh; inset-inline-start: 5vw; width: 20vw; height: 25svh; }
 .zoom__tile--5 .zoom__box { top: 27.5svh; inset-inline-start: -22.5vw; width: 30vw; height: 25svh; }
 .zoom__tile--6 .zoom__box { top: 22.5svh; inset-inline-start: 25vw; width: 15vw; height: 15svh; }
+
+/* ---------- the desk as a ball (sphere.js): the canvas fills the whole screen, the heading lies over its
+   foot on a shade, the full screen fixes the section over the page */
+main > #wall.gallery.is-sphere { position: relative; display: block; height: 100svh; min-height: 560px; background: #0b0c0d; }
+#wall.is-sphere .gal { position: absolute; inset: 0; min-height: 0; perspective: none; -webkit-mask: none; mask: none; }
+#wall.is-sphere .gal__plane { display: none; }
+#wall.is-sphere .gal__ball { position: absolute; inset: 0; display: block; width: 100%; height: 100%; }
+#wall.is-sphere .gal.is-over { cursor: zoom-in; }
+#wall.is-sphere .gal.is-dragging { cursor: grabbing; }
+#wall.is-sphere .gal:focus-visible { outline-offset: -10px; }
+main > #wall.is-sphere > .gallery__head { position: absolute; z-index: 2; inset: auto 0 0; padding-block: 0 clamp(28px, 6vh, 64px); pointer-events: none; }
+/* the shade under the heading spans the whole width (the heading itself keeps to the page's column) */
+main > #wall.is-sphere::after { content: ""; position: absolute; z-index: 1; inset: auto 0 0; height: min(58%, 460px); pointer-events: none;
+  background: linear-gradient(to top, rgb(11 12 13 / .95) 0%, rgb(11 12 13 / .78) 42%, transparent); }
+#wall.is-immersive::after { content: none; }
+#wall.is-sphere .gallery__head .t-lead { color: rgb(244 240 232 / .78); }
+#wall.is-sphere .gallery__head :is(button, a) { pointer-events: auto; }
+.gallery__acts { display: flex; align-items: center; gap: 14px; flex: none; }
+.gallery__open { display: none; }
+#wall.is-sphere .gallery__open { display: inline-flex; }
+#wall.is-sphere .gallery__hint { background: rgb(11 12 13 / .5); backdrop-filter: blur(8px); -webkit-backdrop-filter: blur(8px); }
+.gallery__close { position: absolute; z-index: 3; top: calc(var(--frame-w, 0px) + 18px); inset-inline-end: calc(var(--frame-w, 0px) + 18px); display: inline-flex; align-items: center; gap: 10px;
+  min-height: 48px; padding: 0 20px; border: 1px solid rgb(244 240 232 / .18); border-radius: 999px; background: rgb(11 12 13 / .66); color: #f4f0e8;
+  backdrop-filter: blur(10px); -webkit-backdrop-filter: blur(10px); font: 500 15px/1 var(--font-sans, inherit); cursor: pointer; transition: background-color .2s ease, transform .2s ease; }
+.gallery__close:hover { background: rgb(29 143 184 / .5); }
+.gallery__close:active { transform: scale(.97); }
+.gallery__close span { width: 14px; height: 14px; background: currentColor;
+  -webkit-mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 14 14'%3E%3Cpath d='M1 1l12 12M13 1 1 13' stroke='%23000' stroke-width='1.8' stroke-linecap='round'/%3E%3C/svg%3E") center / contain no-repeat;
+  mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 14 14'%3E%3Cpath d='M1 1l12 12M13 1 1 13' stroke='%23000' stroke-width='1.8' stroke-linecap='round'/%3E%3C/svg%3E") center / contain no-repeat; }
+.gallery__close[hidden] { display: none; }
+main > #wall.is-sphere.is-immersive { position: fixed; inset: 0; z-index: 200; height: 100dvh; min-height: 0; }
+#wall.is-immersive > .gallery__head { display: none; }
+html.gal-open { overflow: hidden; }
+/* a finger needs no word about arrow keys: on touch the full-screen button stands alone */
+@media (pointer: coarse) { #wall.is-sphere .gallery__hint { display: none; } }
+html.gal-open .nav { visibility: hidden; }
+@media (max-width: 639px) {
+  main > #wall.is-sphere > .gallery__head { padding-block: 90px 28px; }
+  #wall.is-sphere .gallery__acts { width: 100%; }
+  #wall.is-sphere .gallery__head h2 { font-size: clamp(30px, 8.4vw, 40px); }
+}
