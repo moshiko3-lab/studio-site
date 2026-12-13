@@ -48,7 +48,7 @@ vec3 camRay(vec2 q, float lv) {
 
 float waterline(float x, float t) {
   float near = exp(-pow(x - uPtr.x, 2.0) / 9000.0) * (abs(uPtr.y - uSplit) < 140.0 ? 7.0 * uPtr.z : 0.0);
-  return uSplit + uAmp * (sin(x * 0.011 + t * 0.9) * 0.55 + sin(x * 0.023 - t * 1.3) * 0.3 + sin(x * 0.041 + t * 2.1) * 0.15) - near;
+  return uSplit + uAmp * (sin(x * 0.011 + t * 0.6) * 0.55 + sin(x * 0.023 - t * 0.85) * 0.3 + sin(x * 0.041 + t * 1.35) * 0.15) - near;
 }
 
 // light focused by the waves where it crosses the surface at s: bright threads where two ridges meet
@@ -111,25 +111,34 @@ uniform vec3 uSun;      // direction to the sun
 uniform vec2 uPtrW;     // pointer on the water, world x, z
 uniform float uThread;  // draw the bright waterline thread here (when no canvas lies over the gallery)
 
-// the sea's height at p and its slope: peaked swells from the far side, finer ones over them,
-// each fading out with distance before it would shimmer
+// the sea's height at p (about its mean level) and its slope. A long swell rolls in from far out; shorter waves
+// ride on it from more and more directions, each pushed along by the slope of the ones under it, so they bunch
+// on the crests and spread out in the troughs, as wind waves do. Every wave moves at the true deep-water speed
+// for its length, slowed a little (TS) so the sea reads big and calm; each fades out with distance before it
+// would shimmer. The push is carried through the slope exactly, so the light on the water follows the shapes.
+const float TS = 0.6, K0 = 0.12;
 vec3 sea(vec2 p, float t, float dist, int n) {
-  float h = 0.0; vec2 g = vec2(0.0);
-  float k = 0.15, a = 0.82;
+  float h = 0.0; vec2 g = vec2(0.0), q = p;
+  vec2 j0 = vec2(1.0, 0.0), j1 = vec2(0.0, 1.0);   // how q moves with p
+  float k = K0, a = 0.8, wgt = 1.0;
   for (int i = 0; i < 12; i++) {
     if (i >= n) break;
     float fi = float(i);
-    float ang = 0.42 * sin(fi * 2.17) + (mod(fi, 2.0) * 2.0 - 1.0) * 0.22;
+    float ang = (0.16 + 0.11 * fi) * sin(fi * 2.17 + 0.5);
     vec2 d = vec2(sin(ang), cos(ang));
-    float w = sqrt(9.8 * k);
-    float ph = dot(d, p) * k + t * w * 1.25 + fi * 1.31;
-    float e = exp(sin(ph) - 1.0);
+    float ph = dot(d, q) * k + t * sqrt(9.8 * k) * TS + fi * 1.31;
+    float sn = sin(ph), cs = cos(ph), e = exp(sn - 1.0);
     float fade = clamp(1.0 - dist * k * 0.011, 0.0, 1.0);
-    h += a * e * fade;
-    g += a * e * cos(ph) * k * d * fade;
-    k *= 1.37; a *= 0.6;
+    vec2 v = vec2(dot(j0, d), dot(j1, d));
+    h += a * (e - 0.466) * fade;
+    g += a * e * cs * k * v * fade;
+    float pull = wgt * 2.6 * fade;
+    q -= d * (e * cs * pull);
+    float dc = pull * e * (cs * cs - sn) * k;
+    j0 -= d * (dc * v.x); j1 -= d * (dc * v.y);
+    k *= 1.3; a *= 0.64; wgt *= 0.66;
   }
-  return vec3(h - 0.42, g);
+  return vec3(h, g);
 }
 
 // rings spreading from the pointer on the water
@@ -137,7 +146,7 @@ vec3 ripple(vec2 p, float t) {
   if (uPtr.z < 0.01) return vec3(0.0);
   vec2 d = p - uPtrW; float r = length(d) + 1e-3;
   float env = exp(-r * 0.32) * uPtr.z * 0.09;
-  float ph = r * 2.4 - t * 7.0;
+  float ph = r * 2.4 - t * 4.0;
   return vec3(sin(ph) * env, (cos(ph) * 2.4 - 0.32 * sin(ph)) * env * d / r);
 }
 
@@ -173,20 +182,36 @@ vec3 above(vec2 q, float t) {
   for (int i = 0; i < 3; i++) { p = rd.xz * d; float h = sea(p, t, d, 5).x; d = (uCamH - h) / -rd.y; }
   p = rd.xz * d;
   vec3 s = sea(p, t, d, 11) + ripple(p, t);
-  vec2 mp = p * 3.1 + vec2(t * 0.4, -t * 0.7);
-  float e0 = noise(mp), ex = noise(mp + vec2(0.07, 0.0)), ez = noise(mp + vec2(0.0, 0.07));
-  float micro = 0.55 * exp(-d * 0.07);
-  vec3 n = normalize(vec3(-s.y - (ex - e0) / 0.07 * 0.05 * micro, 1.0, -s.z - (ez - e0) / 0.07 * 0.05 * micro));
+  // fine ripples over the waves: two sets drifting against each other, so they change instead of sliding;
+  // strong close to the lens, gone in the distance where a pixel already covers many of them
+  float near = exp(-d * 0.05);
+  vec2 m1 = p * vec2(3.6, 4.4) + vec2(t * 0.16, -t * 0.27);
+  vec2 m2 = p * vec2(7.3, 8.1) + vec2(-t * 0.23, t * 0.12) + 17.0;
+  float n1 = noise(m1), n2 = noise(m2);
+  vec2 mg = (vec2(noise(m1 + vec2(0.06, 0.0)) - n1, noise(m1 + vec2(0.0, 0.06)) - n1) * vec2(3.6, 4.4) * 0.6
+           + vec2(noise(m2 + vec2(0.06, 0.0)) - n2, noise(m2 + vec2(0.0, 0.06)) - n2) * vec2(7.3, 8.1) * 0.4) / 0.06;
+  vec2 slope = s.yz + mg * vec2(0.022, 0.016) * near;
+  vec3 n = normalize(vec3(-slope.x, 1.0, -slope.y));
   float fres = 0.02 + 0.98 * pow(1.0 - max(dot(n, -rd), 0.0), 5.0);
   vec3 r = reflect(rd, n); r.y = abs(r.y);
-  // the water's own colour: deep blue, turquoise where the sun shines through a crest
+  // the water's own colour: near-black blue, a little lighter in the crests the light comes through
   float lit = max(dot(n, uSun), 0.0);
-  float crest = clamp(s.x * 0.9 + 0.3, 0.0, 1.0);
+  float crest = clamp(0.45 + s.x * 0.55, 0.0, 1.0);
   vec3 body = vec3(0.0, 0.006, 0.018) + vec3(0.0, 0.05, 0.075) * crest * crest * (0.4 + 0.6 * lit);
   vec3 col = mix(body, sky(r), fres);
-  float m = max(dot(r, uSun), 0.0);
-  col += vec3(0.86, 0.9, 1.0) * (pow(m, 900.0) * 2.2 + pow(m, 120.0) * 0.22 + pow(m, 22.0) * 0.07); // the moon's path, broken on the waves
-  col += vec3(0.5, 0.6, 0.72) * smoothstep(0.62, 0.9, s.x) * 0.05 * exp(-d * 0.02); // pale on the crests
+  // the moon's path, as glitter on a real sea is: each bit of water flashes when its tilt sends the moon's light
+  // to the lens. Close by the tilts are drawn, so it breaks into small sharp glints on the ripples; further out a
+  // pixel holds more waves than are drawn, so their spread of tilts is counted instead (Cox and Munk's sea
+  // glitter) and the path becomes one steady column reaching to the horizon, never flickering
+  float far = smoothstep(1.5, 70.0, d);
+  float sig2 = 0.0006 + 0.02 * far;
+  vec3 hv = normalize(uSun - rd);
+  float ct = max(dot(hv, n), 0.05), tan2 = (1.0 - ct * ct) / (ct * ct);
+  float glit = exp(-tan2 / (2.0 * sig2)) / (6.2832 * sig2 * ct * ct * ct * ct);
+  col += vec3(0.86, 0.9, 1.0) * min(glit * 0.0024 / max(dot(n, -rd), 0.08), 2.2);
+  // and the soft sheen of the moonlit sky over the waves on that side, which shows their shapes
+  col += vec3(0.32, 0.4, 0.55) * pow(max(dot(r, uSun), 0.0), 5.0) * 0.11 * fres;
+  col += vec3(0.5, 0.6, 0.72) * smoothstep(0.35, 0.8, s.x) * 0.05 * exp(-d * 0.02); // pale on the crests
   float fog = 1.0 - exp(-d * 0.011);
   return mix(col, sky(normalize(vec3(rd.x, 0.004, rd.z))), fog);
 }
@@ -300,7 +325,7 @@ function layer(cls, opts) {
   return { holder, canvas, gl };
 }
 
-const lineWave = (x, t, amp) => amp * (Math.sin(x * 0.011 + t * 0.9) * 0.55 + Math.sin(x * 0.023 - t * 1.3) * 0.3 + Math.sin(x * 0.041 + t * 2.1) * 0.15);
+const lineWave = (x, t, amp) => amp * (Math.sin(x * 0.011 + t * 0.6) * 0.55 + Math.sin(x * 0.023 - t * 0.85) * 0.3 + Math.sin(x * 0.041 + t * 1.35) * 0.15);
 const clamp = (v, a, b) => Math.min(b, Math.max(a, v));
 const mix = (a, b, k) => a + (b - a) * k;
 const smooth = k => k * k * (3 - 2 * k);
@@ -326,8 +351,8 @@ export function heroOcean(hero) {
   const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
   const small = matchMedia('(max-width: 1023px)');
   let W = 0, VH = 0, scale = 0, fxScale = 0;
-  let horRest = 0, splitRest = 0, yours = false;
-  let running = false, raf = 0, onScreen = true, frame = 0, slow = 0, lastNow = 0;
+  let horRest = 0, splitRest = 0, horAt = 0, splitAt = 0, yours = false;
+  let running = false, raf = 0, onScreen = true, frame = 0, slow = 0, settle = 0, lastNow = 0;
   let px = -1e4, py = -1e4, pAmp = 0;
   const t0 = performance.now() - 8000;
 
@@ -363,6 +388,7 @@ export function heroOcean(hero) {
     const pTop = piece && piece.height > 40 ? piece.top - r.top : VH * 0.78;
     splitRest = clamp(pTop + (VH - pTop) * 0.5, horRest + VH * 0.12, VH - (small.matches ? 36 : 54));
     if (yours) splitRest = VH * 1.2;
+    if (!horAt) { horAt = horRest; splitAt = splitRest; }
   }
 
   const sun = () => { const a = Math.min(1, W / Math.max(1, VH)); const v = [-0.36 * a * (a < 1 ? 0.62 : 1), 0.26, 1]; const l = Math.hypot(...v); return v.map(c => c / l); };
@@ -374,10 +400,13 @@ export function heroOcean(hero) {
     const cTop = r.top > 0 ? r.top : (r.bottom < VH ? r.bottom - VH : 0);   // the canvases' top on screen
     const sunk = reduce || yours ? 0 : Math.max(0, -r.top);
     const dive = clamp(sunk / (VH * 0.9), 0, 1);
-    const split = splitRest - sunk * 1.65;
-    const hor = Math.min(horRest - sunk * 0.7, split - VH * 0.05);
+    // a new measurement (a resize, the page settling) glides the horizon and the waterline over, never jumps them
+    const ease = reduce ? 1 : 1 - Math.exp(-dt * 2.5);
+    horAt += (horRest - horAt) * ease; splitAt += (splitRest - splitAt) * ease;
+    const split = splitAt - sunk * 1.65;
+    const hor = Math.min(horAt - sunk * 0.7, split - VH * 0.05);
     const horU = Math.max(split, VH * 0.36);
-    const camH = mix(2.4, 0.55, smooth(dive)), depth = mix(0.7, 4.8, smooth(dive));
+    const camH = mix(2.1, 0.12, smooth(dive)), depth = mix(0.7, 4.8, smooth(dive));
     const amp = small.matches ? 4 : 6;
     pAmp *= Math.exp(-dt * 1.4);
     const cx = px, cy = py - cTop, pz = reduce ? 0 : pAmp;
@@ -437,8 +466,13 @@ export function heroOcean(hero) {
     if (gated) { lastNow = 0; raf = requestAnimationFrame(loop); return; }
     const gap = lastNow ? now - lastNow : 16;
     draw(now);
-    if (gap > 26) slow++; else slow = Math.max(0, slow - 1);
-    if (slow > 24 && scale > 0.45) { scale *= 0.82; slow = 0; size(); }
+    // a slow device draws fewer pixels: decided in the first few seconds, then left alone, so the picture never
+    // visibly changes while someone is looking at it
+    if (settle < 240) {
+      settle++;
+      if (gap > 26) slow++; else slow = Math.max(0, slow - 1);
+      if (slow > 20 && scale > 0.45) { scale *= 0.8; slow = 0; size(); }
+    }
     raf = requestAnimationFrame(loop);
   }
   function play() {

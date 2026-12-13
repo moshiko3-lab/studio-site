@@ -39,11 +39,12 @@
   },
   "hero": {
     "fact": "Landing page desde {price:landing}, lista en {days:landing}",
-    "h1": "¿Soñó con su propia app, sistema de gestión o web?",
+    "h1": "¿Soñó con una web para su negocio, software de gestión, automatizaciones y un paquete de diseño?",
     "sub": "Cuéntenos en pocas palabras qué necesita su negocio y reciba el trabajo terminado: una web, un flyer, una presentación o una app. La IA hace el borrador; nosotros revisamos cada detalle antes de entregar.",
     "cta_secondary": "Probar la vista previa",
     "window_label": "Vista previa",
-    "sr_cycle": "Cinco ejemplos de trabajos hechos a partir de una solicitud corta: un flyer para una panadería, una landing page para una cafetería, una publicación de Instagram para una floristería, una pantalla de una app de catering y un diagrama de una automatización para consultas nuevas."
+    "sr_cycle": "Cinco ejemplos de trabajos hechos a partir de una solicitud corta: un flyer para una panadería, una landing page para una cafetería, una publicación de Instagram para una floristería, una pantalla de una app de catering y un diagrama de una automatización para consultas nuevas.",
+    "h1_tail": "Todo al más alto nivel."
   },
   "how": {
     "h2": "De una frase a una landing page",

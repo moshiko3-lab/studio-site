@@ -38,11 +38,12 @@
   },
   "hero": {
     "fact": "Landing page from {price:landing}, ready in {days:landing}",
-    "h1": "Dreamed of your own app, admin system or website?",
+    "h1": "Dreamed of a website for your business, admin software, automations and a design package?",
     "sub": "Tell us in a few words what your business needs and get finished work: a website, flyer, deck or app. AI makes the draft; we check every detail before we deliver.",
     "cta_secondary": "Try the live preview",
     "window_label": "Preview",
-    "sr_cycle": "Five examples of work built from a short request: a bakery flyer, a landing page for a café, an Instagram post for a florist, a catering app screen and a diagram of an automation for new inquiries."
+    "sr_cycle": "Five examples of work built from a short request: a bakery flyer, a landing page for a café, an Instagram post for a florist, a catering app screen and a diagram of an automation for new inquiries.",
+    "h1_tail": "All at the very highest level."
   },
   "how": {
     "h2": "From one sentence to a landing page",

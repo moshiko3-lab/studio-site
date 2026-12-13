@@ -345,6 +345,8 @@ def render_hero(p):
     limits = p.shared["limits"]
     demo = p.shared["hero_cycle"][0]
     brief = fill(p.c["demos"][demo]["brief"], p.c)
+    # the client's own closing line, set on its own line in the accent
+    tail = f' <span class="hero__tail">{p.t(h["h1_tail"])}</span>' if h.get("h1_tail") else ""
     return (
         '<section class="hero hero--split" data-enter aria-labelledby="hero-h">\n'
         '  <div class="wrap"><div class="hero-text grid hero__grid">\n'
@@ -352,7 +354,7 @@ def render_hero(p):
         # hero's maxChars) takes four lines in English and Spanish; at span-6 it takes three in all three languages
         '    <div class="hero__text span-6">\n'
         f'      <p class="hero__kicker"><span class="dot" aria-hidden="true"></span>{p.t(h["fact"])}</p>\n'
-        f'      <h1 id="hero-h">{p.t(h["h1"])}</h1>\n'
+        f'      <h1 id="hero-h">{p.t(h["h1"])}{tail}</h1>\n'
         # the live demo on the first screen: one sentence about the business builds its page in the gallery
         # (live.js); with no script the form is hidden and the WhatsApp button is the way in
         '      <form class="hero-try" data-try-form data-js-only novalidate>\n'
