@@ -5,7 +5,10 @@
 //   keyboard (the plane is one Tab stop): the arrows move it, Home brings it back to where it started;
 //   a trackpad's sideways swipe moves it too (an up-and-down wheel always scrolls the page).
 // It drifts slowly while nobody touches it; under reduced motion it neither drifts nor glides, and with
-// no script the cards stand in a row that scrolls sideways (fx.css).
+// no script the cards stand in a row that scrolls sideways (fx.css). A click on a card opens its own page
+// (dossier.js).
+import { dossier } from './dossier.js';
+
 export function gallery() {
   const root = document.querySelector('[data-gallery]');
   if (!root) return;
@@ -86,8 +89,13 @@ export function gallery() {
     if (drag.moved > 6) root.classList.add('was-dragged');
     draw();
   });
+  const page = dossier(root.closest('section'));
   const end = e => {
     if (!drag || e.pointerId !== drag.id) return;
+    if (e.type === 'pointerup' && drag.moved < 6 && page) {
+      const card = document.elementFromPoint(e.clientX, e.clientY)?.closest('.gal__card[data-demo]');
+      if (card) page.open(card.dataset.demo, root);
+    }
     if (performance.now() - drag.t > 90) vx = vy = 0;   // held still before letting go: no throw
     if (reduce) vx = vy = 0;
     vx = Math.max(-60, Math.min(60, vx)); vy = Math.max(-60, Math.min(60, vy));

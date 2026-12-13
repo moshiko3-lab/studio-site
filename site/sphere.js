@@ -7,13 +7,18 @@
 // that tile from one baked picture per language (tools/bake_gallery.mjs: site/img/gallery/<lang>-4096.webp,
 // -2048.webp on phones). Corners are rounded and smoothed per pixel; the edge of the screen falls into shade.
 //
-//   mouse: drag in any direction, a throw glides on; hover lifts a tile; a click opens the full screen
+//   mouse: drag in any direction, a throw glides on; hover lifts a tile; a click opens that piece's own page
+//   (dossier.js), a click between tiles the full screen
 //   scroll: the section is held on screen for a while and the page's scroll turns the wall up and down
-//   touch: drag sideways; up and down is the scroll (in the full screen a finger turns it every way)
-//   keyboard (one Tab stop): the arrows turn it, Home brings it back, Escape leaves the full screen
+//   touch: drag sideways; up and down is the scroll (in the full screen a finger turns it every way); a tap
+//   on a tile opens its page
+//   keyboard (one Tab stop): the arrows turn it, Enter opens the piece in the middle, Home brings it back,
+//   Escape leaves the full screen
 //   full screen: the wheel and the trackpad turn it in both directions
 // It drifts slowly while nobody touches it. Under reduced motion it neither drifts, glides nor rolls with
 // the scroll. Without WebGL, or if the picture fails, sphere() returns false and gallery.js runs instead.
+
+import { dossier } from './dossier.js';
 
 const VERT = `
 attribute vec2 aPos;
@@ -176,13 +181,13 @@ export function sphere() {
   }
 
   // the tile under a point of the screen: the shader's own sum, run once
-  function cellAt(x, y) {
+  function cellAt(x, y, loose = false) {
     const cx = W / 2, cy = H / 2;
     const px = x * dpr - cx, py = y * dpr - cy;
     const warp = 1 + K * 0.5 * ((px / cx) ** 2 + (py / cy) ** 2);
     const wx = px * warp / tile + ox, wy = py * warp / tile + oy + sy;
     const fx = wx - Math.floor(wx), fy = wy - Math.floor(wy), g = 0.025;
-    if (fx < g || fx > 1 - g || fy < g || fy > 1 - g) return null;
+    if (!loose && (fx < g || fx > 1 - g || fy < g || fy > 1 - g)) return null;
     return [Math.floor(wx), Math.floor(wy)];
   }
 
@@ -220,7 +225,10 @@ export function sphere() {
   // ---- the pointer
   root.addEventListener('pointerdown', e => {
     if (e.button !== 0) return;
-    drag = { id: e.pointerId, x: e.clientX, y: e.clientY, t: performance.now(), type: e.pointerType };
+    drag = { id: e.pointerId, x: e.clientX, y: e.clientY, t: performance.now(), type: e.pointerType,
+      x0: e.clientX, y0: e.clientY, t0: performance.now() };
+    const r = root.getBoundingClientRect();
+    pointer = [e.clientX - r.left, e.clientY - r.top];
     moved = 0; vx = vy = 0; home.go = false; idle = 0;
     root.classList.add('is-dragging');
     if (e.pointerType === 'mouse') root.setPointerCapture(e.pointerId);
@@ -246,12 +254,18 @@ export function sphere() {
   });
   const end = e => {
     if (!drag || e.pointerId !== drag.id) return;
-    const click = moved < 6 && e.type === 'pointerup';
+    // a click or a tap: let go where it began (a finger's up and down scrolls the page, so the wall's own
+    // movement is not enough to tell), and soon
+    const click = e.type === 'pointerup' && moved < 6 && Math.hypot(e.clientX - drag.x0, e.clientY - drag.y0) < 10 &&
+      performance.now() - drag.t0 < 650;
     if (performance.now() - drag.t > 90) { vx = 0; vy = 0; }  // held still before letting go: no throw
     if (reduce) { vx = 0; vy = 0; }
     drag = null; idle = 0;
     root.classList.remove('is-dragging');
-    if (click && !immersive && e.pointerType === 'mouse') open();
+    if (click) {
+      const c = pointer && cellAt(pointer[0], pointer[1]);
+      if (!(c && showPiece(c))) { if (!immersive && e.pointerType === 'mouse') open(); }
+    }
     kick();
   };
   root.addEventListener('pointerup', end);
@@ -280,6 +294,11 @@ export function sphere() {
     const m = { ArrowLeft: [-step, 0], ArrowRight: [step, 0], ArrowUp: [0, -step], ArrowDown: [0, step] }[e.key];
     if (m) { e.preventDefault(); vx = 0; vy = 0; ox += m[0]; oy += m[1]; idle = 0; kick(); return; }
     if (e.key === 'Home') { e.preventDefault(); home.go = true; kick(); }
+    if (e.key === 'Enter' || e.key === ' ') {
+      const r = root.getBoundingClientRect();
+      const c = cellAt(r.width / 2, r.height / 2, true);
+      if (c && showPiece(c)) e.preventDefault();
+    }
     if (e.key === 'Escape' && immersive) { e.preventDefault(); close(); }
   });
 
@@ -304,7 +323,19 @@ export function sphere() {
   }
   openBtn?.addEventListener('click', open);
   closeBtn?.addEventListener('click', close);
-  addEventListener('keydown', e => { if (e.key === 'Escape' && immersive) close(); });
+
+  // ---- a piece's own page: tile i of the baked 4 x 4 picture (row by row) is the page's i-th sheet
+  const page = dossier(section);
+  function showPiece([cx, cy]) {
+    if (!page) return false;
+    const col = ((cx % 4) + 4) % 4, row = ((cy % 4) + 4) % 4;
+    const id = page.ids[row * 4 + col];
+    if (!id) return false;
+    setHover(null); vx = 0; vy = 0;
+    return page.open(id, root);
+  }
+  document.addEventListener('gallery:leave', close);
+  addEventListener('keydown', e => { if (e.key === 'Escape' && immersive && !page?.isOpen) close(); });
 
   // ---- size, sight and the picture
   new ResizeObserver(size).observe(root);

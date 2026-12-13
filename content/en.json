@@ -38,11 +38,11 @@
   },
   "hero": {
     "fact": "Landing page from {price:landing}, ready in {days:landing}",
-    "h1": "Dreamed of a website for your business, admin software, automations and a design package?",
+    "h1": "Websites, systems and design for your business.",
     "sub": "Tell us in a few words what your business needs and get finished work: a website, flyer, deck or app. AI makes the draft; we check every detail before we deliver.",
     "cta_secondary": "Try the live preview",
     "window_label": "Preview",
-    "h1_tail": "All at the very highest level."
+    "h1_tail": "At the highest level."
   },
   "how": {
     "h2": "From one sentence to a landing page",
@@ -65,12 +65,25 @@
   "wall": {
     "h2": "The studio's desk",
     "lead": "Sites we built for clients, beside samples of the pages, flyers, decks and bots we make. Drag in any direction; the gallery never ends.",
-    "hint": "Drag, or use the arrow keys",
-    "label": "Gallery of samples. The arrow keys move it, Home brings it back.",
+    "hint": "Drag any way; click a piece to open it",
+    "label": "Gallery of work. Arrow keys move it, Enter opens the piece in the middle, Home goes back to the start.",
     "tag_client": "Client",
     "tag_sample": "Sample",
     "open": "Open full screen",
-    "close": "Close"
+    "close": "Close",
+    "d_sample_note": "A sample the studio made to show what this kind of work looks like. The business and its words are for illustration.",
+    "d_client_note": "A site we built for a client, live today.",
+    "d_business": "The business",
+    "d_brief": "The request",
+    "d_inside": "What the piece shows",
+    "d_includes": "What the order includes",
+    "d_price": "Price and delivery",
+    "d_order": "Order one like it",
+    "d_try": "Try a preview for my business",
+    "d_live": "Visit the live site",
+    "d_prev": "Previous piece",
+    "d_next": "Next piece",
+    "d_wa": "Hi, I saw {business} ({service}) in your gallery and would like work like it for my business."
   },
   "pricing": {
     "h2": "What it costs",

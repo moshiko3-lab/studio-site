@@ -11,8 +11,6 @@ import { renderPreview } from './preview.js';
 import { live } from './live.js';
 import { gallery } from './gallery.js';
 import { sphere } from './sphere.js';
-import { heroSea } from './sea.js';
-import { heroOcean } from './ocean.js';
 
 const site = readSite();
 const reduce = matchMedia('(prefers-reduced-motion: reduce)');
@@ -362,13 +360,6 @@ function effects() {
   addEventListener('pointerup', () => ring.classList.remove('is-down'));
 }
 
-// the hero's sea: drawn for real with WebGL, else the 2D dotted sea
-{
-  const hero = document.querySelector('.hero.hero--split');
-  let real = false;
-  try { real = heroOcean(hero); } catch (e) { console.warn('ocean', e); }
-  if (!real) try { heroSea(hero); } catch (e) { console.warn('sea', e); }
-}
 heroStage();
 live(site);
 let ball = false;

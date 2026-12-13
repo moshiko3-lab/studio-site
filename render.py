@@ -159,7 +159,7 @@ class Page:
 
 # four links: the preview is on the first screen and the order is the nav's own button; each label's section
 NAV_ITEMS = ("services", "work", "how", "faq")
-NAV_TARGET = {"services": "prices", "work": "work", "how": "process", "faq": "faq"}
+NAV_TARGET = {"services": "prices", "work": "wall", "how": "process", "faq": "faq"}
 
 
 def lang_links(p, names, cls):
@@ -184,111 +184,18 @@ def _logo_svg():
 LOGO = _logo_svg()
 
 
-# The gate's loader, inline right after the gate so it runs while the page is still arriving (the page's modules
-# run only once everything they need has come). The per cent is the page itself: parsed (DOMContentLoaded), the
-# fonts in, and every picture of the first screen loaded (the window's load); the number eases after the real
-# figure and takes at least 3.6 s, so the logo fills slowly. The light in the letters follows it. studio.js
-# claims it (window.__moGate) and lets the sea rise when it is full; if studio.js never claims it, the gate gives
-# way after 25 s.
-GATE_LOADER = (
-    "(function(){var d=document,h=d.documentElement;if(!h.classList.contains('intro-on'))return;"
-    "var root=d.querySelector('[data-intro]'),load=root&&root.querySelector('[data-intro-load]');if(!load)return;"
-    "h.classList.add('gate-ready');"
-    "var pct=load.querySelector('[data-pct]'),water=load.querySelectorAll('[data-water]'),"
-    "part={dom:0,fonts:0,load:0},W={dom:.4,fonts:.2,load:.4},t0=performance.now(),MIN=3600,shown=0,wait=null,full=false,claimed=false;"
-    "if(d.fonts&&d.fonts.ready)d.fonts.ready.then(function(){part.fonts=1});else part.fonts=1;"
-    "if(d.readyState!=='loading')part.dom=1;else d.addEventListener('DOMContentLoaded',function(){part.dom=1});"
-    "if(d.readyState==='complete')part.load=1;else addEventListener('load',function(){part.load=1});"
-    "setTimeout(function(){part.dom=part.fonts=part.load=1},15000);"
-    "var prev=0;function tick(now){if(!root.isConnected)return;var dt=Math.min(.1,prev?(now-prev)/1000:.016);prev=now;"
-    "var tg=(part.dom*W.dom+part.fonts*W.fonts+part.load*W.load)*100,cap=Math.max(0,Math.min(tg,(now-t0)/MIN*100));"
-    "shown+=Math.max(0,cap-shown)*(1-Math.exp(-dt*4.5));if(cap-shown<.4)shown=Math.max(shown,cap);var n=Math.floor(shown);"
-    "if(pct.textContent!=n){pct.textContent=n;load.setAttribute('aria-valuenow',n)}"
-    "var tr='translate('+(-(now/2600*80)%80).toFixed(2)+' '+(132-shown/100*144).toFixed(2)+')';for(var i=0;i<water.length;i++)water[i].setAttribute('transform',tr);"
-    "if(n>=100){full=true;root.classList.add('is-loaded');if(wait){var w=wait;wait=null;w()}return}requestAnimationFrame(tick)}"
-    "requestAnimationFrame(tick);"
-    "setTimeout(function(){if(!claimed){h.classList.remove('intro-on','gate-ready')}},25000);"
-    "window.__moGate={claim:function(){claimed=true},whenFull:function(cb){full?cb():(wait=cb)}}"
-    "})()")
-
-# the logo filling as the page loads: the wordmark's letters are a mask, so what shows through them is a faint
-# empty glass and, rising in it, light with a gentle wave on its top; the blue full stop fills in its own blue.
-# The loader moves both fills (every [data-water]) and drifts the wave sideways.
-def _logo_fill():
-    svg = (pathlib.Path(__file__).resolve().parent / "site" / "logo.svg").read_text(encoding="utf-8")
-    vb = re.search(r'viewBox="([^"]+)"', svg).group(1)
-    x0, y0, w, h = (float(v) for v in vb.split())
-    letters = "".join(f'<path d="{d}"/>' for d in re.findall(r'<path d="([^"]+)"', svg))
-    # masks, not clip paths: Chrome merges a clip path's shapes wrongly where a letter's parts overlap (the g)
-    dot = re.search(r'<circle[^>]*\bcx="([^"]+)"[^>]*\bcy="([^"]+)"[^>]*\br="([^"]+)"', svg)
-    cx, cy, r = dot.groups()
-    # a wave 80 units long, 5 high, wide enough to drift one length either way, filled down past the foot
-    lo, hi = int(x0) - 160, int(x0 + w) + 160
-    box = f'x="{x0}" y="{y0}" width="{w}" height="{h}"'
-    wave = f"M{lo} 0" + "".join(f"Q{x + 20} -5 {x + 40} 0T{x + 80} 0" for x in range(lo, hi, 80)) + f"V{int(h) + 60}H{lo}Z"
-    return (f'<svg class="intro__logo" viewBox="{vb}" aria-hidden="true" focusable="false"><defs>'
-            f'<mask id="intro-word" maskUnits="userSpaceOnUse" {box}><g fill="#fff">{letters}</g></mask>'
-            f'<mask id="intro-dot" maskUnits="userSpaceOnUse" {box}><circle cx="{cx}" cy="{cy}" r="{r}" fill="#fff"/></mask>'
-            f'<path id="intro-wave" d="{wave}"/></defs>'
-            f'<g mask="url(#intro-word)"><rect class="intro__glass" {box}/>'
-            '<g data-water transform="translate(0 132)"><use class="intro__ink" href="#intro-wave"/></g></g>'
-            f'<g mask="url(#intro-dot)"><rect class="intro__glass intro__glass--dot" {box}/>'
-            '<g data-water transform="translate(0 132)"><use class="intro__ink intro__ink--dot" href="#intro-wave"/></g></g>'
-            '</svg>')
-
-
-LOGO_FILL = _logo_fill()
-
-
-def render_intro(p):
-    """The entrance gate (home only, once a session; the head's script decides whether it shows, studio.js runs
-    it): the logo fills with light as the page loads, the sea and its music one press away; when it is full the
-    sea rises over the screen, washes over the logo and the per cent, and uncovers the hero's own sea. A way past
-    it at the foot."""
-    g = p.c["gate"]
-    return ('<div class="intro" data-intro role="dialog" aria-modal="true" aria-label="' + esc(p.shared["brand"]) + '">'
-            f'<div class="intro__load" data-intro-load role="progressbar" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0" '
-            f'aria-label="{p.t(g["loading"])}">{LOGO_FILL}'
-            '<span class="intro__pct" aria-hidden="true"><b data-pct>0</b><small>%</small></span>'
-            f'<span class="intro__label" aria-hidden="true">{p.t(g["loading"])}</span></div>'
-            # two quiet chips at the foot: the sound (a press is what lets a browser play it) and the way past it
-            '<div class="intro__gate">'
-            '<button class="intro__chip" type="button" data-gate="sound" aria-pressed="false">'
-            '<span class="intro__bars" aria-hidden="true"><i></i><i></i><i></i><i></i></span>'
-            f'{p.t(g["sound"])}</button>'
-            f'<button class="intro__chip intro__chip--skip" type="button" data-gate="skip">{p.t(g["quiet"])}</button>'
-            f'</div></div>\n<script>{GATE_LOADER}</script>\n')
-
-
 def logo(p):
     href = "#top" if p.home else p.link(page="home")
     return (f'<a class="nav__logo" href="{href}" aria-label="{p.t(p.c["a11y"]["home"])}">'
             f'{LOGO}</a>')
 
 
-def work_menu(p):
-    cards = []
-    for entry in p.shared["work"]:
-        words = p.c["work"]["items"][entry["id"]]
-        cards.append(
-            f'<a class="menu-card span-4" href="{p.anchor("work-" + entry["id"])}">'
-            # a shot not yet in the site's folder shows the same sample system the work section shows
-            + (f'<div class="panel"><img class="frame__img" src="{p.base}assets/{esc(entry["image"])}" alt="" loading="lazy" decoding="async"></div>'
-               if (p.products.site_dir / entry["image"]).is_file() else
-               f'<div class="panel menu-card__stand" aria-hidden="true">{p.product("svc_app")}</div>')
-            +
-            f'<span class="t-card">{p.t(words["title"])}</span><span class="t-small muted">{p.t(words["short"])}</span></a>')
-    return f'<div class="nav__menu"><div class="wrap grid">{"".join(cards)}</div></div>'
-
-
 def render_nav(p):
     n = p.c["nav"]
     items = []
     for key in NAV_ITEMS:
-        if key == "work":
-            items.append(f'<div class="nav__item"><a class="nav__link" href="{p.anchor(NAV_TARGET[key])}">{p.t(n[key])} {CHEV}</a>{work_menu(p)}</div>')
-        else:
-            items.append(f'<div class="nav__item"><a class="nav__link" href="{p.anchor(NAV_TARGET[key])}">{p.t(n[key])}</a></div>')
+        # "work" leads to the gallery: the live client sites are tiles there, each with its own page (dossier.js)
+        items.append(f'<div class="nav__item"><a class="nav__link" href="{p.anchor(NAV_TARGET[key])}">{p.t(n[key])}</a></div>')
     return (
         '<header class="nav">\n  <div class="wrap nav__bar">\n'
         f'    <a class="skip-link" href="#top">{p.t(p.c["a11y"]["skip"])}</a>\n'
@@ -520,36 +427,6 @@ def render_statement(p):
         '<section class="section statement" id="statement" aria-labelledby="statement-h">\n  <div class="wrap">\n'
         f'    <h2 id="statement-h" class="mo-lt__type" data-moment="liquid-type" style="--lt-vw: {statement_vw(p.t(st["h2"]))}; --lt-vw-m: {statement_vw_phone(p.t(st["h2"]))}">{p.t(st["h2"])}</h2>\n'
         f'    <p class="t-lead measure statement__lead">{p.t(st["lead"])}</p>\n'
-        '  </div>\n</section>')
-
-
-def render_work(p):
-    w = p.c["work"]
-    items = []
-    for entry in p.shared["work"]:
-        words = w["items"][entry["id"]]
-        # the heading names the work (a website, a system); the live address is a link of its own under it
-        link = ""
-        if entry.get("url"):
-            link = (f'<p class="work__link"><a class="link" href="{esc(entry["url"])}" target="_blank" rel="noopener">'
-                    f'{p.t(words["title"])}<span class="sr-only"> ({p.t(p.c["a11y"]["new_window"])})</span></a></p>')
-        text = f'<p>{p.t(words["text"])}</p>' if words.get("text") else ""
-        # its screenshot; until there is one (a draft build), the studio's own sample of that kind of system
-        # stands in its frame, never a broken picture
-        if (p.products.site_dir / entry["image"]).is_file():
-            shot = (f'<img src="{p.base}assets/{esc(entry["image"])}" alt="{p.t(words["alt"])}" loading="lazy" '
-                    'decoding="async">')
-        else:
-            shot = f'<div class="work__stand" role="img" aria-label="{p.t(words["alt"])}">{p.product("svc_app")}</div>'
-        items.append(
-            f'<article class="card card--open span-4 m-nolift work" id="work-{esc(entry["id"])}">'
-            f'<h3>{p.t(words["heading"])}</h3>{link}{text}'
-            f'<div class="panel work__panel" data-visual><div class="device device--{esc(entry["frame"])}">{shot}</div></div>'
-            '</article>')
-    return (
-        '<section class="section" id="work" aria-labelledby="work-h">\n  <div class="wrap">\n'
-        f'    {head(p, "work", w["h2"], w["lead"])}\n'
-        f'    <div class="grid work-grid">{"".join(items)}</div>\n'
         '  </div>\n</section>')
 
 
@@ -789,7 +666,91 @@ def render_wall(p):
         # named stop for the keyboard, its cards hidden from screen readers
         f'  <div class="gal" data-gallery data-cols="{GALLERY_COLS}" tabindex="0" role="region" aria-label="{p.t(w["label"])}">'
         f'<div class="gal__plane" aria-hidden="true">{"".join(card(d) for d in GALLERY)}</div></div>\n'
+        f'{render_dossier(p)}\n'
         '</section>')
+
+
+# each kind of piece and the service that sells it (a set of posts is its own service)
+DOSSIER_SERVICE = {"landing": "landing", "website": "website", "flyer": "flyer", "social": "flyer", "deck": "deck",
+                   "app": "app", "automation": "automation", "chat": "bot"}
+
+
+def gallery_tiles(p):
+    """The pieces in the baked wall's order (site/img/gallery/tiles.json: tile i of the 4 x 4 picture is the
+    i-th), then the fallback plane's own, so a click on either finds its page."""
+    path = p.products.site_dir / "img" / "gallery" / "tiles.json"
+    order = json.loads(path.read_text(encoding="utf-8")) if path.is_file() else []
+    return list(dict.fromkeys([*order, *GALLERY]))
+
+
+def dossier_sheet(p, tid):
+    """One piece's page: the work large beside the business, the request, what the piece shows, what the
+    order includes, its price and time, and a WhatsApp order that names the piece. Text the content already
+    has, nothing new about anyone: a sample says it is one, a client's site links to itself."""
+    w, svc = p.c["wall"], p.c["services"]
+    real = next((x for x in p.shared["work"] if x["id"] == tid), None)
+    def fact(label, body):
+        return f'<div class="dossier__fact"><dt>{p.t(label)}</dt><dd>{body}</dd></div>'
+    if real:
+        words = p.c["work"]["items"][tid]
+        kind, key, name = "website", "website", words["title"]
+        work = (f'<img src="{p.base}assets/{esc(real["image"])}" alt="{p.t(words["alt"])}" loading="lazy" decoding="async">'
+                if (p.products.site_dir / real["image"]).is_file() else "")
+        tag, note = w["tag_client"], w["d_client_note"]
+        lead = words["heading"]
+        facts = fact(w["d_business"], p.t(words["short"]))
+        if words.get("text"):
+            facts += fact(w["d_inside"], p.t(words["text"]))
+        live = (f'<a class="btn btn--secondary" href="{esc(real["url"])}" target="_blank" rel="noopener">{p.t(w["d_live"])}'
+                '<span aria-hidden="true"> ↗</span></a>') if real.get("url") else ""
+    else:
+        look, words = p.shared["demos"][tid], p.c["demos"][tid]
+        kind = look["type"]
+        key = "posts10" if "posts10" in tid else DOSSIER_SERVICE[kind]
+        name = words["business"]
+        work = p.product(tid)
+        tag, note, live = w["tag_sample"], w["d_sample_note"], ""
+        lead = words.get("sub") or words.get("headline", "")
+        facts = fact(w["d_brief"], f'<q>{p.t(words["brief"])}</q>')
+        items = "".join(f'<li><b>{p.t(i["title"])}</b>{" " + p.t(i["text"]) if i.get("text") else ""}</li>'
+                        for i in words.get("items", []))
+        if items:
+            facts += fact(w["d_inside"], f'<ul>{items}</ul>')
+    item = svc["items"][key]
+    facts += fact(w["d_includes"], p.t(item["includes"]))
+    facts += fact(w["d_price"], f'<span class="dossier__price">{p.t(svc["from"]).replace("{price}", p.price(key))}</span>'
+                                f'<span class="dossier__days">{p.t(item["delivery"])}</span>')
+    service = p.c["types"][kind]
+    message = w["d_wa"].replace("{business}", name).replace("{service}", service)
+    return (
+        f'<template data-dossier-item="{esc(tid)}"><article class="dossier__sheet">'
+        f'<div class="dossier__work" data-type="{esc(kind)}"{" data-real" if real else ""}>{work}</div>'
+        '<div class="dossier__text">'
+        f'<p class="dossier__kicker"><span class="dossier__tag">{p.t(tag)}</span><span>{p.t(service)}</span></p>'
+        f'<h2 class="dossier__title" id="dossier-title">{p.t(name)}</h2>'
+        f'<p class="dossier__lead">{p.t(lead)}</p>'
+        f'<dl class="dossier__facts">{facts}</dl>'
+        '<div class="dossier__acts">'
+        f'<a class="btn btn--primary" href="{p.wa(message)}" target="_blank" rel="noopener">{p.wa_mark()}{p.t(w["d_order"])}</a>'
+        f'{live}<a class="btn btn--secondary" href="#hero-try" data-dossier-try>{p.t(w["d_try"])}</a></div>'
+        f'<p class="dossier__note">{p.t(note)}</p>'
+        '</div></article></template>')
+
+
+def render_dossier(p):
+    """The page a click on a gallery piece opens (dossier.js): a dialog that fades in over everything."""
+    w = p.c["wall"]
+    sheets = "".join(dossier_sheet(p, t) for t in gallery_tiles(p))
+    arrow = '<svg viewBox="0 0 16 16" aria-hidden="true"><path d="M6 3l5 5-5 5" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>'
+    return (
+        '  <dialog class="dossier" data-dossier aria-labelledby="dossier-title">'
+        '<div class="dossier__bar">'
+        f'<button type="button" class="dossier__close" data-dossier-close autofocus><span aria-hidden="true"></span>{p.t(w["close"])}</button>'
+        '<div class="dossier__steps">'
+        f'<button type="button" class="dossier__step dossier__step--prev" data-dossier-step="-1" aria-label="{p.t(w["d_prev"])}">{arrow}</button>'
+        f'<button type="button" class="dossier__step dossier__step--next" data-dossier-step="1" aria-label="{p.t(w["d_next"])}">{arrow}</button>'
+        '</div></div>'
+        f'<div class="dossier__body" data-dossier-body></div>{sheets}</dialog>')
 
 
 # the zoom: Zoom Parallax (21st.dev/@shaban/components/zoom-parallax) rebuilt for GSAP in fx.js. Seven products
@@ -811,8 +772,8 @@ def render_zoom(p):
 
 # one idea a screen: the samples, the prices, the promise, real work, the three steps, questions, the order
 # (the scene, the services reel, the close-up wall and the second preview box repeated what these say)
-HOME_SECTIONS = (render_hero, render_wall, render_prices, render_statement, render_work, render_process,
-                 render_faq, render_order)
+# (the client asked for the live-sites section to go: those sites are tiles in the gallery, with their own pages)
+HOME_SECTIONS = (render_hero, render_wall, render_prices, render_statement, render_process, render_faq, render_order)
 
 
 def render_statement_page(p):
@@ -916,13 +877,6 @@ def head_home(p):
     b = p.base
     return "\n".join([
         "<script>document.documentElement.classList.add('js')</script>",
-        # the entrance: once a session, never under reduced motion or saved data, nor for a test browser
-        # (navigator.webdriver: automated checks see the page itself); the gate's inline loader (GATE_LOADER) runs it
-        # (a browser that refuses storage, as in a sandboxed frame, still gets the gate)
-        "<script>(function(){try{var d=document.documentElement,c=navigator.connection,seen=false;"
-        "try{seen=!!sessionStorage.getItem('mo-intro')}catch(e){}"
-        "if(seen||navigator.webdriver||matchMedia('(prefers-reduced-motion: reduce)').matches||(c&&c.saveData))return;"
-        "d.classList.add('intro-on')}catch(e){}})()</script>",
         "<script>document.documentElement.classList.add('mo-js');setTimeout(()=>document.documentElement.classList.add('mo-safe'),2500)</script>",
         f'<link rel="modulepreload" href="{b}assets/kit/moments/moments.js">',
         f'<link rel="modulepreload" href="{b}assets/kit/moments/lib.js">',
@@ -979,7 +933,7 @@ def render_page(template, c, page, site_url, functions_url, products):
         "head_home": head_home(p) if p.home else "<script>document.documentElement.classList.add('js')</script>",
         "rtl_css": f'<link rel="stylesheet" href="{p.base}assets/rtl.css">' if values["dir"] == "rtl" else "",
         "ld": structured_data(p) if p.home else "",
-        "nav": (render_intro(p) if p.home else "") + render_nav(p),
+        "nav": render_nav(p),
         "main": "\n".join(fn(p) for fn in HOME_SECTIONS) if p.home else render_statement_page(p),
         "footer": render_footer(p),
         "data": page_data(p) if p.home else "",

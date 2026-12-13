@@ -787,36 +787,5 @@ main > section.hero.hero--split:has(.is-yours) { height: auto; min-height: 100vh
   background: linear-gradient(90deg, transparent, rgb(29 143 184 / .9) 18%, #e6f2f7 50%, rgb(29 143 184 / .9) 82%, transparent);
   box-shadow: 0 0 18px 2px rgb(29 143 184 / .55), 0 0 60px 6px rgb(95 179 211 / .25); }
 
-/* the hero's sea (sea.js): the canvas behind everything in the hero, the content over it, and over the content
-   the layer that shows what lies under the waterline through the water, cut to the same wavy line by sea.js */
-.hero.has-sea > .hero-sea { position: absolute; inset-block-start: 0; inset-inline-start: 0; z-index: 0; pointer-events: none; display: block; }
-[dir="rtl"] .hero.has-sea > .hero-sea { inset-inline-start: auto; inset-inline-end: 0; }
-.hero.has-sea > .wrap { position: relative; z-index: 1; }
-.hero.has-sea .hero__media.hero__media--ui::before { opacity: .5; }
-.hero-under { position: absolute; inset: 0; z-index: 2; pointer-events: none; clip-path: polygon(0 100%, 100% 100%, 100% 100%, 0 100%);
-  background: rgb(14 92 124 / .16); -webkit-backdrop-filter: blur(.9px) saturate(1.25); backdrop-filter: blur(.9px) saturate(1.25); }
-/* the pieces' reflections now fall on water: a little deeper, a little longer */
-.hero.has-sea .hero-product > .pd { -webkit-box-reflect: below 2px linear-gradient(transparent 62%, rgb(255 255 255 / .2)); }
-
-/* the real sea (ocean.js): a canvas as tall as the screen that sticks to it while the hero passes, fading
-   into the page at the hero's foot */
-.hero.has-ocean > .hero-ocean { position: absolute; inset: 0; z-index: 0; pointer-events: none; }
-.hero.has-ocean > .hero-ocean > canvas { position: sticky; top: 0; display: block; width: 100%; height: 100vh; }
-.hero.has-ocean > .hero-ocean::after { content: ""; position: absolute; inset: auto 0 0; height: 200px; background: linear-gradient(to bottom, rgb(18 18 17 / 0), #121211); }
-.hero.has-ocean > .wrap { position: relative; z-index: 1; }
-.hero.has-ocean::before { opacity: 0; }
-.hero.has-ocean .hero__media.hero__media--ui::before { opacity: .35; }
-.hero.has-ocean .hero-product > .pd { -webkit-box-reflect: below 2px linear-gradient(transparent 60%, rgb(255 255 255 / .18)); }
-.hero.has-ocean .hero__kicker, .hero.has-ocean h1, .hero.has-ocean .hero-try__label { text-shadow: 0 2px 24px rgb(0 0 0 / .45); }
-.hero.has-ocean > .hero-under { -webkit-backdrop-filter: none; backdrop-filter: none; background: rgb(12 86 116 / .22); -webkit-mask-image: linear-gradient(to bottom, #000 calc(100% - 240px), transparent calc(100% - 20px)); mask-image: linear-gradient(to bottom, #000 calc(100% - 240px), transparent calc(100% - 20px)); }
-/* the canvas over the gallery (ocean.js): above the work, letting every click through */
-.hero.has-ocean > .hero-ocean-fx { position: absolute; inset: 0; z-index: 3; pointer-events: none; }
-.hero.has-ocean > .hero-ocean-fx > canvas { position: sticky; top: 0; display: block; width: 100%; height: 100vh; }
-.hero.has-ocean .hero__kicker, .hero.has-ocean .hero-try__label { color: rgb(255 255 255 / .9); }
-.hero.has-ocean .hero__kicker, .hero.has-ocean h1, .hero.has-ocean .hero-try__label { text-shadow: 0 1px 2px rgb(4 30 56 / .35), 0 4px 30px rgb(4 30 56 / .45); }
-.hero.has-ocean .hero-ask { background: rgb(8 30 48 / .62); -webkit-backdrop-filter: blur(10px) saturate(1.2); backdrop-filter: blur(10px) saturate(1.2); border-color: rgb(255 255 255 / .16); }
-/* the gleam paints the headline's glyphs with a gradient; a text-shadow would sit over that paint and dull it,
-   so while it plays over the sea the shadow comes from a filter instead */
-.hero.has-ocean h1.is-gleam { text-shadow: none; filter: drop-shadow(0 3px 18px rgb(4 30 56 / .5)); }
 /* the invitation over the box can run to two lines: keep them even */
 .hero-try__label { text-wrap: balance; }

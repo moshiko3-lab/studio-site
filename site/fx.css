@@ -190,7 +190,7 @@ main > #wall.gallery.is-sphere { position: relative; display: block; height: 240
 #wall.is-sphere .gal { position: absolute; inset: 0; min-height: 0; perspective: none; -webkit-mask: none; mask: none; }
 #wall.is-sphere .gal__plane { display: none; }
 #wall.is-sphere .gal__ball { position: absolute; inset: 0; display: block; width: 100%; height: 100%; }
-#wall.is-sphere .gal.is-over { cursor: zoom-in; }
+#wall.is-sphere .gal.is-over { cursor: pointer; }
 #wall.is-sphere .gal.is-dragging { cursor: grabbing; }
 #wall.is-sphere .gal:focus-visible { outline-offset: -10px; }
 #wall.is-sphere .gallery__stage > .gallery__head { position: absolute; z-index: 2; inset: auto 0 0; padding-block: 0 clamp(28px, 6vh, 64px); pointer-events: none; }
@@ -224,4 +224,99 @@ html.gal-open .nav { visibility: hidden; }
   #wall.is-sphere .gallery__stage > .gallery__head { padding-block: 90px 28px; }
   #wall.is-sphere .gallery__acts { width: 100%; }
   #wall.is-sphere .gallery__head h2 { font-size: clamp(30px, 8.4vw, 40px); }
+}
+
+/* ---------- a gallery piece's own page (dossier.js): it fades in over the gallery, on a half-clear dark glass
+   that lets the wall show through behind it ---------- */
+.dossier { --bg: #1c1c1a; --ink: #f4f0e8; --muted: #b4afa6; --line: rgb(255 255 255 / .12); --line-strong: rgb(255 255 255 / .26);
+  position: fixed; inset: 0; width: 100%; height: 100dvh; max-width: none; max-height: none; margin: 0; padding: 0;
+  border: 0; overflow: auto; overscroll-behavior: contain; color: var(--ink); background: rgb(10 11 12 / .58);
+  -webkit-backdrop-filter: blur(18px) saturate(1.1); backdrop-filter: blur(18px) saturate(1.1);
+  opacity: 0; transition: opacity .5s cubic-bezier(.2, .7, .2, 1); }
+.dossier.is-in { opacity: 1; }
+.dossier::backdrop { background: transparent; }
+html.dossier-open { overflow: hidden; }
+.dossier__bar { position: sticky; top: 0; z-index: 2; display: flex; align-items: center; justify-content: space-between; gap: 12px;
+  padding: clamp(12px, 2vh, 20px) clamp(16px, 3vw, 40px); }
+.dossier__close, .dossier__step { border: 1px solid rgb(255 255 255 / .18); background: rgb(255 255 255 / .08); color: inherit; cursor: pointer;
+  -webkit-backdrop-filter: blur(10px); backdrop-filter: blur(10px); transition: background .2s, border-color .2s, transform .15s; }
+.dossier__close { display: inline-flex; align-items: center; gap: 10px; min-height: 44px; padding: 0 18px 0 14px; border-radius: 999px;
+  font: 500 15px/1 var(--font-text); }
+.dossier__close span { position: relative; width: 14px; height: 14px; }
+.dossier__close span::before, .dossier__close span::after { content: ""; position: absolute; inset: 6px -1px auto; height: 1.6px; border-radius: 2px;
+  background: currentColor; transform: rotate(45deg); }
+.dossier__close span::after { transform: rotate(-45deg); }
+.dossier__steps { display: flex; gap: 8px; }
+.dossier__step { display: grid; place-items: center; width: 44px; height: 44px; border-radius: 50%; }
+.dossier__step svg { width: 16px; height: 16px; }
+.dossier__step--prev svg { transform: scaleX(-1); }
+[dir="rtl"] .dossier__step svg { transform: scaleX(-1); }
+[dir="rtl"] .dossier__step--prev svg { transform: none; }
+@media (hover: hover) {
+  .dossier__close:hover, .dossier__step:hover { border-color: rgb(255 255 255 / .4); background: rgb(255 255 255 / .16); }
+}
+.dossier__close:active, .dossier__step:active { transform: scale(.96); }
+.dossier :focus-visible { outline: 2px solid var(--accent, #1d8fb8); outline-offset: 3px; }
+
+.dossier__body { transition: opacity .18s ease; }
+.dossier__body.is-swap { opacity: 0; }
+.dossier__sheet { display: grid; grid-template-columns: minmax(0, 1.3fr) minmax(0, 1fr); align-items: center; gap: clamp(28px, 4.5vw, 72px);
+  max-width: 1480px; min-height: calc(100dvh - 84px); margin-inline: auto; padding: 0 clamp(16px, 3vw, 40px) clamp(28px, 6vh, 64px);
+  transform: translateY(18px) scale(.985); transition: transform .8s cubic-bezier(.16, 1, .3, 1); }
+.dossier.is-in .dossier__sheet { transform: none; }
+
+/* the work, large, on a pane of lighter glass */
+.dossier__work { display: grid; place-items: center; min-height: min(72dvh, 760px); padding: clamp(18px, 3.5vw, 56px); border-radius: 26px;
+  background: rgb(255 255 255 / .06); box-shadow: inset 0 0 0 1px rgb(255 255 255 / .08); container-type: inline-size; overflow: hidden; }
+.dossier__work > .pd { width: 100%; --pd-fs: clamp(9px, 1.55cqi, 17px); border-radius: 14px; overflow: hidden;
+  box-shadow: 0 2px 4px rgb(0 0 0 / .2), 0 50px 90px -40px rgb(0 0 0 / .8); }
+.dossier__work[data-type="flyer"] > .pd { width: min(62%, 460px); --pd-fs: calc(min(62cqi, 460px) * .046); aspect-ratio: 4 / 5; }
+.dossier__work[data-type="flyer"] .pd-sheet { height: 100%; }
+.dossier__work[data-type="social"] > .pd { width: min(66%, 480px); --pd-fs: calc(min(66cqi, 480px) * .045); }
+.dossier__work[data-type="chat"] > .pd { width: min(48%, 340px); --pd-fs: calc(min(48cqi, 340px) * .05); border-radius: 30px; }
+.dossier__work[data-type="deck"] > .pd { --pd-fs: clamp(9px, 1.9cqi, 18px); }
+.dossier__work[data-type="automation"] > .pd { --pd-fs: clamp(10px, 1.8cqi, 17px); }
+.dossier__work[data-real] { padding: clamp(14px, 2.4vw, 36px); }
+.dossier__work img { display: block; max-width: 100%; max-height: min(68dvh, 720px); width: auto; height: auto; border-radius: 16px;
+  box-shadow: 0 2px 4px rgb(0 0 0 / .2), 0 50px 90px -40px rgb(0 0 0 / .8); }
+
+/* the words */
+.dossier__text { display: grid; gap: 18px; align-content: center; max-width: 560px; text-shadow: 0 1px 12px rgb(0 0 0 / .35); }
+.dossier__kicker { display: flex; flex-wrap: wrap; align-items: center; gap: 10px; margin: 0; font: 500 13px/1.2 var(--font-mono);
+  letter-spacing: .04em; text-transform: uppercase; color: var(--muted); }
+.dossier__tag { padding: 6px 10px; border-radius: 999px; background: var(--accent, #1d8fb8); color: #0b0c0d; letter-spacing: .02em; text-shadow: none; }
+.dossier__title { margin: 0; font: var(--display-weight, 500) clamp(34px, 4.2vw, 62px)/1.02 var(--font-display); letter-spacing: -0.025em; color: var(--ink); }
+.dossier__lead { margin: 0; font-size: clamp(17px, 1.35vw, 20px); line-height: 1.55; color: rgb(244 240 232 / .82); }
+.dossier__facts { display: grid; margin: 6px 0 0; }
+.dossier__fact { display: grid; grid-template-columns: minmax(110px, 30%) 1fr; gap: 16px; padding: 14px 0; border-top: 1px solid var(--line); }
+.dossier__fact dt { font: 500 12.5px/1.6 var(--font-mono); letter-spacing: .04em; text-transform: uppercase; color: var(--muted); }
+.dossier__fact dd { margin: 0; font-size: 16px; line-height: 1.55; color: var(--ink); }
+.dossier__fact q { quotes: "”" "“"; font-family: var(--font-accent); font-size: 1.12em; }
+[lang="en"] .dossier__fact q, [lang="es"] .dossier__fact q { quotes: "“" "”"; }
+.dossier__fact ul { display: grid; gap: 4px; margin: 0; padding: 0; list-style: none; }
+.dossier__fact li b { font-weight: 600; }
+.dossier__price { display: block; font: 500 26px/1.1 var(--font-display); letter-spacing: -0.02em; }
+.dossier__days { display: block; margin-top: 4px; color: var(--muted); }
+.dossier__acts { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 6px; text-shadow: none; }
+.dossier__acts .btn { min-height: 48px; }
+.dossier .btn--secondary { background: rgb(255 255 255 / .1); }
+.dossier__note { margin: 4px 0 0; font-size: 14px; line-height: 1.5; color: var(--muted); }
+
+@media (max-width: 900px) {
+  .dossier { background: rgb(10 11 12 / .72); }
+  .dossier__sheet { grid-template-columns: minmax(0, 1fr); align-items: start; min-height: 0; gap: 26px; }
+  .dossier__work { min-height: 0; padding: 18px; }
+  .dossier__work[data-type="flyer"] > .pd { width: min(78%, 420px); --pd-fs: calc(min(78cqi, 420px) * .046); }
+  .dossier__work[data-type="social"] > .pd { width: min(84%, 440px); --pd-fs: calc(min(84cqi, 440px) * .045); }
+  .dossier__work[data-type="chat"] > .pd { width: min(70%, 320px); --pd-fs: calc(min(70cqi, 320px) * .05); }
+  .dossier__work > .pd { --pd-fs: clamp(8px, 2.1cqi, 15px); }
+  .dossier__fact { grid-template-columns: minmax(0, 1fr); gap: 4px; }
+  .dossier__acts .btn { flex: 1 1 100%; justify-content: center; }
+}
+@supports not ((backdrop-filter: blur(1px)) or (-webkit-backdrop-filter: blur(1px))) {
+  .dossier { background: rgb(10 11 12 / .9); }
+}
+@media (prefers-reduced-motion: reduce) {
+  .dossier, .dossier__sheet, .dossier__body { transition: none; }
+  .dossier__sheet { transform: none; }
 }

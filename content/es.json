@@ -39,11 +39,11 @@
   },
   "hero": {
     "fact": "Landing page desde {price:landing}, lista en {days:landing}",
-    "h1": "¿Soñó con una web para su negocio, software de gestión, automatizaciones y un paquete de diseño?",
+    "h1": "Sitios, sistemas y diseño para su negocio.",
     "sub": "Cuéntenos en pocas palabras qué necesita su negocio y reciba el trabajo terminado: una web, un flyer, una presentación o una app. La IA hace el borrador; nosotros revisamos cada detalle antes de entregar.",
     "cta_secondary": "Probar la vista previa",
     "window_label": "Vista previa",
-    "h1_tail": "Todo al más alto nivel."
+    "h1_tail": "Al más alto nivel."
   },
   "how": {
     "h2": "De una frase a una landing page",
@@ -66,12 +66,25 @@
   "wall": {
     "h2": "La mesa del estudio",
     "lead": "Sitios que hicimos para clientes, junto a muestras de páginas, folletos, presentaciones y bots. Arrastre en cualquier dirección: la galería no termina.",
-    "hint": "Arrastre, o use las flechas",
-    "label": "Galería de muestras. Las flechas la mueven; Inicio la devuelve al principio.",
+    "hint": "Arrastre en cualquier dirección; haga clic en una pieza para ver detalles",
+    "label": "Galería de trabajos. Las flechas la mueven, Enter abre la pieza del centro, Inicio vuelve al principio.",
     "tag_client": "Cliente",
     "tag_sample": "Ejemplo",
     "open": "Abrir en pantalla completa",
-    "close": "Cerrar"
+    "close": "Cerrar",
+    "d_sample_note": "Una muestra que hizo el estudio para enseñar cómo se ve este tipo de trabajo. El negocio y sus textos son ilustrativos.",
+    "d_client_note": "Un sitio que hicimos para un cliente, en línea hoy.",
+    "d_business": "El negocio",
+    "d_brief": "La solicitud",
+    "d_inside": "Qué muestra la pieza",
+    "d_includes": "Qué incluye el pedido",
+    "d_price": "Precio y entrega",
+    "d_order": "Pedir uno así",
+    "d_try": "Probar una vista para mi negocio",
+    "d_live": "Ver el sitio en línea",
+    "d_prev": "Pieza anterior",
+    "d_next": "Pieza siguiente",
+    "d_wa": "Hola, vi {business} ({service}) en la galería y me gustaría un trabajo así para mi negocio."
   },
   "pricing": {
     "h2": "Cuánto cuesta",
