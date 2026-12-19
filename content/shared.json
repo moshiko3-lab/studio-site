@@ -1,378 +1,213 @@
 {
-  "brand": "Marea.Digital",
-  "whatsapp": "12025550123",
-  "whatsapp_is_demo": true,
-  "email": "hello@marea-digital.example",
-  "email_is_demo": true,
-  "site_url": "https://moshiko3-lab.github.io/studio-site/",
-  "functions_url": "",
+  "_note": "Facts shared by every language. Prices and hours are assumed (data-assumed on the page) until the owner confirms them; the WhatsApp number and the email are stand-ins. Photographs are licensed Wikimedia Commons stand-ins; only 'venao' shows Playa Venao itself.",
+  "brand": "Marea Playa Venao",
   "languages": [
     "he",
     "en",
     "es"
   ],
-  "default_language": "he",
+  "default": "he",
   "language_names": {
     "he": "עברית",
     "en": "English",
     "es": "Español"
-  },
-  "language_codes": {
-    "he": "עב",
-    "en": "EN",
-    "es": "ES"
   },
   "locales": {
     "he": "he_IL",
     "en": "en_US",
     "es": "es_PA"
   },
-  "services_order": [
-    "landing",
-    "website",
-    "flyer",
-    "posts10",
-    "deck",
-    "app",
-    "automation",
-    "bot"
-  ],
-  "prices": {
-    "landing": 490,
-    "website": 1200,
-    "flyer": 59,
-    "posts10": 290,
-    "deck": 390,
-    "app": 3500,
-    "automation": 390,
-    "bot": 990
-  },
-  "limits": {
-    "preview_min_chars": 3,
-    "preview_max_chars": 300,
-    "previews_per_hour": 3,
-    "lead_name_min": 2,
-    "lead_name_max": 80,
-    "lead_message_max": 1000,
-    "leads_per_hour": 5
-  },
-  "retention": {
-    "leads_months": 24,
-    "previews_days": 90
-  },
-  "accessibility_checked": "2026-12",
-  "privacy_updated": "2026-12",
-  "work": [
+  "site_url": "https://moshiko3-lab.github.io/studio-site/",
+  "whatsapp": "12025550123",
+  "whatsapp_is_demo": true,
+  "email": "hola@marea-venao.example",
+  "map_url": "https://www.openstreetmap.org/search?query=Playa%20Venao%2C%20Los%20Santos%2C%20Panama",
+  "tz": "America/Panama",
+  "year": 2026,
+  "theme_color": "#052c3f",
+  "rides": [
     {
-      "id": "romy",
-      "url": "https://romyhovav.com/",
-      "domain": "romyhovav.com",
-      "frame": "phone",
-      "image": "portfolio/romy.webp"
+      "id": "banana",
+      "group": "banana",
+      "price": 15
     },
     {
-      "id": "shokogi",
-      "url": "https://shokogi.com/",
-      "domain": "shokogi.com",
-      "frame": "laptop",
-      "image": "portfolio/shokogi.webp"
+      "id": "tube",
+      "group": "tube",
+      "price": 25
     },
     {
-      "id": "manager",
-      "url": "",
-      "domain": "",
-      "frame": "laptop",
-      "image": "portfolio/manager.webp"
+      "id": "banana_whole",
+      "group": "banana",
+      "price": 75
+    },
+    {
+      "id": "wake_lesson",
+      "group": "wake",
+      "price": 70
+    },
+    {
+      "id": "wake_30",
+      "group": "wake",
+      "price": 50
+    },
+    {
+      "id": "wake_60",
+      "group": "wake",
+      "price": 90
     }
   ],
-  "hero_cycle": [
-    "h_flyer",
-    "h_landing",
-    "h_social",
-    "h_app",
-    "h_automation"
-  ],
-  "scene_demo": "s_pilates",
-  "demos": {
-    "h_flyer": {
-      "type": "flyer",
-      "palette": "p3",
-      "fonts": "f1",
-      "icon": "croissant",
-      "item_icons": [
-        "wheat",
-        "calendar",
-        "coffee"
-      ]
+  "photos": {
+    "venao": {
+      "use": "hero plate and the layer cut from its sky",
+      "by": "Inzay20",
+      "licence": "CC BY-SA 3.0",
+      "licence_url": "https://creativecommons.org/licenses/by-sa/3.0/",
+      "page": "https://commons.wikimedia.org/wiki/File:Panam%C3%A1-Playa.JPG",
+      "adapted": true
     },
-    "h_landing": {
-      "type": "landing",
-      "palette": "p8",
-      "fonts": "f1",
-      "icon": "coffee",
-      "item_icons": [
-        "coffee",
-        "package",
-        "sunrise"
-      ]
+    "rider": {
+      "use": "hero rider and spray, cut out",
+      "by": "Peckycox",
+      "licence": "CC BY-SA 4.0",
+      "licence_url": "https://creativecommons.org/licenses/by-sa/4.0/",
+      "page": "https://commons.wikimedia.org/wiki/File:Water_sports.jpg",
+      "adapted": true
     },
-    "h_social": {
-      "type": "social",
-      "palette": "p4",
-      "fonts": "f1",
-      "icon": "flower-2",
-      "item_icons": [
-        "flower-2",
-        "truck",
-        "calendar"
-      ]
-    },
-    "h_app": {
-      "type": "app",
-      "palette": "p6",
-      "fonts": "f4",
-      "icon": "chef-hat",
-      "item_icons": [
-        "calendar",
-        "utensils",
-        "clock",
-        "wallet"
-      ]
-    },
-    "h_automation": {
-      "type": "automation",
-      "palette": "p1",
-      "fonts": "f4",
-      "icon": "zap",
-      "item_icons": [
-        "file-text",
-        "check",
-        "table",
-        "message-circle",
-        "bell"
-      ]
-    },
-    "s_pilates": {
-      "type": "landing",
-      "palette": "p4",
-      "fonts": "f1",
-      "icon": "activity",
-      "item_icons": [
-        "sunrise",
-        "moon",
-        "ticket"
-      ]
-    },
-    "svc_landing": {
-      "type": "landing",
-      "palette": "p7",
-      "fonts": "f1",
-      "icon": "waves",
-      "item_icons": [
-        "sun",
-        "coffee",
-        "map-pin"
-      ]
-    },
-    "svc_website": {
-      "type": "website",
-      "palette": "p8",
-      "fonts": "f1",
-      "icon": "home",
-      "item_icons": [
-        "layout-grid",
-        "ruler",
-        "users"
-      ]
-    },
-    "svc_flyer": {
-      "type": "flyer",
-      "palette": "p8",
-      "fonts": "f1",
-      "icon": "wine",
-      "item_icons": [
-        "wine",
-        "clock",
-        "users"
-      ]
-    },
-    "svc_posts10": {
-      "type": "social",
-      "palette": "p5",
-      "fonts": "f1",
-      "icon": "utensils",
-      "item_icons": [
-        "star",
-        "briefcase",
-        "calendar"
-      ]
-    },
-    "svc_deck": {
-      "type": "deck",
-      "palette": "p2",
-      "fonts": "f4",
-      "icon": "sparkles",
-      "item_icons": [
-        "building",
-        "calendar",
-        "badge-check"
+    "banana": {
+      "use": "banana section and the boat in the speed lane, cut out",
+      "file": "v/banana-1280.webp",
+      "w": 1280,
+      "h": 712,
+      "srcset": [
+        [
+          "v/banana-800.webp",
+          800
+        ],
+        [
+          "v/banana-1280.webp",
+          1280
+        ],
+        [
+          "v/banana-1920.webp",
+          1920
+        ]
       ],
-      "photo": "building"
+      "pos": "40% 50%",
+      "by": "Sharps",
+      "licence": "CC BY-SA 2.0 DE",
+      "licence_url": "https://creativecommons.org/licenses/by-sa/2.0/de/deed.en",
+      "page": "https://commons.wikimedia.org/wiki/File:Bananenboot_cropped.jpg",
+      "adapted": true
     },
-    "svc_app": {
-      "type": "app",
-      "palette": "p6",
-      "fonts": "f4",
-      "icon": "music",
-      "item_icons": [
-        "users",
-        "calendar",
-        "wallet"
-      ]
+    "tube": {
+      "file": "photo-f12095965.webp",
+      "w": 1280,
+      "h": 702,
+      "srcset": [
+        [
+          "photo-f12095965-500.webp",
+          500
+        ],
+        [
+          "photo-f12095965-960.webp",
+          960
+        ],
+        [
+          "photo-f12095965.webp",
+          1280
+        ]
+      ],
+      "pos": "52% 55%",
+      "by": "kallerna",
+      "licence": "CC BY-SA 3.0",
+      "licence_url": "https://creativecommons.org/licenses/by-sa/3.0/",
+      "page": "https://commons.wikimedia.org/wiki/File:Towable_water_tube_in_Makadi_Bay.jpg",
+      "use": "tube section"
     },
-    "svc_automation": {
-      "type": "automation",
-      "palette": "p1",
-      "fonts": "f4",
-      "icon": "receipt",
-      "item_icons": [
-        "credit-card",
-        "file-text",
-        "mail"
-      ]
-    },
-    "svc_bot": {
-      "type": "chat",
-      "palette": "p4",
-      "fonts": "f4",
-      "icon": "bot",
-      "item_icons": [
-        "user",
-        "bot",
-        "user",
-        "bot"
-      ]
+    "wake": {
+      "file": "photo-f15674887.webp",
+      "w": 1280,
+      "h": 782,
+      "srcset": [
+        [
+          "photo-f15674887-500.webp",
+          500
+        ],
+        [
+          "photo-f15674887-960.webp",
+          960
+        ],
+        [
+          "photo-f15674887.webp",
+          1280
+        ]
+      ],
+      "pos": "22% 50%",
+      "by": "Tequesquitengo",
+      "licence": "CC0 1.0",
+      "licence_url": "https://creativecommons.org/publicdomain/zero/1.0/",
+      "page": "https://commons.wikimedia.org/wiki/File:Wakeboard-Tequesquitengo.jpg",
+      "use": "wakeboard section"
     }
   },
-  "icons": [
-    "activity",
-    "baby",
-    "badge-check",
-    "bell",
-    "book-open",
-    "bot",
-    "briefcase",
-    "building",
-    "cake-slice",
-    "calendar",
-    "camera",
-    "car",
-    "chart-column",
-    "check",
-    "chef-hat",
-    "clock",
-    "coffee",
-    "credit-card",
-    "croissant",
-    "dog",
-    "dumbbell",
-    "file-text",
-    "flower-2",
-    "gift",
-    "globe",
-    "graduation-cap",
-    "hammer",
-    "heart-pulse",
-    "home",
-    "key",
-    "laptop",
-    "layout-grid",
-    "leaf",
-    "mail",
-    "map-pin",
-    "megaphone",
-    "message-circle",
-    "moon",
-    "music",
-    "package",
-    "paintbrush",
-    "palette",
-    "phone",
-    "pizza",
-    "plane",
-    "receipt",
-    "ruler",
-    "scissors",
-    "shield-check",
-    "shirt",
-    "shopping-bag",
-    "smile",
-    "sofa",
-    "sparkles",
-    "star",
-    "stethoscope",
-    "store",
-    "sun",
-    "sunrise",
-    "table",
-    "target",
-    "ticket",
-    "trending-up",
-    "truck",
-    "user",
-    "users",
-    "utensils",
-    "wallet",
-    "wand",
-    "wand-sparkles",
-    "waves",
-    "wheat",
-    "wine",
-    "wrench",
-    "zap"
-  ],
-  "basic_icons": {
-    "landing": [
-      "star",
-      "badge-check",
-      "message-circle"
+  "hero_word": "VENAO",
+  "lane": {
+    "_note": "Positions in pixels of the source photograph (Bananenboot_cropped.jpg at 1920 px). The page scales them.",
+    "banana": {
+      "w": 869,
+      "h": 236
+    },
+    "hull": {
+      "x": 0,
+      "y": 126,
+      "w": 869,
+      "h": 110
+    },
+    "riders": [
+      {
+        "x": 29,
+        "y": 13,
+        "w": 115,
+        "h": 156
+      },
+      {
+        "x": 142,
+        "y": 34,
+        "w": 91,
+        "h": 134
+      },
+      {
+        "x": 231,
+        "y": 34,
+        "w": 62,
+        "h": 134
+      },
+      {
+        "x": 291,
+        "y": 0,
+        "w": 122,
+        "h": 179
+      },
+      {
+        "x": 411,
+        "y": 19,
+        "w": 142,
+        "h": 164
+      },
+      {
+        "x": 551,
+        "y": 29,
+        "w": 106,
+        "h": 139
+      }
     ],
-    "website": [
-      "layout-grid",
-      "users",
-      "mail"
-    ],
-    "flyer": [
-      "calendar",
-      "map-pin",
-      "gift"
-    ],
-    "social": [
-      "sparkles",
-      "star",
-      "clock"
-    ],
-    "deck": [
-      "target",
-      "zap",
-      "layout-grid",
-      "wallet",
-      "trending-up"
-    ],
-    "app": [
-      "calendar",
-      "users",
-      "wallet",
-      "message-circle"
-    ],
-    "automation": [
-      "file-text",
-      "table",
-      "mail",
-      "bell"
-    ]
-  },
-  "brand_icons": [
-    "whatsapp"
-  ]
+    "boat": {
+      "w": 460,
+      "h": 212,
+      "dy": 41
+    },
+    "waterline": 216,
+    "rope": 300
+  }
 }

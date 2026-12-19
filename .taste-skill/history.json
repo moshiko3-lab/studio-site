@@ -4,7 +4,10 @@
  "dealt": [
   "funnel",
   "instrument",
-  "schibsted"
+  "schibsted",
+  "vollkorn",
+  "figtree",
+  "bricolage"
  ],
  "moments": [
   {
@@ -16,6 +19,11 @@
    "id": "liquid-type",
    "at": "2026-12-12T17:00:56.634Z",
    "seed": "3284eced"
+  },
+  {
+   "id": "word-highlight",
+   "at": "2026-12-19T16:37:01.757Z",
+   "seed": "c6c2c9da"
   }
  ]
 }

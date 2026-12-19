@@ -4,9 +4,11 @@ node_modules/
 test-results/
 playwright-report/
 shots/
+lab/
+scrollcraft/lab/
 __pycache__/
 
-# design skills: restored with the commands in README.md
+# local design skills and their agents (not part of the site)
 .claude/skills/design-taste-frontend/
 .claude/skills/emil-design-eng/
 .claude/skills/impeccable/
@@ -17,6 +19,4 @@ __pycache__/
 .taste-skill/chrome-*
 .taste-skill/*.tmp
 
-# lint drafts made from content/*.json by tools/content_md.py
-content/*.md
 .taste-skill/gate/

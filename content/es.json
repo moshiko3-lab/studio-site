@@ -1,1119 +1,188 @@
 {
-  "_voice": "Facts only (copy-registers.md 1), one move from 12: the studio as 'nosotros', the reader as 'usted'. Prices and days as numbers. No virtue words. One admission: the preview is an automatic draft; a person does the real work.",
-  "_review": "Spanish written by Claude. A native speaker (Panama) should read it before launch.",
+  "dir": "ltr",
   "meta": {
-    "title": "Estudio de IA para webs, flyers y presentaciones | {brand}",
-    "description": "Webs, landing pages, flyers, presentaciones y apps para negocios. La IA hace el borrador y una persona revisa cada trabajo. Landing page desde {price:landing}.",
-    "og_alt": "{brand}: webs, flyers y presentaciones con IA para negocios"
-  },
-  "a11y": {
+    "title": "Marea Playa Venao: paseos en banana, dona y wakeboard",
+    "description": "Paseos en banana, dona y wakeboard desde la playa en Playa Venao, Los Santos, Panamá. Todos los días de 9:00 a 17:00; banana desde $15 por persona.",
+    "og_alt": "VENAO en letras amarillas detrás de una palmera y una isla verde, un rider de wakeboard en el aire delante",
     "skip": "Saltar al contenido",
-    "menu_open": "Abrir el menú",
-    "menu_close": "Cerrar el menú",
-    "lang_switch": "Elegir idioma",
-    "new_window": "se abre en una ventana nueva",
-    "play": "Reproducir la animación",
-    "pause": "Pausar la animación",
-    "show_links": "Mostrar los enlaces de {name}",
-    "pause_glow": "Pausar la luz alrededor del campo",
-    "play_glow": "Reproducir la luz alrededor del campo",
-    "home": "{brand}, página de inicio",
-    "sound_on": "Activar el sonido",
-    "sound_off": "Desactivar el sonido",
-    "skip_intro": "Saltar"
+    "language": "Idioma"
   },
-  "gate": {
-    "sound": "Activar sonido",
-    "quiet": "Saltar",
-    "loading": "Cargando el estudio",
-    "hint": "Mejor con auriculares"
-  },
-  "nav": {
-    "how": "Cómo funciona",
-    "services": "Servicios",
-    "work": "Trabajos",
-    "preview": "Vista previa",
-    "faq": "Preguntas",
-    "order": "Pedido",
-    "cta": "Pedir por WhatsApp"
-  },
+  "action": "Reservar un paseo",
+  "ticker_extra": [
+    "Todos los días de 9:00 a 17:00",
+    "Playa Venao, Panamá",
+    "Chalecos a bordo"
+  ],
   "hero": {
-    "fact": "Landing page desde {price:landing}, lista en {days:landing}",
-    "h1": "Sitios, sistemas y diseño para su negocio.",
-    "sub": "Cuéntenos en pocas palabras qué necesita su negocio y reciba el trabajo terminado: una web, un flyer, una presentación o una app. La IA hace el borrador; nosotros revisamos cada detalle antes de entregar.",
-    "cta_secondary": "Probar la vista previa",
-    "window_label": "Vista previa",
-    "h1_tail": "Al más alto nivel."
+    "h1": "Banana, dona y wakeboard en Venao",
+    "lead_html": "Desde la arena de Playa Venao, <span data-assumed>todos los días de 9:00 a 17:00</span>.",
+    "plate_alt": "Playa Venao vista desde un jardín sobre la playa: una palmera, una isla verde en la bahía y el mar abierto",
+    "rider_alt": "Un rider de wakeboard en el aire, agarrado a la manija, con la tabla bajo los pies"
   },
-  "how": {
-    "h2": "De una frase a una landing page",
-    "steps": [
-      "Escriba una frase sobre el negocio",
-      "Elija lo que necesita: una landing page",
-      "La IA elige los colores y las fuentes",
-      "La vista previa se arma por capas",
-      "Nos la envía con un clic"
-    ],
-    "close": "Una persona hace y pule la versión real, y seguimos con usted por WhatsApp",
-    "screen": {
-      "title": "Pedido nuevo",
-      "tab": "Vista previa",
-      "font_sample": "Aa Ññ",
-      "action": "Empezar un pedido",
-      "state": "Vista previa lista"
+  "pick": {
+    "h2": "Elige tu paseo",
+    "words": {
+      "banana": "Banana",
+      "tube": "Dona",
+      "wake": "Wakeboard"
     }
   },
-  "wall": {
-    "h2": "La mesa del estudio",
-    "lead": "Sitios que hicimos para clientes, junto a muestras de páginas, folletos, presentaciones y bots. Arrastre en cualquier dirección: la galería no termina.",
-    "hint": "Arrastre en cualquier dirección; haga clic en una pieza para ver detalles",
-    "label": "Galería de trabajos. Las flechas la mueven, Enter abre la pieza del centro, Inicio vuelve al principio.",
-    "tag_client": "Cliente",
-    "tag_sample": "Ejemplo",
-    "open": "Abrir en pantalla completa",
-    "close": "Cerrar",
-    "d_sample_note": "Una muestra que hizo el estudio para enseñar cómo se ve este tipo de trabajo. El negocio y sus textos son ilustrativos.",
-    "d_client_note": "Un sitio que hicimos para un cliente, en línea hoy.",
-    "d_business": "El negocio",
-    "d_brief": "La solicitud",
-    "d_inside": "Qué muestra la pieza",
-    "d_includes": "Qué incluye el pedido",
-    "d_price": "Precio y entrega",
-    "d_order": "Pedir uno así",
-    "d_try": "Probar una vista para mi negocio",
-    "d_live": "Ver el sitio en línea",
-    "d_prev": "Pieza anterior",
-    "d_next": "Pieza siguiente",
-    "d_wa": "Hola, vi {business} ({service}) en la galería y me gustaría un trabajo así para mi negocio."
+  "banana": {
+    "h2": "La banana",
+    "line": "Hasta seis personas sobre un tubo amarillo, el bote adelante, quince minutos de gritos.",
+    "alt": "Personas con chaleco salvavidas sobre una banana amarilla en agua turquesa, junto al bote que la remolca"
   },
-  "pricing": {
-    "from_label": "desde",
-    "h2": "Cuánto cuesta",
-    "lead": "Tres puntos de partida: una página, un sitio y un sistema. Los demás servicios, justo debajo.",
-    "all": "Todos los servicios y precios"
+  "wipe": {
+    "h2": "Baja rápido. Agárrate.",
+    "line_html": "A más de 32 nudos la banana tira a todos al agua. En el mar, la volteada llega <span data-assumed>solo cuando la pides</span>.",
+    "still_alt": "La banana con sus pasajeros, recortada sobre la página",
+    "knots": "nudos",
+    "top": "Récord",
+    "wipeouts": "Caídas"
   },
-  "services": {
-    "h2": "Servicios y precios",
-    "lead": "Precios iniciales en dólares. Los trabajos de diseño incluyen dos rondas de cambios.",
-    "from": "desde {price}",
-    "delivery_label": "Entrega",
-    "monthly": "+ costo mensual",
-    "order_link": "Pedir este",
-    "items": {
-      "landing": {
-        "name": "Landing page",
-        "includes": "Una página con hasta 6 secciones, adaptada al celular, con botón de WhatsApp.",
-        "delivery": "3–5 días hábiles"
-      },
-      "website": {
-        "name": "Sitio web de empresa",
-        "includes": "Hasta 6 páginas, adaptadas al celular, con formulario o WhatsApp.",
-        "delivery": "7–10 días hábiles"
-      },
-      "flyer": {
-        "name": "Flyer o post",
-        "includes": "Un diseño en dos tamaños, para imprimir y para redes.",
-        "delivery": "1–2 días hábiles"
-      },
-      "posts10": {
-        "name": "Paquete de 10 posts",
-        "includes": "10 diseños con el mismo estilo, para Instagram y Facebook.",
-        "delivery": "3–5 días hábiles"
-      },
-      "deck": {
-        "name": "Presentación",
-        "includes": "Hasta 10 diapositivas, en PowerPoint y PDF.",
-        "delivery": "3–5 días hábiles"
-      },
-      "app": {
-        "name": "App o sistema de gestión",
-        "includes": "Una especificación corta y una primera versión con hasta 3 pantallas principales.",
-        "delivery": "3–6 semanas"
-      },
-      "automation": {
-        "name": "Automatización",
-        "includes": "Un proceso entre hasta 3 sistemas: un formulario, una hoja, WhatsApp.",
-        "delivery": "3–7 días hábiles"
-      },
-      "bot": {
-        "name": "Bot de WhatsApp o de IA",
-        "includes": "Un guion de conversación en el número de WhatsApp del negocio. El costo mensual del servicio corre por su cuenta.",
-        "delivery": "5–10 días hábiles"
-      }
-    }
+  "tube": {
+    "h2": "La dona",
+    "line": "Una o dos personas en una dona, saltando sobre la estela detrás del bote.",
+    "alt": "Un bote pequeño remolca una dona para dos sobre agua azul profunda"
   },
-  "statement": {
-    "h2": "IA para la rapidez, una persona para la calidad",
-    "lead": "Una persona revisa cada trabajo antes de entregarlo: el texto, los colores, cómo se ve en el celular y los enlaces."
+  "wake": {
+    "h2": "Wakeboard",
+    "line": "¿Nunca te has parado en una tabla? En la primera clase va un instructor contigo en el bote.",
+    "alt": "Un rider de wakeboard inclinado en una curva, agarrado a la manija, con el agua salpicando detrás de la tabla"
   },
-  "work": {
-    "h2": "Sitios web y apps en uso hoy",
-    "lead": "Dos sitios web en línea, y el sistema de gestión de una escuela de surf.",
-    "items": {
-      "romy": {
-        "title": "romyhovav.com",
-        "heading": "Sitio web para un estudio de cejas y pestañas",
-        "text": "",
-        "short": "Un estudio de cejas y pestañas",
-        "alt": "Captura del sitio romyhovav.com en un celular"
-      },
-      "shokogi": {
-        "title": "shokogi.com",
-        "heading": "Sitio web para una escuela de surf en Panamá",
-        "text": "Clases, campamentos, foil y alquiler de tablas en Playa Venao.",
-        "short": "Una escuela de surf en Playa Venao, Panamá",
-        "alt": "Captura del sitio shokogi.com en una laptop"
-      },
-      "manager": {
-        "title": "El sistema de gestión de SHOKOGI",
-        "heading": "Sistema de reservas y ventas para la escuela de surf",
-        "text": "Caja, tablero de clases, alquileres y tabla de mareas. Un sistema interno, mostrado con datos de demostración.",
-        "short": "Caja, clases, alquileres y mareas",
-        "alt": "Captura del sistema de gestión de SHOKOGI, con el tablero de clases y la caja"
-      }
-    }
+  "calm": {
+    "text": "Venao es una bahía en forma de herradura en el lado del Pacífico de la península de Azuero. Los surfistas esperan las olas. Nosotros salimos contigo cuando el agua está tranquila."
   },
-  "zoom": {
-    "h2": "Cada detalle, de cerca",
-    "lead": "Colores, tipografías y fotos elegidos para cada negocio. Desplácese, y se acerca hasta que la página llena la pantalla."
-  },
-  "preview": {
-    "h2": "Dígalo. Aparece.",
-    "lead": "Escriba en español, inglés o hebreo. La vista previa se arma en el idioma en que escribió, en pocos segundos.",
-    "label": "El trabajo que necesita, en una o dos frases",
-    "placeholder": "Por ejemplo: landing page para un estudio de pilates en Ciudad de Panamá, colores suaves",
-    "counter": "{count} de {preview_max}",
-    "ideas_label": "Ideas para empezar",
-    "ideas": [
-      "Flyer para la venta de fin de temporada de una tienda de ropa",
-      "Web para un taller mecánico en David",
-      "Presentación para inversionistas de una app de fitness",
-      "App para reservar citas en una barbería"
-    ],
-    "submit": "Ver una vista previa",
-    "statuses": [
-      "Leyendo el pedido…",
-      "Eligiendo colores…",
-      "Armando la página…"
-    ],
-    "result_label": "Su vista previa",
-    "order": "Pedir la versión real",
-    "retry": "Probar otra redacción",
-    "disclaimer": "Una vista previa automática para mostrar la idea. El trabajo real lo hace y lo pule una persona.",
-    "basic": "Una vista básica hecha con plantillas, porque la IA no está disponible en este momento.",
-    "limit": "Vista básica: ya hizo {previews_per_hour} vistas en esta hora. Puede intentarlo de nuevo en una hora.",
-    "too_short": "Escriba al menos {preview_min} caracteres: qué es el negocio y qué necesita.",
-    "too_long": "Hasta {preview_max} caracteres. Acórtelo un poco e inténtelo de nuevo.",
-    "nojs": "La vista previa necesita JavaScript. Puede enviarnos el pedido directamente por WhatsApp.",
-    "try_label": "¿Oyó hablar de la IA pero no sabe por dónde empezar? Cuéntenos su negocio en una frase y le diremos exactamente qué le conviene",
-    "try_placeholder": "Por ejemplo: una barbería en Haifa",
-    "try_submit": "Deje trabajar a Tide",
-    "done": "Esta es una vista previa. La versión real la diseña y construye una persona, con dos rondas de cambios.",
-    "screens": {
-      "landing": [
-        "Inicio",
-        "Servicios",
-        "Contacto",
-        "En el teléfono"
+  "where": {
+    "h2": "Dónde y cuándo",
+    "rows": [
+      [
+        "Dónde",
+        "Playa Venao, Los Santos, Panamá"
       ],
-      "website": [
-        "Inicio",
-        "Página de servicios",
-        "Página de nosotros",
-        "En el teléfono"
+      [
+        "Desde Pedasí",
+        "Unos 30 km por carretera"
       ],
-      "flyer": [
-        "Frente",
-        "Reverso",
-        "Historia",
-        "Post cuadrado"
+      [
+        "Horario",
+        "<span data-assumed>Todos los días de 9:00 a 17:00</span>"
       ],
-      "social": [
-        "Post",
-        "Historia",
-        "Carrusel",
-        "Perfil"
+      [
+        "Trae",
+        "Traje de baño, toalla y bloqueador"
       ],
-      "deck": [
-        "Portada",
-        "Agenda",
-        "Puntos clave",
-        "Cierre"
-      ],
-      "app": [
-        "Panel",
-        "Calendario",
-        "Clientes",
-        "App en el teléfono"
-      ],
-      "automation": [
-        "El flujo",
-        "Chat de WhatsApp",
-        "Registro de actividad",
-        "Alertas"
+      [
+        "Chalecos",
+        "<span data-assumed>A bordo, de todas las tallas</span>"
       ]
-    },
-    "reel": {
-      "building": "Construyendo la pantalla {n} de {total}: {name}",
-      "ready": "{total} pantallas listas. Puede recorrerlas.",
-      "viewing": "Pantalla {n} de {total}: {name}",
-      "skip": "Ver todo",
-      "prev": "Pantalla anterior",
-      "next": "Pantalla siguiente",
-      "region": "Las pantallas de la vista previa",
-      "screen": "Pantalla {n}: {name}"
-    }
-  },
-  "preview_basic": {
-    "business": "Su negocio",
-    "types": {
-      "landing": {
-        "headline": "Su negocio, claro en una página",
-        "cta": "Contáctenos",
-        "badge": "Nuevo",
-        "items": [
-          {
-            "title": "Qué ofrecemos",
-            "text": "Sus servicios y precios"
-          },
-          {
-            "title": "Por qué nosotros",
-            "text": "Lo que lo hace distinto"
-          },
-          {
-            "title": "Contacto",
-            "text": "WhatsApp, teléfono y dirección"
-          }
-        ]
-      },
-      "website": {
-        "headline": "Lo que preguntan sus clientes, en su sitio",
-        "cta": "Hable con nosotros",
-        "badge": "6 páginas",
-        "items": [
-          {
-            "title": "Servicios",
-            "text": "Qué hace, una página por servicio"
-          },
-          {
-            "title": "Quiénes somos",
-            "text": "Quién está detrás del negocio"
-          },
-          {
-            "title": "Contacto",
-            "text": "Un formulario y WhatsApp"
-          }
-        ]
-      },
-      "flyer": {
-        "headline": "Noticias para nuestros clientes",
-        "cta": "Visítenos",
-        "badge": "Esta semana",
-        "items": [
-          {
-            "title": "Cuándo",
-            "text": "Fecha y horario"
-          },
-          {
-            "title": "Dónde",
-            "text": "Su dirección"
-          },
-          {
-            "title": "La oferta",
-            "text": "Lo que reciben los clientes"
-          }
-        ]
-      },
-      "social": {
-        "headline": "Algo nuevo esta semana",
-        "cta": "Más información",
-        "badge": "Nuevo",
-        "items": [
-          {
-            "title": "Esta semana",
-            "text": ""
-          },
-          {
-            "title": "Lo nuevo",
-            "text": ""
-          },
-          {
-            "title": "Última oportunidad",
-            "text": ""
-          }
-        ]
-      },
-      "deck": {
-        "headline": "Quiénes somos y qué ofrecemos",
-        "cta": "Diapositiva 1 de 5",
-        "badge": "Propuesta",
-        "items": [
-          {
-            "title": "El reto",
-            "text": ""
-          },
-          {
-            "title": "Nuestra solución",
-            "text": ""
-          },
-          {
-            "title": "Cómo funciona",
-            "text": ""
-          },
-          {
-            "title": "Precios",
-            "text": ""
-          },
-          {
-            "title": "Próximos pasos",
-            "text": ""
-          }
-        ]
-      },
-      "app": {
-        "headline": "Hoy",
-        "cta": "Agregar",
-        "badge": "Al día",
-        "items": [
-          {
-            "title": "Reservas hoy",
-            "text": "12"
-          },
-          {
-            "title": "Clientes nuevos",
-            "text": "4"
-          },
-          {
-            "title": "Pagos pendientes",
-            "text": "3"
-          },
-          {
-            "title": "Mensajes",
-            "text": "7"
-          }
-        ]
-      },
-      "automation": {
-        "headline": "Una solicitud que se atiende sola",
-        "cta": "Activa",
-        "badge": "Automático",
-        "items": [
-          {
-            "title": "Se envía un formulario",
-            "text": "Desde el sitio o WhatsApp"
-          },
-          {
-            "title": "Los datos se guardan",
-            "text": "En una hoja compartida"
-          },
-          {
-            "title": "Sale una respuesta",
-            "text": "Al cliente, en un minuto"
-          },
-          {
-            "title": "Usted recibe un aviso",
-            "text": "Con todo en un solo lugar"
-          }
-        ]
-      }
-    },
-    "ui": {
-      "services": "Servicios",
-      "services_h": "Lo que puede encontrar aquí",
-      "more": "Detalles",
-      "contact": "Contacto",
-      "book_h": "Nos encantará saber de usted",
-      "whatsapp": "O escríbanos por WhatsApp",
-      "name": "Nombre",
-      "phone": "Teléfono",
-      "when": "¿Qué día le conviene?",
-      "days": [
-        "Lun",
-        "Mar",
-        "Mié",
-        "Jue",
-        "Vie"
-      ],
-      "about": "Nosotros",
-      "about_h": "Conozca {business}",
-      "clock": "9:41",
-      "now": "ahora",
-      "swipe": "Deslice",
-      "follow": "Seguir",
-      "message": "Mensaje",
-      "agenda": "Agenda",
-      "thanks": "Gracias",
-      "week": "Esta semana",
-      "clients": "Clientes",
-      "search": "Buscar cliente",
-      "col_name": "Nombre",
-      "col_last": "Última visita",
-      "col_state": "Estado",
-      "people": [
-        {
-          "name": "Lucía Gómez",
-          "time": "9:30",
-          "date": "12 may",
-          "state": "Confirmado"
-        },
-        {
-          "name": "Mateo Rojas",
-          "time": "10:15",
-          "date": "9 may",
-          "state": "Nuevo"
-        },
-        {
-          "name": "Valentina Díaz",
-          "time": "11:00",
-          "date": "7 may",
-          "state": "Confirmado"
-        },
-        {
-          "name": "Santiago Pérez",
-          "time": "12:30",
-          "date": "2 may",
-          "state": "Pendiente"
-        },
-        {
-          "name": "Camila Torres",
-          "time": "14:00",
-          "date": "28 abr",
-          "state": "Confirmado"
-        },
-        {
-          "name": "Diego Castro",
-          "time": "15:45",
-          "date": "21 abr",
-          "state": "Nuevo"
-        },
-        {
-          "name": "Isabella Ruiz",
-          "time": "17:00",
-          "date": "18 abr",
-          "state": "Confirmado"
-        }
-      ],
-      "next": "Siguiente",
-      "online": "Respuestas automáticas",
-      "chat_in": "Hola, ¿puedo reservar para la próxima semana?",
-      "chat_out": "Con gusto. ¿Qué día le conviene?",
-      "chat_pick": "El martes por la mañana",
-      "chat_done": "Listo. Le enviaremos un recordatorio el día anterior.",
-      "log_h": "Actividad",
-      "col_time": "Hora",
-      "col_step": "Paso",
-      "done": "Hecho",
-      "date": "martes, 12 de mayo",
-      "today": "Hoy",
-      "chat_hi": "Hola, le escribe {business}. ¿En qué le podemos ayudar?"
-    }
-  },
-  "process": {
-    "h2": "Tres pasos del pedido a los archivos",
-    "steps": [
-      {
-        "title": "Pida por WhatsApp en pocas líneas",
-        "text": "Escriba a qué se dedica el negocio y qué necesita. Si hizo una vista previa aquí en el sitio, va con el pedido.",
-        "visual": {
-          "label": "WhatsApp",
-          "out": "Hola, necesito una landing page para un estudio de pilates en Ciudad de Panamá.",
-          "in": "Recibido. La primera versión estará lista para revisar en {days:landing}."
-        }
-      },
-      {
-        "title": "Un borrador y 2 rondas de cambios",
-        "text": "Una landing page está lista para revisar en {days:landing}. Dos rondas de cambios están incluidas en el precio.",
-        "visual": {
-          "label": "Borrador 1",
-          "note": "Cambiar la foto principal y agrandar el botón"
-        }
-      },
-      {
-        "title": "Todos los archivos en la entrega",
-        "text": "Con el pago completo, los archivos son suyos, incluidos los archivos fuente. 50% al empezar y 50% en la entrega.",
-        "visual": {
-          "label": "Entrega",
-          "files": [
-            "Sitio listo para subir",
-            "Archivos fuente",
-            "PDF para imprimir"
-          ]
-        }
-      }
     ],
-    "chat": {
-      "online": "en línea",
-      "today": "Hoy",
-      "attach": "La vista previa que hice en su web",
-      "draft2": "Borrador 2, tras la primera ronda de cambios",
-      "files": "Sus archivos",
-      "thanks": "¡Recibí todo, gracias!",
-      "placeholder": "Mensaje"
+    "area": "Ver la zona"
+  },
+  "rides": {
+    "items": {
+      "banana": {
+        "name": "Banana",
+        "desc": "Por persona, 15 minutos, hasta 6 a bordo"
+      },
+      "tube": {
+        "name": "Dona",
+        "desc": "Por persona, 15 minutos, 1 o 2 en la dona"
+      },
+      "banana_whole": {
+        "name": "Banana completa",
+        "desc": "Hasta 6 amigos, 15 minutos"
+      },
+      "wake_lesson": {
+        "name": "Primera clase",
+        "desc": "45 minutos con instructor en el bote"
+      },
+      "wake_30": {
+        "name": "Wakeboard, 30 minutos",
+        "desc": "Para quien ya se pone de pie"
+      },
+      "wake_60": {
+        "name": "Wakeboard, 60 minutos",
+        "desc": "Una hora para hasta 3 personas"
+      }
     }
   },
-  "faq": {
-    "h2": "Preguntas frecuentes",
-    "items": [
-      {
-        "q": "¿Todo lo hace la IA?",
-        "a": "La IA hace el primer borrador. Una persona responsable del resultado revisa y corrige cada trabajo antes de que usted lo vea."
-      },
-      {
-        "q": "¿La vista previa del sitio es lo que voy a recibir?",
-        "a": "No. La vista previa se hace de forma automática, para mostrar la idea. El trabajo real se diseña para su negocio, con sus fotos, sus textos y sus cambios."
-      },
-      {
-        "q": "¿De quién son los archivos?",
-        "a": "Suyos, con el pago completo, incluidos los archivos fuente."
-      },
-      {
-        "q": "¿Cuántas rondas de cambios incluye?",
-        "a": "Dos rondas en cada trabajo de diseño. Los cambios adicionales se cobran por hora."
-      },
-      {
-        "q": "¿Cuánto tarda?",
-        "a": "Un flyer, {days:flyer}; una landing page, {days:landing}; un sitio web de empresa, {days:website}; y una app, {days:app}."
-      },
-      {
-        "q": "¿Cómo se paga?",
-        "a": "50% al empezar y 50% en la entrega."
-      },
-      {
-        "q": "¿El hosting y el dominio están incluidos?",
-        "a": "No. Le ayudamos a contratarlos, y usted le paga directamente al proveedor."
-      }
-    ]
-  },
-  "order": {
-    "h2": "Pedidos por WhatsApp o por formulario",
-    "lead": "Elija un servicio y escriba unas palabras sobre el negocio. El mensaje se abre en WhatsApp, listo para enviar.",
-    "wizard": {
-      "label": "Pedir por WhatsApp",
-      "service_legend": "Servicio",
-      "other": "Otra cosa",
-      "business_label": "Nombre del negocio",
-      "description_label": "A qué se dedica el negocio y qué necesita",
-      "when_legend": "Plazo",
-      "when": {
-        "week": "Esta semana",
-        "month": "Este mes",
-        "flexible": "Flexible"
-      },
-      "send": "Enviar el pedido por WhatsApp",
-      "hint": "WhatsApp se abre con el mensaje. Solo se envía cuando usted pulsa enviar allí.",
-      "phone_title": "{brand}",
-      "phone_empty": "Su mensaje aparece aquí.",
-      "errors": {
-        "service": "Elija un servicio, u 'Otra cosa'.",
-        "business": "Escriba el nombre del negocio, o su nombre si todavía no tiene uno.",
-        "description": "Escriba al menos una frase sobre lo que necesita."
-      }
+  "book": {
+    "h2": "Reservar un paseo",
+    "side": "Envíanos el paseo y el día; te respondemos por WhatsApp.",
+    "labels": {
+      "ride": "Paseo",
+      "day": "Día",
+      "time": "Hora",
+      "riders": "Personas",
+      "name": "Tu nombre"
     },
-    "form": {
-      "h3": "Formulario de contacto",
-      "lead": "¿Prefiere no usar WhatsApp? Deje un teléfono o un correo y le respondemos allí.",
-      "name_label": "Nombre",
-      "contact_label": "Teléfono o correo",
-      "service_label": "Servicio",
-      "service_choose": "Elegir un servicio",
-      "message_label": "Mensaje",
-      "message_hint": "Opcional. Hasta {lead_message_max} caracteres.",
-      "honeypot_label": "Deje este campo vacío",
-      "submit": "Enviar mis datos",
-      "sending": "Enviando…",
-      "sent": "Recibimos sus datos. Le respondemos al teléfono o al correo que dejó.",
-      "failed": "El formulario no se pudo enviar. Puede mandar el mismo mensaje por WhatsApp.",
-      "privacy": "Sus datos se guardan solo para responderle.",
-      "privacy_link": "Declaración de privacidad",
-      "errors": {
-        "name": "Escriba un nombre, de al menos {lead_name_min} letras.",
-        "contact": "Escriba un teléfono o un correo donde podamos responderle.",
-        "service": "Elija un servicio.",
-        "message": "Hasta {lead_message_max} caracteres."
-      }
-    }
-  },
-  "close": {
-    "h2": "Landing page desde {price:landing}, lista en {days:landing}",
-    "lead": "Flyers desde {price:flyer}, presentaciones desde {price:deck}, sitios web de empresa desde {price:website}."
+    "choose": "Elegir",
+    "times": [
+      "Mañana, 9 a 12",
+      "Mediodía, 12 a 14",
+      "Tarde, 14 a 17"
+    ],
+    "errors": {
+      "ride": "Elige un paseo.",
+      "day": "Escribe el día en que quieres salir, por ejemplo sábado 14 de marzo.",
+      "time": "Elige la hora.",
+      "riders": "Elige cuántas personas.",
+      "name": "Escribe el nombre para la reserva."
+    },
+    "fix_one": "1 campo por corregir.",
+    "fix_many": "{n} campos por corregir.",
+    "button": "Reservar por WhatsApp",
+    "reply": "WhatsApp se abre con tu reserva ya escrita. Nos llega cuando tocas enviar allí.",
+    "opening": "WhatsApp se está abriendo. Toca enviar allí y te respondemos.",
+    "message": "Hola Marea Playa Venao, quiero reservar un paseo.\nPaseo: {ride}\nDía: {day}\nHora: {time}\nPersonas: {riders}\nNombre: {name}",
+    "nojs": "Este formulario necesita JavaScript para escribir tu mensaje. Escríbenos directo por WhatsApp.",
+    "open": "Abrir WhatsApp",
+    "blocked": "WhatsApp no se abrió solo. Ábrelo aquí:"
   },
   "footer": {
-    "line": "Webs, flyers, presentaciones y apps para negocios, hechos con IA y revisados por una persona.",
-    "site": "En esta página",
-    "info": "Contacto y legal",
-    "nav_label": "Enlaces del pie de página",
-    "email": "Escribir un correo",
-    "accessibility": "Declaración de accesibilidad",
-    "privacy": "Declaración de privacidad",
-    "rights": "© {year} {brand}",
-    "credits": "Créditos de las fotos"
-  },
-  "types": {
-    "landing": "Landing page",
-    "website": "Sitio web",
-    "flyer": "Flyer",
-    "social": "Post",
-    "deck": "Presentación",
-    "app": "App",
-    "automation": "Automatización",
-    "chat": "Bot"
-  },
-  "demos": {
-    "h_flyer": {
-      "brief": "Flyer para la apertura de una panadería de barrio, 20% de descuento la primera semana",
-      "business": "Panadería de barrio",
-      "headline": "Abrimos una panadería en el barrio",
-      "sub": "Pan de masa madre y pan dulce, todos los días desde las 7:00",
-      "cta": "Venga a probar",
-      "badge": "20% la primera semana",
-      "items": [
-        {
-          "title": "Masa madre",
-          "text": "Horneada cada mañana"
-        },
-        {
-          "title": "Pan dulce",
-          "text": "Por encargo"
-        },
-        {
-          "title": "Café y pan",
-          "text": "También para llevar"
-        }
-      ]
-    },
-    "h_landing": {
-      "brief": "Landing page para una cafetería de barrio que tuesta su café",
-      "business": "Tostadores de la esquina",
-      "headline": "Café tostado aquí cada lunes",
-      "sub": "Espresso, filtrado y café en grano para llevar. Abierto a diario desde las 7:00.",
-      "cta": "Ver la carta",
-      "badge": "Grano fresco cada semana",
-      "items": [
-        {
-          "title": "Espresso",
-          "text": "De origen único, tostado aquí"
-        },
-        {
-          "title": "Café en grano",
-          "text": "En bolsas de 250 g"
-        },
-        {
-          "title": "Desayunos",
-          "text": "Hasta el mediodía"
-        }
-      ]
-    },
-    "h_social": {
-      "brief": "Publicación de Instagram para una floristería, ramos de primavera",
-      "business": "La pequeña floristería",
-      "headline": "Llegaron los ramos de primavera",
-      "sub": "Flores de temporada, envueltas por encargo. Entrega en la ciudad el mismo día.",
-      "cta": "Pedir un ramo",
-      "badge": "Nuevo esta semana",
-      "items": [
-        {
-          "title": "Ramos de primavera",
-          "text": "Flores de temporada"
-        },
-        {
-          "title": "Entregas",
-          "text": "El mismo día en la ciudad"
-        },
-        {
-          "title": "Taller del viernes",
-          "text": "Arme su propio ramo"
-        }
-      ]
-    },
-    "h_app": {
-      "brief": "Sistema para gestionar pedidos en un negocio de catering",
-      "business": "Catering para eventos",
-      "headline": "Pedidos de esta semana",
-      "sub": "Los próximos eventos, por fecha",
-      "cta": "Pedido nuevo",
-      "badge": "Actualizado 09:40",
-      "items": [
-        {
-          "title": "Eventos esta semana",
-          "text": "12"
-        },
-        {
-          "title": "Porciones por preparar",
-          "text": "640"
-        },
-        {
-          "title": "Por aprobar",
-          "text": "3"
-        },
-        {
-          "title": "Ingresos del mes",
-          "text": "$18,400"
-        }
-      ]
-    },
-    "h_automation": {
-      "brief": "Automatización que pasa cada consulta de la web a una hoja y a WhatsApp",
-      "business": "Agencia de seguros",
-      "headline": "Cada consulta llega a WhatsApp",
-      "sub": "Del formulario de la web a la hoja y al celular, sin copiar a mano",
-      "cta": "Activa",
-      "badge": "5 pasos",
-      "items": [
-        {
-          "title": "Formulario web",
-          "text": "Consulta nueva"
-        },
-        {
-          "title": "Revisar datos",
-          "text": "Teléfono y correo"
-        },
-        {
-          "title": "Fila en la hoja",
-          "text": "Con fecha y hora"
-        },
-        {
-          "title": "Mensaje de WhatsApp",
-          "text": "Al agente de turno"
-        },
-        {
-          "title": "Recordatorio",
-          "text": "Tras dos días sin respuesta"
-        }
-      ]
-    },
-    "s_pilates": {
-      "brief": "Landing page para un estudio de pilates en Ciudad de Panamá, colores suaves",
-      "business": "Estudio de pilates · Ciudad de Panamá",
-      "headline": "Clases de pilates en grupos pequeños",
-      "sub": "Hasta ocho personas por clase, en máquinas reformer.",
-      "cta": "Reservar una clase de prueba",
-      "badge": "Clase de prueba",
-      "items": [
-        {
-          "title": "Mañanas",
-          "text": "Clases desde las 7:00"
-        },
-        {
-          "title": "Noches",
-          "text": "Clases hasta las 21:00"
-        },
-        {
-          "title": "Membresía",
-          "text": "Clases ilimitadas"
-        }
-      ]
-    },
-    "svc_landing": {
-      "brief": "Landing page para una casa de huéspedes junto al mar",
-      "business": "Casa del acantilado",
-      "headline": "Cuatro habitaciones sobre la bahía",
-      "sub": "Desayuno en la terraza y un camino que baja a la playa.",
-      "cta": "Ver fechas",
-      "badge": "Abierto desde abril",
-      "items": [
-        {
-          "title": "Habitaciones",
-          "text": "Cuatro, todas con vista al mar"
-        },
-        {
-          "title": "Desayuno",
-          "text": "Hasta las 11"
-        },
-        {
-          "title": "Playa",
-          "text": "A diez minutos a pie"
-        }
-      ]
-    },
-    "svc_website": {
-      "brief": "Sitio web para un estudio de arquitectura",
-      "business": "Estudio de arquitectura",
-      "headline": "Diseño de casas particulares",
-      "sub": "Del primer boceto al permiso de construcción.",
-      "cta": "Ver los proyectos",
-      "badge": "6 páginas",
-      "items": [
-        {
-          "title": "Proyectos",
-          "text": "Casas que diseñamos"
-        },
-        {
-          "title": "Proceso",
-          "text": "Cuatro etapas"
-        },
-        {
-          "title": "Equipo",
-          "text": "Quién trabaja con usted"
-        }
-      ]
-    },
-    "svc_flyer": {
-      "brief": "Flyer para una cata de vinos",
-      "business": "Bodega de la colina",
-      "headline": "Cata de vendimia en la bodega",
-      "sub": "Seis vinos de la cosecha de este año, con quesos y pan del pueblo.",
-      "cta": "Reservar por WhatsApp",
-      "badge": "Jueves 19:00",
-      "items": [
-        {
-          "title": "6 vinos",
-          "text": "De la nueva cosecha"
-        },
-        {
-          "title": "2 horas",
-          "text": "En la sala de barricas"
-        },
-        {
-          "title": "24 plazas",
-          "text": "Con reserva"
-        }
-      ]
-    },
-    "svc_posts10": {
-      "brief": "10 posts de Instagram para un restaurante",
-      "business": "Restaurante de barrio",
-      "headline": "Ensalada de la semana",
-      "sub": "Pimientos asados, col lombarda y hierbas del huerto",
-      "cta": "Reservar una mesa",
-      "badge": "Nuevo en el menú",
-      "items": [
-        {
-          "title": "Plato de la semana",
-          "text": "Ensalada del huerto"
-        },
-        {
-          "title": "Almuerzo ejecutivo",
-          "text": "Lun–vie, 12:00–15:00"
-        },
-        {
-          "title": "Cerrado por feriado",
-          "text": "Volvemos el martes"
-        }
-      ]
-    },
-    "svc_deck": {
-      "brief": "Presentación de ventas para una empresa de limpieza de oficinas",
-      "business": "Limpieza de oficinas",
-      "headline": "Limpieza de oficinas, dos veces por semana",
-      "sub": "Un equipo fijo, después del horario de trabajo",
-      "cta": "Diapositiva 1 de 10",
-      "badge": "Propuesta para empresas",
-      "items": [
-        {
-          "title": "Qué incluye",
-          "text": "Oficinas, cocina y baños"
-        },
-        {
-          "title": "Horario",
-          "text": "Dos veces por semana"
-        },
-        {
-          "title": "Precio",
-          "text": "Según la superficie"
-        }
-      ]
-    },
-    "svc_app": {
-      "brief": "Sistema para organizar clases de música",
-      "business": "Escuela de música",
-      "headline": "Clases de hoy",
-      "sub": "Por salón y profesor",
-      "cta": "Clase nueva",
-      "badge": "Martes",
-      "items": [
-        {
-          "title": "Alumnos activos",
-          "text": "86"
-        },
-        {
-          "title": "Clases hoy",
-          "text": "14"
-        },
-        {
-          "title": "Pagos pendientes",
-          "text": "5"
-        }
-      ]
-    },
-    "svc_automation": {
-      "brief": "Una factura que sale sola después de cada pago",
-      "business": "Tienda en línea",
-      "headline": "Una factura por cada pago",
-      "sub": "Llega al cliente por correo en menos de un minuto",
-      "cta": "Activa",
-      "badge": "3 pasos",
-      "items": [
-        {
-          "title": "Pago recibido",
-          "text": "Con tarjeta"
-        },
-        {
-          "title": "Factura creada",
-          "text": "En el programa contable"
-        },
-        {
-          "title": "Envío por correo",
-          "text": "Al cliente y al contador"
-        }
-      ]
-    },
-    "svc_bot": {
-      "brief": "Bot de WhatsApp para reservar citas en una barbería",
-      "business": "Barbería",
-      "headline": "Citas por WhatsApp",
-      "sub": "El bot responde también fuera de horario",
-      "cta": "Activo",
-      "badge": "En el número del negocio",
-      "items": [
-        {
-          "title": "Cliente",
-          "text": "¿Hay cita el martes?"
-        },
-        {
-          "title": "Bot",
-          "text": "Hay a las 10:30 y a las 16:00. ¿Cuál le queda mejor?"
-        },
-        {
-          "title": "Cliente",
-          "text": "16:00"
-        },
-        {
-          "title": "Bot",
-          "text": "Listo. Le enviamos un recordatorio un día antes."
-        }
-      ]
-    }
+    "lede": "Paseos en banana, dona y wakeboard desde la playa en Playa Venao, Panamá.",
+    "whatsapp": "Escribir por WhatsApp",
+    "privacy": "Privacidad",
+    "accessibility": "Accesibilidad",
+    "credits": "Fotos de Wikimedia Commons"
   },
   "pages": {
-    "back": "Volver a la página de inicio",
-    "accessibility": {
-      "title": "Declaración de accesibilidad | {brand}",
-      "description": "La declaración de accesibilidad del sitio: el nivel, qué se adaptó, los límites conocidos y cómo contactarnos.",
-      "h1": "Declaración de accesibilidad",
-      "sections": [
-        {
-          "h2": "Nivel de accesibilidad",
-          "body": [
-            "El sitio está hecho según la norma israelí SI 5568 y las pautas WCAG 2.1 en el nivel AA."
-          ]
-        },
-        {
-          "h2": "Qué se adaptó",
-          "list": [
-            "Navegación completa con el teclado, y un enlace para saltar al contenido al inicio de cada página.",
-            "Un marco de foco visible en cada enlace, botón y campo.",
-            "Contraste de colores en el nivel AA, y texto real que se puede ampliar hasta 200%.",
-            "Una descripción en texto para cada imagen.",
-            "Un botón de pausa para todo movimiento que dure más de 5 segundos. Si el dispositivo pide reducir el movimiento, la página se muestra sin movimiento.",
-            "Formularios con etiquetas visibles, y cada mensaje de error debajo de su campo.",
-            "La vista previa avisa a los lectores de pantalla cuando la vista previa está lista, y la vista previa está escrita como texto."
-          ]
-        },
-        {
-          "h2": "Límites conocidos",
-          "body": [
-            "Las capturas de nuestros trabajos son imágenes, así que el texto dentro de ellas no es accesible. La descripción de cada trabajo está escrita a su lado. Los sitios en sí pertenecen a los clientes."
-          ]
-        },
-        {
-          "h2": "Última revisión",
-          "body": [
-            "{accessibility_checked}: una revisión automática en el navegador Chromium y una revisión manual con el teclado."
-          ]
-        },
-        {
-          "h2": "Contacto sobre accesibilidad",
-          "body": [
-            "¿Encontró un problema en el sitio? Escríbanos por WhatsApp o por correo, y díganos en qué página y qué no funcionó."
-          ]
-        }
+    "back": "Volver a los paseos",
+    "privacy": {
+      "title": "Privacidad",
+      "updated": "Actualizado en diciembre de 2026.",
+      "body": [
+        "Este sitio no guarda cookies ni carga scripts de seguimiento, estadísticas o publicidad. Las fuentes y las fotos se sirven desde el propio sitio.",
+        "El formulario de reserva no nos envía nada, ni a nosotros ni a nadie. Escribe tu reserva como un mensaje y abre WhatsApp. El mensaje nos llega solo si tocas enviar allí; desde ese momento se aplican los términos de privacidad de WhatsApp.",
+        "El enlace al mapa abre OpenStreetMap, un sitio aparte, solo cuando haces clic en él.",
+        "El servidor que aloja estas páginas puede guardar registros técnicos habituales, como direcciones IP, para prestar el servicio.",
+        "Para saber qué datos tenemos de ti, o pedir que los borremos, escríbenos por WhatsApp."
       ]
     },
-    "privacy": {
-      "title": "Declaración de privacidad | {brand}",
-      "description": "Qué datos recoge el sitio, para qué, dónde se guardan, por cuánto tiempo y cómo pedir que se borren.",
-      "h1": "Declaración de privacidad",
-      "sections": [
-        {
-          "h2": "Qué datos recogemos",
-          "body": [
-            "En el formulario de contacto: su nombre, teléfono o correo, el servicio y su mensaje. En la vista previa: el texto que escribió y la vista previa que se generó.",
-            "En los dos casos guardamos también un hash irreversible de su dirección IP, para limitar la cantidad de pedidos por hora. La dirección en sí no se guarda."
-          ]
-        },
-        {
-          "h2": "Para qué",
-          "body": [
-            "Para responder a su pedido, y para saber qué tipo de trabajos piden los negocios."
-          ]
-        },
-        {
-          "h2": "Dónde se guardan y quién los ve",
-          "body": [
-            "Los datos se guardan en una base de datos de Supabase, y solo el dueño del estudio los ve.",
-            "El texto que escribe en la vista previa se envía a Anthropic para hacer la vista previa. Según los términos comerciales de Anthropic, no entrena modelos con ese contenido.",
-            "El aviso de cada pedido nuevo llega al WhatsApp del dueño del estudio a través del servicio Green API."
-          ]
-        },
-        {
-          "h2": "Por cuánto tiempo",
-          "body": [
-            "Los pedidos del formulario se guardan hasta {leads_months} meses, y los textos de la vista previa hasta {previews_days} días. Después se borran."
-          ]
-        },
-        {
-          "h2": "WhatsApp",
-          "body": [
-            "Un mensaje que usted envía por WhatsApp pasa por WhatsApp y queda en el chat con nosotros, según la política de privacidad de WhatsApp."
-          ]
-        },
-        {
-          "h2": "Cookies y seguimiento",
-          "body": [
-            "El sitio no usa cookies ni herramientas de seguimiento o estadísticas. Las fuentes se cargan desde el propio sitio."
-          ]
-        },
-        {
-          "h2": "Acceso, corrección y borrado",
-          "body": [
-            "Puede pedir ver los datos que guardamos sobre usted, corregirlos o borrarlos. Escríbanos por WhatsApp o por correo."
-          ]
-        },
-        {
-          "h2": "Última actualización",
-          "body": [
-            "{privacy_updated}"
-          ]
-        }
+    "accessibility": {
+      "title": "Accesibilidad",
+      "updated": "Actualizado en diciembre de 2026.",
+      "body": [
+        "Queremos que cualquier persona pueda leer este sitio y reservar un paseo en él. Nuestra meta son las Pautas de Accesibilidad para el Contenido Web (WCAG) 2.1, nivel AA.",
+        "Lo que incluimos: contraste de texto dentro de las pautas, cada enlace y control accesible con el teclado y con un foco visible, una etiqueta visible en cada campo del formulario con su error escrito al lado, una descripción en cada foto, el sitio en hebreo (de derecha a izquierda), inglés y español, y movimiento que se detiene cuando tu dispositivo pide reducirlo.",
+        "Lo que revisamos: pruebas automáticas en un navegador con ancho de teléfono, tableta y computadora, y el recorrido con teclado por el formulario de reserva. Todavía no se ha hecho una auditoría externa.",
+        "Si algo del sitio no te funciona, escríbenos por WhatsApp con la página y lo que pasó, y lo arreglamos.",
+        "Si necesitas ayuda para entrar al agua, avísanos por WhatsApp antes del paseo."
       ]
     },
     "credits": {
-      "title": "Créditos de las fotos | {brand}",
-      "description": "Quién hizo las fotos de los productos de ejemplo y con qué licencia se usa cada una.",
-      "h1": "Créditos de las fotos",
-      "sections": [
-        {
-          "h2": "De dónde vienen las fotos",
-          "body": [
-            "Las fotos de los productos de ejemplo de este sitio vienen de Wikimedia Commons. Cada una se usa con la licencia que aparece a su lado.",
-            "Muestran el tipo de negocio para el que se hizo cada ejemplo. No son fotos de nuestros clientes."
-          ]
-        }
-      ],
-      "list_h2": "Las fotos",
-      "by": "Foto:",
-      "source": "Fuente"
+      "title": "Créditos de las fotos",
+      "intro": "Las fotografías de este sitio se usan con las licencias de abajo. Cada una se redujo y recortó para la página. La vista de Playa Venao, el wakeboarder y la banana también se separaron de su fondo; esas versiones adaptadas se comparten con la misma licencia que el original.",
+      "by": "Foto de",
+      "source": "Fuente",
+      "fonts": "Tipografías: Karantina y Rubik, con licencia SIL Open Font License 1.1.",
+      "adapted": "Separada del fondo y adaptada"
+    },
+    "notfound": {
+      "title": "Esta página no está aquí",
+      "line": "Puede que el enlace sea viejo o tenga un error.",
+      "home": "Volver a los paseos"
     }
-  },
-  "wa": {
-    "generic": "Hola, los encontré en su sitio web y quisiera una cotización.",
-    "template": "Hola, quisiera una cotización.\nServicio: {service}\nNegocio: {business}\nQué necesito: {description}\nPlazo: {when}",
-    "from_preview": "\nLo que escribí en la vista previa del sitio: \"{prompt}\"",
-    "form_fallback": "Hola, intenté enviar el formulario de su sitio web.\nNombre: {name}\nTeléfono o correo: {contact}\nServicio: {service}\nMensaje: {message}"
-  },
-  "not_found": {
-    "title": "Página no encontrada",
-    "text": "Puede que el enlace haya cambiado. Todo lo demás está en la página de inicio.",
-    "home": "Ir a la página de inicio"
   }
 }

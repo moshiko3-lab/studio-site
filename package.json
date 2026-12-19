@@ -1,20 +1,8 @@
 {
-  "name": "studio-site",
+  "name": "marea-playa-venao",
   "private": true,
-  "type": "module",
   "scripts": {
-    "build": "python3 build.py",
-    "test:unit": "python3 -m unittest discover -s tests/build -v",
-    "test:js": "node --test tests/preview/*.test.mjs",
-    "test:e2e": "playwright test --trace off",
-    "test:fn": "deno test -A supabase/functions",
-    "test": "npm run test:unit && npm run test:js && npm run test:e2e && npm run test:fn"
-  },
-  "devDependencies": {
-    "@playwright/test": "1.63.0",
-    "esbuild": "0.25.12",
-    "lucide-static": "1.91.0",
-    "simple-icons": "16.40.0",
-    "three": "0.187.0"
+    "build": "python3 build.py --out dist",
+    "test": "python3 -m unittest discover -s tests/build -v"
   }
 }

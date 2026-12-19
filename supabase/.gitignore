@@ -1,7 +1,0 @@
-# Supabase CLI state (supabase link) and local secrets: never in the repository
-.temp/
-.branches/
-.env
-.env.*
-functions/.env
-functions/.env.*

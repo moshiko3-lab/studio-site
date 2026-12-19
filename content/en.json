@@ -1,1118 +1,188 @@
 {
-  "_voice": "Facts only (copy-registers.md 1), one move from 12: the studio as 'we', the reader as 'you'. Prices and days as numbers. No virtue words. One admission: the preview is an automatic draft; a person does the real work.",
+  "dir": "ltr",
   "meta": {
-    "title": "AI studio for websites, flyers and decks | {brand}",
-    "description": "Websites, landing pages, flyers, decks and apps for businesses. AI drafts, a person checks every job. Landing pages from {price:landing}. Try the live preview.",
-    "og_alt": "{brand}: AI studio for business websites, flyers and decks"
-  },
-  "a11y": {
+    "title": "Marea Playa Venao: banana, tube and wakeboard rides",
+    "description": "Banana boat, tube and wakeboard rides from the beach at Playa Venao, Los Santos, Panama. Every day 9:00 to 17:00; banana from $15 a rider.",
+    "og_alt": "VENAO in yellow letters behind a palm and a green island, a wakeboarder in the air in front",
     "skip": "Skip to content",
-    "menu_open": "Open the menu",
-    "menu_close": "Close the menu",
-    "lang_switch": "Choose a language",
-    "new_window": "opens in a new window",
-    "play": "Play the animation",
-    "pause": "Pause the animation",
-    "show_links": "Show the {name} links",
-    "pause_glow": "Pause the light around the field",
-    "play_glow": "Play the light around the field",
-    "home": "{brand}, home page",
-    "sound_on": "Turn sound on",
-    "sound_off": "Turn sound off",
-    "skip_intro": "Skip"
+    "language": "Language"
   },
-  "gate": {
-    "sound": "Sound on",
-    "quiet": "Skip",
-    "loading": "Loading the studio",
-    "hint": "Best with headphones"
-  },
-  "nav": {
-    "how": "How it works",
-    "services": "Services",
-    "work": "Work",
-    "preview": "Preview",
-    "faq": "Questions",
-    "order": "Order",
-    "cta": "Order on WhatsApp"
-  },
+  "action": "Book a ride",
+  "ticker_extra": [
+    "Every day 9:00 to 17:00",
+    "Playa Venao, Panama",
+    "Life jackets on board"
+  ],
   "hero": {
-    "fact": "Landing page from {price:landing}, ready in {days:landing}",
-    "h1": "Websites, systems and design for your business.",
-    "sub": "Tell us in a few words what your business needs and get finished work: a website, flyer, deck or app. AI makes the draft; we check every detail before we deliver.",
-    "cta_secondary": "Try the live preview",
-    "window_label": "Preview",
-    "h1_tail": "At the highest level."
+    "h1": "Banana, tube and wakeboard at Venao",
+    "lead_html": "From the sand at Playa Venao, <span data-assumed>every day 9:00 to 17:00</span>.",
+    "plate_alt": "Playa Venao from a garden above the beach: a palm, a green island in the bay and the open sea",
+    "rider_alt": "A wakeboarder in the air, holding the tow handle, the board under his feet"
   },
-  "how": {
-    "h2": "From one sentence to a landing page",
-    "steps": [
-      "Write one sentence about the business",
-      "Choose what you need: a landing page",
-      "AI picks the colors and fonts",
-      "A preview builds up in layers",
-      "Send it to us in one click"
-    ],
-    "close": "A person builds and polishes the real version, and we carry on with you on WhatsApp",
-    "screen": {
-      "title": "New request",
-      "tab": "Preview",
-      "font_sample": "Aa Bb",
-      "action": "Start an order",
-      "state": "Preview ready"
+  "pick": {
+    "h2": "Pick your ride",
+    "words": {
+      "banana": "Banana",
+      "tube": "Tube",
+      "wake": "Wakeboard"
     }
   },
-  "wall": {
-    "h2": "The studio's desk",
-    "lead": "Sites we built for clients, beside samples of the pages, flyers, decks and bots we make. Drag in any direction; the gallery never ends.",
-    "hint": "Drag any way; click a piece to open it",
-    "label": "Gallery of work. Arrow keys move it, Enter opens the piece in the middle, Home goes back to the start.",
-    "tag_client": "Client",
-    "tag_sample": "Sample",
-    "open": "Open full screen",
-    "close": "Close",
-    "d_sample_note": "A sample the studio made to show what this kind of work looks like. The business and its words are for illustration.",
-    "d_client_note": "A site we built for a client, live today.",
-    "d_business": "The business",
-    "d_brief": "The request",
-    "d_inside": "What the piece shows",
-    "d_includes": "What the order includes",
-    "d_price": "Price and delivery",
-    "d_order": "Order one like it",
-    "d_try": "Try a preview for my business",
-    "d_live": "Visit the live site",
-    "d_prev": "Previous piece",
-    "d_next": "Next piece",
-    "d_wa": "Hi, I saw {business} ({service}) in your gallery and would like work like it for my business."
+  "banana": {
+    "h2": "The banana boat",
+    "line": "Up to six riders astride one yellow tube, the boat in front, fifteen minutes of shrieking.",
+    "alt": "Riders in life jackets on a yellow banana boat on turquoise water, the boat that tows it beside them"
   },
-  "pricing": {
-    "from_label": "from",
-    "h2": "What it costs",
-    "lead": "Three starting points: a page, a website and a system. The other services are listed underneath.",
-    "all": "All services and prices"
+  "wipe": {
+    "h2": "Scroll hard. Hold on.",
+    "line_html": "Past 32 knots the banana throws everyone in. On the water, the tip-over comes <span data-assumed>only when you ask for it</span>.",
+    "still_alt": "The banana boat with its riders, cut out against the page",
+    "knots": "kn",
+    "top": "Top speed",
+    "wipeouts": "Wipeouts"
   },
-  "services": {
-    "h2": "Services and prices",
-    "lead": "Starting prices in dollars. Design work includes two rounds of changes.",
-    "from": "from {price}",
-    "delivery_label": "Delivery",
-    "monthly": "+ monthly cost",
-    "order_link": "Order this",
-    "items": {
-      "landing": {
-        "name": "Landing page",
-        "includes": "One page with up to 6 sections, built for phones, with a WhatsApp button.",
-        "delivery": "3–5 working days"
-      },
-      "website": {
-        "name": "Business website",
-        "includes": "Up to 6 pages, built for phones, with a form or WhatsApp.",
-        "delivery": "7–10 working days"
-      },
-      "flyer": {
-        "name": "Flyer or post",
-        "includes": "One design in two sizes, for print and social media.",
-        "delivery": "1–2 working days"
-      },
-      "posts10": {
-        "name": "Pack of 10 posts",
-        "includes": "10 designs in one style, for Instagram and Facebook.",
-        "delivery": "3–5 working days"
-      },
-      "deck": {
-        "name": "Presentation",
-        "includes": "Up to 10 slides, as PowerPoint and PDF.",
-        "delivery": "3–5 working days"
-      },
-      "app": {
-        "name": "App or management system",
-        "includes": "A short spec and a first version with up to 3 main screens.",
-        "delivery": "3–6 weeks"
-      },
-      "automation": {
-        "name": "Automation",
-        "includes": "One process across up to 3 systems: a form, a sheet, WhatsApp.",
-        "delivery": "3–7 working days"
-      },
-      "bot": {
-        "name": "WhatsApp or AI bot",
-        "includes": "One conversation flow on your business WhatsApp number. You pay the monthly service cost.",
-        "delivery": "5–10 working days"
-      }
-    }
+  "tube": {
+    "h2": "The tube",
+    "line": "One or two of you on a round tube, skipping across the wake behind the boat.",
+    "alt": "A small boat towing a two-person tube across deep blue water"
   },
-  "statement": {
-    "h2": "AI for speed, a person for quality",
-    "lead": "A person checks every job before delivery: the text, the colors, the phone layout and the links."
+  "wake": {
+    "h2": "Wakeboard",
+    "line": "Never stood on a board? Your first lesson has an instructor in the boat with you.",
+    "alt": "A wakeboarder leaning into a turn, holding the handle, spray flying behind the board"
   },
-  "work": {
-    "h2": "Websites and apps in use today",
-    "lead": "Two live websites, and the management system of a surf school.",
-    "items": {
-      "romy": {
-        "title": "romyhovav.com",
-        "heading": "Website for a brow and lash studio",
-        "text": "",
-        "short": "A brow and lash studio",
-        "alt": "Screenshot of the romyhovav.com website on a phone"
-      },
-      "shokogi": {
-        "title": "shokogi.com",
-        "heading": "Website for a surf school in Panama",
-        "text": "Lessons, surf camps, foil surfing and board rental in Playa Venao.",
-        "short": "A surf school in Playa Venao, Panama",
-        "alt": "Screenshot of the shokogi.com website on a laptop"
-      },
-      "manager": {
-        "title": "The SHOKOGI management system",
-        "heading": "Booking and sales system for the surf school",
-        "text": "Point of sale, lesson board, rentals and a tide table. An internal system, shown with demo data.",
-        "short": "Point of sale, lessons, rentals and tides",
-        "alt": "Screenshot of the SHOKOGI management system, with its lesson board and point of sale"
-      }
-    }
+  "calm": {
+    "text": "Venao is a horseshoe bay on the Pacific side of the Azuero peninsula. Surfers wait for the waves. We take you out when the water is calm."
   },
-  "zoom": {
-    "h2": "Every detail, up close",
-    "lead": "Colors, fonts and photographs chosen for each business. Scroll, and it comes closer until the page fills the screen."
-  },
-  "preview": {
-    "h2": "Say it. It appears.",
-    "lead": "Write in English, Hebrew or Spanish. The preview is built in the language you wrote in, in a few seconds.",
-    "label": "The work you need, in a sentence or two",
-    "placeholder": "For instance: a landing page for a pilates studio in Haifa, soft colors",
-    "counter": "{count} of {preview_max}",
-    "ideas_label": "Ideas to start from",
-    "ideas": [
-      "Flyer for an end-of-season sale at a clothes shop",
-      "Website for a car repair shop in Ramat Gan",
-      "Investor deck for a fitness app",
-      "Booking app for a hair salon"
-    ],
-    "submit": "Get a preview",
-    "statuses": [
-      "Reading the request…",
-      "Picking colors…",
-      "Laying out the page…"
-    ],
-    "result_label": "Your preview",
-    "order": "Order the real version",
-    "retry": "Try another wording",
-    "disclaimer": "An automatic preview to show the idea. The real work is built and polished by a person.",
-    "basic": "A basic preview from templates, because the AI is not available right now.",
-    "limit": "A basic preview: you have reached {previews_per_hour} previews this hour. Try again in an hour.",
-    "too_short": "Write at least {preview_min} characters: what the business is, and what it needs.",
-    "too_long": "Up to {preview_max} characters. Shorten it a little and try again.",
-    "nojs": "The live preview needs JavaScript. You can send us the request on WhatsApp directly.",
-    "try_label": "Heard about AI but not sure where to start? Tell us about your business in one sentence, and we'll tell you exactly what fits it",
-    "try_placeholder": "For example: a barber shop in Haifa",
-    "try_submit": "Let Tide work",
-    "done": "This is a preview. A person designs and builds the real one, with two rounds of changes.",
-    "screens": {
-      "landing": [
-        "Home",
-        "Services",
-        "Contact",
-        "On a phone"
+  "where": {
+    "h2": "Where and when",
+    "rows": [
+      [
+        "Where",
+        "Playa Venao, Los Santos, Panama"
       ],
-      "website": [
-        "Home",
-        "Services page",
-        "About page",
-        "On a phone"
+      [
+        "From Pedasí",
+        "About 30 km by road"
       ],
-      "flyer": [
-        "Front",
-        "Back",
-        "Story",
-        "Square post"
+      [
+        "Hours",
+        "<span data-assumed>Every day 9:00 to 17:00</span>"
       ],
-      "social": [
-        "Post",
-        "Story",
-        "Carousel",
-        "Profile"
+      [
+        "Bring",
+        "Swimwear, a towel and sunscreen"
       ],
-      "deck": [
-        "Title slide",
-        "Agenda",
-        "Key points",
-        "Closing"
-      ],
-      "app": [
-        "Dashboard",
-        "Calendar",
-        "Clients",
-        "Phone app"
-      ],
-      "automation": [
-        "The flow",
-        "WhatsApp chat",
-        "Activity log",
-        "Alerts"
+      [
+        "Life jackets",
+        "<span data-assumed>On board, in every size</span>"
       ]
-    },
-    "reel": {
-      "building": "Building screen {n} of {total}: {name}",
-      "ready": "{total} screens ready. Flip through them.",
-      "viewing": "Screen {n} of {total}: {name}",
-      "skip": "Show all",
-      "prev": "Previous screen",
-      "next": "Next screen",
-      "region": "The preview's screens",
-      "screen": "Screen {n}: {name}"
-    }
-  },
-  "preview_basic": {
-    "business": "Your business",
-    "types": {
-      "landing": {
-        "headline": "Your business, clear on one page",
-        "cta": "Contact us",
-        "badge": "New",
-        "items": [
-          {
-            "title": "What we offer",
-            "text": "Your services and prices"
-          },
-          {
-            "title": "Why us",
-            "text": "What sets you apart"
-          },
-          {
-            "title": "Contact",
-            "text": "WhatsApp, phone and address"
-          }
-        ]
-      },
-      "website": {
-        "headline": "What customers ask, answered on your site",
-        "cta": "Get in touch",
-        "badge": "6 pages",
-        "items": [
-          {
-            "title": "Services",
-            "text": "What you do, a page for each"
-          },
-          {
-            "title": "About",
-            "text": "Who is behind the business"
-          },
-          {
-            "title": "Contact",
-            "text": "A form and WhatsApp"
-          }
-        ]
-      },
-      "flyer": {
-        "headline": "News for our customers",
-        "cta": "Come by",
-        "badge": "This week",
-        "items": [
-          {
-            "title": "When",
-            "text": "Date and hours"
-          },
-          {
-            "title": "Where",
-            "text": "Your address"
-          },
-          {
-            "title": "The offer",
-            "text": "What customers get"
-          }
-        ]
-      },
-      "social": {
-        "headline": "Something new this week",
-        "cta": "Learn more",
-        "badge": "New",
-        "items": [
-          {
-            "title": "This week",
-            "text": ""
-          },
-          {
-            "title": "New in",
-            "text": ""
-          },
-          {
-            "title": "Last chance",
-            "text": ""
-          }
-        ]
-      },
-      "deck": {
-        "headline": "Who we are and what we offer",
-        "cta": "Slide 1 of 5",
-        "badge": "Proposal",
-        "items": [
-          {
-            "title": "The problem",
-            "text": ""
-          },
-          {
-            "title": "Our solution",
-            "text": ""
-          },
-          {
-            "title": "How it works",
-            "text": ""
-          },
-          {
-            "title": "Prices",
-            "text": ""
-          },
-          {
-            "title": "Next steps",
-            "text": ""
-          }
-        ]
-      },
-      "app": {
-        "headline": "Today",
-        "cta": "Add new",
-        "badge": "Up to date",
-        "items": [
-          {
-            "title": "Bookings today",
-            "text": "12"
-          },
-          {
-            "title": "New customers",
-            "text": "4"
-          },
-          {
-            "title": "Open payments",
-            "text": "3"
-          },
-          {
-            "title": "Messages",
-            "text": "7"
-          }
-        ]
-      },
-      "automation": {
-        "headline": "A request that handles itself",
-        "cta": "Running",
-        "badge": "Automatic",
-        "items": [
-          {
-            "title": "A form is sent",
-            "text": "From the site or WhatsApp"
-          },
-          {
-            "title": "The details are saved",
-            "text": "In a shared sheet"
-          },
-          {
-            "title": "A reply goes out",
-            "text": "To the customer, within a minute"
-          },
-          {
-            "title": "You get a message",
-            "text": "With everything in one place"
-          }
-        ]
-      }
-    },
-    "ui": {
-      "services": "Services",
-      "services_h": "What you can get here",
-      "more": "Details",
-      "contact": "Contact",
-      "book_h": "We would love to hear from you",
-      "whatsapp": "Or message us on WhatsApp",
-      "name": "Name",
-      "phone": "Phone",
-      "when": "When suits you?",
-      "days": [
-        "Mon",
-        "Tue",
-        "Wed",
-        "Thu",
-        "Fri"
-      ],
-      "about": "About",
-      "about_h": "Meet {business}",
-      "clock": "9:41",
-      "now": "now",
-      "swipe": "Swipe",
-      "follow": "Follow",
-      "message": "Message",
-      "agenda": "Agenda",
-      "thanks": "Thank you",
-      "week": "This week",
-      "clients": "Clients",
-      "search": "Search clients",
-      "col_name": "Name",
-      "col_last": "Last visit",
-      "col_state": "Status",
-      "people": [
-        {
-          "name": "Emma Clarke",
-          "time": "9:30",
-          "date": "May 12",
-          "state": "Confirmed"
-        },
-        {
-          "name": "Liam Foster",
-          "time": "10:15",
-          "date": "May 9",
-          "state": "New"
-        },
-        {
-          "name": "Olivia Reed",
-          "time": "11:00",
-          "date": "May 7",
-          "state": "Confirmed"
-        },
-        {
-          "name": "Noah Patel",
-          "time": "12:30",
-          "date": "May 2",
-          "state": "Waiting"
-        },
-        {
-          "name": "Ava Brooks",
-          "time": "2:00",
-          "date": "Apr 28",
-          "state": "Confirmed"
-        },
-        {
-          "name": "Lucas Grant",
-          "time": "3:45",
-          "date": "Apr 21",
-          "state": "New"
-        },
-        {
-          "name": "Mia Turner",
-          "time": "5:00",
-          "date": "Apr 18",
-          "state": "Confirmed"
-        }
-      ],
-      "next": "Up next",
-      "online": "Automatic replies",
-      "chat_in": "Hi, can I book for next week?",
-      "chat_out": "Of course. Which day suits you?",
-      "chat_pick": "Tuesday morning",
-      "chat_done": "Booked. We will send a reminder the day before.",
-      "log_h": "Activity",
-      "col_time": "Time",
-      "col_step": "Step",
-      "done": "Done",
-      "date": "Tuesday, May 12",
-      "today": "Today",
-      "chat_hi": "Hello, this is {business}. How can we help?"
-    }
-  },
-  "process": {
-    "h2": "Three steps from the request to the files",
-    "steps": [
-      {
-        "title": "Order on WhatsApp in a few lines",
-        "text": "Write what the business does and what you need. A preview you made here on the site goes with the request.",
-        "visual": {
-          "label": "WhatsApp",
-          "out": "Hi, I need a landing page for a pilates studio in Haifa.",
-          "in": "Got it. The first version will be ready to review in {days:landing}."
-        }
-      },
-      {
-        "title": "A draft, then 2 rounds of changes",
-        "text": "A landing page is ready to review in {days:landing}. Two rounds of changes are in the price.",
-        "visual": {
-          "label": "Draft 1",
-          "note": "Swap the main picture, and make the button bigger"
-        }
-      },
-      {
-        "title": "All the files on delivery",
-        "text": "Once paid in full, the files are yours, source files included. 50% up front and 50% on delivery.",
-        "visual": {
-          "label": "Delivery",
-          "files": [
-            "Website ready to upload",
-            "Source files",
-            "PDF for print"
-          ]
-        }
-      }
     ],
-    "chat": {
-      "online": "online",
-      "today": "Today",
-      "attach": "The preview I made on your site",
-      "draft2": "Draft 2, after the first round of changes",
-      "files": "Your files",
-      "thanks": "Got everything, thank you!",
-      "placeholder": "Message"
+    "area": "See the area"
+  },
+  "rides": {
+    "items": {
+      "banana": {
+        "name": "Banana boat",
+        "desc": "A rider, 15 minutes, up to 6 on board"
+      },
+      "tube": {
+        "name": "Tube",
+        "desc": "A rider, 15 minutes, 1 or 2 on the tube"
+      },
+      "banana_whole": {
+        "name": "The whole banana",
+        "desc": "Up to 6 friends, 15 minutes"
+      },
+      "wake_lesson": {
+        "name": "First lesson",
+        "desc": "45 minutes with an instructor in the boat"
+      },
+      "wake_30": {
+        "name": "Wakeboard, 30 minutes",
+        "desc": "For riders who already stand up"
+      },
+      "wake_60": {
+        "name": "Wakeboard, 60 minutes",
+        "desc": "One hour shared by up to 3 riders"
+      }
     }
   },
-  "faq": {
-    "h2": "Questions",
-    "items": [
-      {
-        "q": "Is it all made by AI?",
-        "a": "AI makes the first draft. A person who answers for the result checks and fixes every job before you see it."
-      },
-      {
-        "q": "Is the preview on the site what I will get?",
-        "a": "No. The preview is made automatically, to show the idea. The real work is designed around your business, with your photos, your text and your changes."
-      },
-      {
-        "q": "Who owns the files?",
-        "a": "You do, once paid in full, source files included."
-      },
-      {
-        "q": "How many rounds of changes are included?",
-        "a": "Two rounds on every design job. Further changes are charged by the hour."
-      },
-      {
-        "q": "How long does it take?",
-        "a": "A flyer takes {days:flyer}, a landing page {days:landing}, a business website {days:website} and an app {days:app}."
-      },
-      {
-        "q": "How do I pay?",
-        "a": "50% up front when we start, and 50% on delivery."
-      },
-      {
-        "q": "Are hosting and the domain included?",
-        "a": "No. We help you set them up, and you pay the provider directly."
-      }
-    ]
-  },
-  "order": {
-    "h2": "Order on WhatsApp or by form",
-    "lead": "Choose a service and write a few words about the business. The message opens in WhatsApp, ready to send.",
-    "wizard": {
-      "label": "Order on WhatsApp",
-      "service_legend": "Service",
-      "other": "Something else",
-      "business_label": "Business name",
-      "description_label": "What the business does, and what you need",
-      "when_legend": "Timing",
-      "when": {
-        "week": "This week",
-        "month": "This month",
-        "flexible": "Flexible"
-      },
-      "send": "Send the request on WhatsApp",
-      "hint": "WhatsApp opens with the message. It is sent only when you press send there.",
-      "phone_title": "{brand}",
-      "phone_empty": "Your message appears here.",
-      "errors": {
-        "service": "Choose a service, or 'Something else'.",
-        "business": "Write the business name, or your first name if there is no name yet.",
-        "description": "Write at least one sentence about what you need."
-      }
+  "book": {
+    "h2": "Book a ride",
+    "side": "Send the ride and the day; we answer on WhatsApp.",
+    "labels": {
+      "ride": "Ride",
+      "day": "Day",
+      "time": "Time of day",
+      "riders": "Riders",
+      "name": "Your name"
     },
-    "form": {
-      "h3": "Contact form",
-      "lead": "Prefer not to use WhatsApp? Leave a phone number or email and we reply there.",
-      "name_label": "Name",
-      "contact_label": "Phone or email",
-      "service_label": "Service",
-      "service_choose": "Choose a service",
-      "message_label": "Message",
-      "message_hint": "Optional. Up to {lead_message_max} characters.",
-      "honeypot_label": "Leave this field empty",
-      "submit": "Send my details",
-      "sending": "Sending…",
-      "sent": "Thanks, we have your details. We will reply to the phone number or email you left.",
-      "failed": "The form did not go through. You can send the same message on WhatsApp.",
-      "privacy": "Your details are kept only to reply to you.",
-      "privacy_link": "Privacy statement",
-      "errors": {
-        "name": "Enter a name, at least {lead_name_min} letters.",
-        "contact": "Enter a phone number or email we can reply to.",
-        "service": "Choose a service.",
-        "message": "Up to {lead_message_max} characters."
-      }
-    }
-  },
-  "close": {
-    "h2": "Landing page from {price:landing}, ready in {days:landing}",
-    "lead": "Flyers from {price:flyer}, decks from {price:deck}, business websites from {price:website}."
+    "choose": "Choose",
+    "times": [
+      "Morning, 9 to 12",
+      "Midday, 12 to 14",
+      "Afternoon, 14 to 17"
+    ],
+    "errors": {
+      "ride": "Choose a ride.",
+      "day": "Write the day you want to ride, like Saturday 14 March.",
+      "time": "Choose a time of day.",
+      "riders": "Choose how many riders.",
+      "name": "Write the name for the booking."
+    },
+    "fix_one": "1 field to fix.",
+    "fix_many": "{n} fields to fix.",
+    "button": "Book on WhatsApp",
+    "reply": "WhatsApp opens with your booking written in. It reaches us when you press send there.",
+    "opening": "WhatsApp is opening. Press send there and we will answer.",
+    "message": "Hello Marea Playa Venao, I would like to book a ride.\nRide: {ride}\nDay: {day}\nTime: {time}\nRiders: {riders}\nName: {name}",
+    "nojs": "This form needs JavaScript to write your message. Write to us on WhatsApp instead.",
+    "open": "Open WhatsApp",
+    "blocked": "WhatsApp did not open by itself. Open it here:"
   },
   "footer": {
-    "line": "Websites, flyers, decks and apps for businesses, made with AI and checked by a person.",
-    "site": "On this page",
-    "info": "Contact and legal",
-    "nav_label": "Footer links",
-    "email": "Email us",
-    "accessibility": "Accessibility statement",
-    "privacy": "Privacy statement",
-    "rights": "© {year} {brand}",
-    "credits": "Photo credits"
-  },
-  "types": {
-    "landing": "Landing page",
-    "website": "Website",
-    "flyer": "Flyer",
-    "social": "Post",
-    "deck": "Deck",
-    "app": "App",
-    "automation": "Automation",
-    "chat": "Bot"
-  },
-  "demos": {
-    "h_flyer": {
-      "brief": "Flyer for a new neighborhood bakery, 20% off in the first week",
-      "business": "Neighborhood bakery",
-      "headline": "A new bakery on your street",
-      "sub": "Sourdough, challah and morning pastries, daily from 7:00",
-      "cta": "Come and taste",
-      "badge": "20% off in week one",
-      "items": [
-        {
-          "title": "Sourdough",
-          "text": "Baked every morning"
-        },
-        {
-          "title": "Friday challah",
-          "text": "Order ahead"
-        },
-        {
-          "title": "Coffee and a pastry",
-          "text": "To go as well"
-        }
-      ]
-    },
-    "h_landing": {
-      "brief": "Landing page for a corner café that roasts its own beans",
-      "business": "Corner roastery",
-      "headline": "Coffee roasted here every Monday",
-      "sub": "Espresso, filter and beans to take home. Open daily from 7:00.",
-      "cta": "See the menu",
-      "badge": "Fresh beans weekly",
-      "items": [
-        {
-          "title": "Espresso",
-          "text": "Single origin, roasted here"
-        },
-        {
-          "title": "Beans",
-          "text": "In 250 g bags"
-        },
-        {
-          "title": "Breakfast",
-          "text": "Until noon"
-        }
-      ]
-    },
-    "h_social": {
-      "brief": "Instagram post for a florist, spring bouquets",
-      "business": "Little flower shop",
-      "headline": "Spring bouquets are in",
-      "sub": "Seasonal flowers, wrapped to order. Delivery in town the same day.",
-      "cta": "Order a bouquet",
-      "badge": "New this week",
-      "items": [
-        {
-          "title": "Spring bouquets",
-          "text": "Seasonal flowers"
-        },
-        {
-          "title": "Delivery",
-          "text": "Same day in town"
-        },
-        {
-          "title": "Friday workshop",
-          "text": "Make your own bouquet"
-        }
-      ]
-    },
-    "h_app": {
-      "brief": "System for managing orders at a catering business",
-      "business": "Event catering",
-      "headline": "This week's orders",
-      "sub": "Upcoming events, by date",
-      "cta": "New order",
-      "badge": "Updated 09:40",
-      "items": [
-        {
-          "title": "Events this week",
-          "text": "12"
-        },
-        {
-          "title": "Portions to prepare",
-          "text": "640"
-        },
-        {
-          "title": "Awaiting approval",
-          "text": "3"
-        },
-        {
-          "title": "Revenue this month",
-          "text": "$18,400"
-        }
-      ]
-    },
-    "h_automation": {
-      "brief": "Automation that sends every website inquiry to a sheet and to WhatsApp",
-      "business": "Insurance office",
-      "headline": "Every inquiry reaches WhatsApp",
-      "sub": "From the website form to the sheet and the phone, with no copying by hand",
-      "cta": "Running",
-      "badge": "5 steps",
-      "items": [
-        {
-          "title": "Website form",
-          "text": "New inquiry"
-        },
-        {
-          "title": "Check details",
-          "text": "Phone and email"
-        },
-        {
-          "title": "Row in the sheet",
-          "text": "With date and time"
-        },
-        {
-          "title": "WhatsApp message",
-          "text": "To the agent on duty"
-        },
-        {
-          "title": "Reminder",
-          "text": "After two days without a reply"
-        }
-      ]
-    },
-    "s_pilates": {
-      "brief": "Landing page for a pilates studio in Haifa, soft colors",
-      "business": "Pilates studio · Haifa",
-      "headline": "Small-group pilates classes in Haifa",
-      "sub": "Up to eight people a class, on reformer machines.",
-      "cta": "Book a trial class",
-      "badge": "Trial class",
-      "items": [
-        {
-          "title": "Mornings",
-          "text": "Classes from 7:00"
-        },
-        {
-          "title": "Evenings",
-          "text": "Classes until 21:00"
-        },
-        {
-          "title": "Membership",
-          "text": "Unlimited classes"
-        }
-      ]
-    },
-    "svc_landing": {
-      "brief": "Landing page for a guesthouse by the sea",
-      "business": "Cliffside guesthouse",
-      "headline": "Four rooms above the bay",
-      "sub": "Breakfast on the terrace, a path down to the beach.",
-      "cta": "Check dates",
-      "badge": "Open from April",
-      "items": [
-        {
-          "title": "Rooms",
-          "text": "Four, all facing the sea"
-        },
-        {
-          "title": "Breakfast",
-          "text": "Served until 11"
-        },
-        {
-          "title": "Beach",
-          "text": "Ten minutes on foot"
-        }
-      ]
-    },
-    "svc_website": {
-      "brief": "Website for an architecture practice",
-      "business": "Architecture practice",
-      "headline": "Private houses, designed",
-      "sub": "From the first sketch to the building permit.",
-      "cta": "See the projects",
-      "badge": "6 pages",
-      "items": [
-        {
-          "title": "Projects",
-          "text": "Houses we designed"
-        },
-        {
-          "title": "Process",
-          "text": "Four stages"
-        },
-        {
-          "title": "Team",
-          "text": "Who works with you"
-        }
-      ]
-    },
-    "svc_flyer": {
-      "brief": "Flyer for a wine tasting evening",
-      "business": "Hill winery",
-      "headline": "Harvest tasting at the winery",
-      "sub": "Six wines from this year's harvest, with cheese and bread from the village.",
-      "cta": "Book on WhatsApp",
-      "badge": "Thursday 19:00",
-      "items": [
-        {
-          "title": "6 wines",
-          "text": "From the new harvest"
-        },
-        {
-          "title": "2 hours",
-          "text": "In the barrel room"
-        },
-        {
-          "title": "24 seats",
-          "text": "Booking required"
-        }
-      ]
-    },
-    "svc_posts10": {
-      "brief": "10 Instagram posts for a restaurant",
-      "business": "Neighborhood restaurant",
-      "headline": "Salad of the week",
-      "sub": "Roasted peppers, red cabbage and herbs from the garden",
-      "cta": "Book a table",
-      "badge": "New on the menu",
-      "items": [
-        {
-          "title": "Dish of the week",
-          "text": "Garden salad"
-        },
-        {
-          "title": "Lunch deals",
-          "text": "Sun–Thu, 12:00–16:00"
-        },
-        {
-          "title": "Closed for the holiday",
-          "text": "Back on Sunday"
-        }
-      ]
-    },
-    "svc_deck": {
-      "brief": "Sales deck for an office cleaning company",
-      "business": "Office cleaning",
-      "headline": "Office cleaning, twice a week",
-      "sub": "A regular team, after working hours",
-      "cta": "Slide 1 of 10",
-      "badge": "Company proposal",
-      "items": [
-        {
-          "title": "What is included",
-          "text": "Offices, kitchen, restrooms"
-        },
-        {
-          "title": "Schedule",
-          "text": "Twice a week"
-        },
-        {
-          "title": "Price",
-          "text": "By floor area"
-        }
-      ]
-    },
-    "svc_app": {
-      "brief": "System for running music lessons",
-      "business": "Music school",
-      "headline": "Today's lessons",
-      "sub": "By room and teacher",
-      "cta": "New lesson",
-      "badge": "Tuesday",
-      "items": [
-        {
-          "title": "Active students",
-          "text": "86"
-        },
-        {
-          "title": "Lessons today",
-          "text": "14"
-        },
-        {
-          "title": "Open payments",
-          "text": "5"
-        }
-      ]
-    },
-    "svc_automation": {
-      "brief": "An invoice that goes out by itself after every payment",
-      "business": "Online shop",
-      "headline": "An invoice for every payment",
-      "sub": "Emailed to the customer within a minute",
-      "cta": "Running",
-      "badge": "3 steps",
-      "items": [
-        {
-          "title": "Payment received",
-          "text": "By card"
-        },
-        {
-          "title": "Invoice created",
-          "text": "In the accounting software"
-        },
-        {
-          "title": "Sent by email",
-          "text": "To the customer and the accountant"
-        }
-      ]
-    },
-    "svc_bot": {
-      "brief": "WhatsApp bot for booking at a hair salon",
-      "business": "Hair salon",
-      "headline": "Booking on WhatsApp",
-      "sub": "The bot answers after opening hours too",
-      "cta": "Running",
-      "badge": "On the business number",
-      "items": [
-        {
-          "title": "Customer",
-          "text": "Anything free on Tuesday?"
-        },
-        {
-          "title": "Bot",
-          "text": "10:30 or 16:00. Which suits you?"
-        },
-        {
-          "title": "Customer",
-          "text": "16:00"
-        },
-        {
-          "title": "Bot",
-          "text": "Booked. We will remind you the day before."
-        }
-      ]
-    }
+    "lede": "Banana, tube and wakeboard rides from the beach at Playa Venao, Panama.",
+    "whatsapp": "Write on WhatsApp",
+    "privacy": "Privacy",
+    "accessibility": "Accessibility",
+    "credits": "Photographs via Wikimedia Commons"
   },
   "pages": {
-    "back": "Back to the home page",
-    "accessibility": {
-      "title": "Accessibility statement | {brand}",
-      "description": "The site's accessibility statement: the level, what was adapted, known limits and how to contact us.",
-      "h1": "Accessibility statement",
-      "sections": [
-        {
-          "h2": "Accessibility level",
-          "body": [
-            "The site is built to the Israeli standard SI 5568 and to WCAG 2.1 level AA."
-          ]
-        },
-        {
-          "h2": "What was adapted",
-          "list": [
-            "Full keyboard navigation, and a skip-to-content link at the top of every page.",
-            "A visible focus ring on every link, button and field.",
-            "Color contrast at level AA, and live text you can enlarge to 200%.",
-            "A text description for every image.",
-            "A pause button for any motion that runs longer than 5 seconds. When the device asks for reduced motion, the page shows no motion.",
-            "Forms with visible labels, and each error message under its own field.",
-            "The live preview tells screen readers when the preview is ready, and the preview itself is written as text."
-          ]
-        },
-        {
-          "h2": "Known limits",
-          "body": [
-            "The screenshots of our work are images, so the text inside them is not accessible. Each project's description is written beside it. The websites themselves belong to the clients."
-          ]
-        },
-        {
-          "h2": "Last check",
-          "body": [
-            "{accessibility_checked}: an automated check in the Chromium browser, and a manual keyboard check."
-          ]
-        },
-        {
-          "h2": "Accessibility contact",
-          "body": [
-            "Found a problem on the site? Write to us on WhatsApp or by email, and tell us which page and what did not work."
-          ]
-        }
+    "back": "Back to the rides",
+    "privacy": {
+      "title": "Privacy",
+      "updated": "Updated December 2026.",
+      "body": [
+        "This site sets no cookies and loads no tracking, analytics or advertising scripts. Its fonts and photographs are served from the site itself.",
+        "The booking form sends nothing to us or to anyone else. It writes your booking as a message and opens WhatsApp. The message reaches us only if you press send there; from then on WhatsApp's own privacy terms apply to it.",
+        "The map link opens OpenStreetMap, a separate site, only when you click it.",
+        "The server that hosts these pages may keep standard technical logs, such as IP addresses, to run the service.",
+        "To ask what we hold about you, or to have it deleted, write to us on WhatsApp."
       ]
     },
-    "privacy": {
-      "title": "Privacy statement | {brand}",
-      "description": "What the site collects, why, where it is kept, for how long, and how to ask for deletion.",
-      "h1": "Privacy statement",
-      "sections": [
-        {
-          "h2": "What we collect",
-          "body": [
-            "In the contact form: your name, phone or email, the service and your message. In the live preview: the text you wrote and the preview that was made.",
-            "In both cases we also keep a one-way hash of your IP address, to limit the number of requests an hour. The address itself is not stored."
-          ]
-        },
-        {
-          "h2": "Why",
-          "body": [
-            "To reply to your request, and to learn which kinds of work businesses ask for."
-          ]
-        },
-        {
-          "h2": "Where it is kept and who sees it",
-          "body": [
-            "The data is kept in a Supabase database, and only the studio owner sees it.",
-            "The text you write in the preview is sent to Anthropic to make the preview. Under Anthropic's commercial terms, it does not train models on such content.",
-            "A notice of each new request goes to the studio owner's WhatsApp through the Green API service."
-          ]
-        },
-        {
-          "h2": "How long",
-          "body": [
-            "Form requests are kept for up to {leads_months} months, and preview texts for up to {previews_days} days. After that they are deleted."
-          ]
-        },
-        {
-          "h2": "WhatsApp",
-          "body": [
-            "A message you send on WhatsApp goes through WhatsApp and stays in the chat with us, under WhatsApp's privacy policy."
-          ]
-        },
-        {
-          "h2": "Cookies and tracking",
-          "body": [
-            "The site uses no cookies and no tracking or analytics tools. The fonts load from the site itself."
-          ]
-        },
-        {
-          "h2": "Access, correction and deletion",
-          "body": [
-            "You can ask to see the data kept about you, to correct it or to delete it. Write to us on WhatsApp or by email."
-          ]
-        },
-        {
-          "h2": "Last updated",
-          "body": [
-            "{privacy_updated}"
-          ]
-        }
+    "accessibility": {
+      "title": "Accessibility",
+      "updated": "Updated December 2026.",
+      "body": [
+        "We want everyone to be able to read this site and book a ride on it. Our target is the Web Content Accessibility Guidelines (WCAG) 2.1, level AA.",
+        "What we built in: text contrast within the guidelines, every link and control reachable with a keyboard and a visible focus ring, a visible label on every form field with its error written beside it, a description on every photograph, the site in Hebrew (right to left), English and Spanish, and motion that stops when your device asks for reduced motion.",
+        "What we checked: automated checks in a browser at phone, tablet and desktop widths, and the keyboard path through the booking form. No outside audit has been done yet.",
+        "If something on the site does not work for you, write to us on WhatsApp with the page and what happened, and we will fix it.",
+        "If you need help getting onto the water, tell us on WhatsApp before your ride."
       ]
     },
     "credits": {
-      "title": "Photo credits | {brand}",
-      "description": "Who took the photographs in the sample products, and under which licence each one is used.",
-      "h1": "Photo credits",
-      "sections": [
-        {
-          "h2": "Where the photographs come from",
-          "body": [
-            "The photographs inside the sample products on this site come from Wikimedia Commons. Each is used under the licence shown next to it.",
-            "They show the kind of business a sample is made for. They are not photographs of our clients."
-          ]
-        }
-      ],
-      "list_h2": "The photographs",
-      "by": "Photo:",
-      "source": "Source"
+      "title": "Photograph credits",
+      "intro": "The photographs on this site are used under the licences below. Each was resized and cropped for the page. The Playa Venao view, the wakeboarder and the banana boat were also cut out of their backgrounds; those adapted versions are shared under the same licence as the original.",
+      "by": "Photograph by",
+      "source": "Source",
+      "fonts": "Fonts: Karantina and Rubik, under the SIL Open Font License 1.1.",
+      "adapted": "Cut out and adapted"
+    },
+    "notfound": {
+      "title": "This page is not here",
+      "line": "The link may be old or mistyped.",
+      "home": "Back to the rides"
     }
-  },
-  "wa": {
-    "generic": "Hi, I found you on your website and would like a quote.",
-    "template": "Hi, I would like a quote.\nService: {service}\nBusiness: {business}\nWhat I need: {description}\nTiming: {when}",
-    "from_preview": "\nWhat I wrote in the preview on the site: \"{prompt}\"",
-    "form_fallback": "Hi, I tried to send the form on your website.\nName: {name}\nPhone or email: {contact}\nService: {service}\nMessage: {message}"
-  },
-  "not_found": {
-    "title": "Page not found",
-    "text": "The link may have changed. Everything else is on the home page.",
-    "home": "Go to the home page"
   }
 }
