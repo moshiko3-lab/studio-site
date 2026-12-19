@@ -99,6 +99,12 @@ def check(shared, langs):
         h1 = c.get("hero", {}).get("h1", "")
         if len(h1) > 40:
             problems.append(f"{lang}: hero/h1 is {len(h1)} characters (40 at most)")
+        marks = c.get("hero", {}).get("marks", {})
+        if sorted(marks) != ["banana", "tube", "wake"]:
+            problems.append(f"{lang}: hero/marks must name exactly banana, tube, wake")
+        for key, word in marks.items():
+            if not word or word not in h1:
+                problems.append(f"{lang}: hero/marks/{key} ({word!r}) is not in hero/h1")
         lead = re.sub(r"<[^>]+>", "", c.get("hero", {}).get("lead_html", ""))
         if len(lead) > 80:
             problems.append(f"{lang}: hero/lead is {len(lead)} characters (80 at most)")
@@ -175,6 +181,8 @@ HERO = {
     "land": [("v/venao-land-800.webp", 800), ("v/venao-land-1280.webp", 1280), ("v/venao-land-1920.webp", 1920)],
     "rider": [("v/rider-420.webp", 420), ("v/rider-754.webp", 754)],
     "spray": [("v/spray-600.webp", 600), ("v/spray-1082.webp", 1082)],
+    "tube": [("v/tube-640.webp", 640), ("v/tube-1280.webp", 1280)],
+    "banana": [("v/banana-ride-560.webp", 560), ("v/banana-ride-887.webp", 887)],
 }
 LANE_FILES = ["v/b-boat.webp", "v/b-hull.webp", "v/banana-cut-880.webp"] + [f"v/b-rider{i}.webp" for i in range(6)]
 SCENE_SIZES = "max(100vw, 134vh)"
@@ -293,6 +301,21 @@ def footer(shared, c, lang, *, home=True, page="index"):
 
 # ---------------------------------------------------------------- the acts
 
+def marked_h1(h):
+    """The h1 with each ride's word wrapped, so the page can light the word of the ride on screen."""
+    text = h["h1"]
+    spans = sorted((text.index(word), key, word) for key, word in h["marks"].items())
+    out, at = [], 0
+    for start, key, word in spans:
+        if start < at:
+            continue
+        out.append(esc(text[at:start]))
+        out.append(f'<span class="hero__mark" data-ride="{key}">{esc(word)}</span>')
+        at = start + len(word)
+    out.append(esc(text[at:]))
+    return "".join(out)
+
+
 def hero(shared, c, lang):
     base = base_of(shared, lang)
     h = c["hero"]
@@ -304,16 +327,28 @@ def hero(shared, c, lang):
              f'sizes="(max-width: 860px) 50vw, 40vw" width="754" height="818" alt="{esc(h["rider_alt"])}" decoding="async">')
     spray = (f'<img class="hero__spray" src="{base}assets/img/v/spray-1082.webp" srcset="{srcset_of(base, HERO["spray"])}" '
              f'sizes="(max-width: 860px) 70vw, 56vw" width="1082" height="719" alt="" decoding="async">')
+    tube = (f'<img class="hero__tube" src="{base}assets/img/v/tube-640.webp" srcset="{srcset_of(base, HERO["tube"])}" '
+            f'sizes="(max-width: 860px) 64vw, 40vw" width="1280" height="925" alt="{esc(h["tube_alt"])}" decoding="async" fetchpriority="low">')
+    banana = (f'<img class="hero__banana" src="{base}assets/img/v/banana-ride-887.webp" srcset="{srcset_of(base, HERO["banana"])}" '
+              f'sizes="(max-width: 860px) 90vw, 52vw" width="887" height="272" alt="{esc(h["banana_alt"])}" decoding="async" fetchpriority="low">')
     return f"""<section class="act hero" id="hero" data-sc-act="flow" aria-labelledby="hero-h">
     <div class="hero__layer hero__layer--plate">{plate}</div>
     <div class="hero__layer hero__layer--word" aria-hidden="true"><span class="hero__word">{esc(shared['hero_word'])}</span></div>
     <div class="hero__layer hero__layer--land">{land}</div>
-    <div class="hero__rig"><div class="hero__fly">{rider}{spray}</div></div>
+    <div class="hero__rig">
+      <div class="ride-fig ride-fig--wake" data-ride="wake"><div class="hero__fly">{rider}{spray}</div></div>
+      <div class="ride-fig ride-fig--tube" data-ride="tube"><div class="ride-fig__in">{tube}</div></div>
+      <div class="ride-fig ride-fig--banana" data-ride="banana"><div class="ride-fig__in">{banana}</div></div>
+    </div>
+    <canvas class="hero__fx" aria-hidden="true"></canvas>
     <div class="hero__slab">
-      <h1 id="hero-h">{esc(h['h1'])}</h1>
+      <h1 id="hero-h">{marked_h1(h)}</h1>
       <p class="hero__lead">{h['lead_html']}</p>
       <a class="btn btn--cta" href="#book">{esc(c['action'])}</a>
     </div>
+    <button class="hero__pause" type="button" data-state="playing" data-pause="{esc(h['pause'])}" data-play="{esc(h['play'])}" hidden>
+      <span class="vh">{esc(h['pause'])}</span>
+    </button>
   </section>"""
 
 
@@ -517,7 +552,7 @@ def render_home(shared, c, lang):
 
 def photo_alt(c, key):
     return {"venao": c["hero"]["plate_alt"], "rider": c["hero"]["rider_alt"], "banana": c["banana"]["alt"],
-            "tube": c["tube"]["alt"], "wake": c["wake"]["alt"]}[key]
+            "tube": c["tube"]["alt"], "wake": c["wake"]["alt"], "tubeair": c["hero"]["tube_alt"]}[key]
 
 
 def render_text_page(shared, c, lang, page):

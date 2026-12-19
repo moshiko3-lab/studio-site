@@ -6,6 +6,7 @@ Run: python3 -m unittest discover -s tests/build -v
 import copy
 import html.parser
 import pathlib
+import re
 import sys
 import tempfile
 import unittest
@@ -100,6 +101,14 @@ class ContentTest(unittest.TestCase):
             for s in strings(c):
                 self.assertNotIn("\u2014", s, f"{lang}: {s}")
                 self.assertNotIn("\u2013", s, f"{lang}: {s}")
+
+    def test_each_rides_word_must_be_in_the_headline(self):
+        langs = copy.deepcopy(self.langs)
+        langs["es"]["hero"]["marks"]["tube"] = "tubo"
+        self.assertTrue(any("hero/marks/tube" in p for p in build.check(self.shared, langs)))
+        langs = copy.deepcopy(self.langs)
+        del langs["en"]["hero"]["marks"]["wake"]
+        self.assertTrue(any("hero/marks" in p for p in build.check(self.shared, langs)))
 
     def test_lane_places_six_riders(self):
         self.assertEqual(len(self.shared["lane"]["riders"]), 6)
@@ -262,6 +271,29 @@ class BuiltSiteTest(unittest.TestCase):
             visible = "".join(parse(path).text)
             self.assertNotIn("\u2014", visible, path)
             self.assertNotIn("\u2013", visible, path)
+
+    def test_hero_has_three_rides_a_marked_headline_and_a_hidden_pause(self):
+        for lang in self.shared["languages"]:
+            raw = self.home(lang).read_text(encoding="utf-8")
+            page = parse(self.home(lang))
+            rides = [a.get("data-ride") for t, a in page.tags if t == "div" and "ride-fig" in a.get("class", "").split()]
+            self.assertEqual(rides, ["wake", "tube", "banana"], lang)
+            h = self.langs[lang]["hero"]
+            h1 = raw[raw.index('<h1 id="hero-h">'):raw.index("</h1>", raw.index('<h1 id="hero-h">'))]
+            for key, word in h["marks"].items():
+                self.assertIn(f'<span class="hero__mark" data-ride="{key}">{word}</span>', h1, lang)
+            # the words read the same with the marks taken out
+            self.assertEqual(re.sub(r"<[^>]+>", "", h1), h["h1"], lang)
+            pause = [a for t, a in page.tags if t == "button" and "hero__pause" in a.get("class", "")]
+            self.assertEqual(len(pause), 1, lang)
+            self.assertIn("hidden", pause[0], "the pause button shows only once the script runs")
+            self.assertEqual(pause[0].get("data-pause"), h["pause"])
+            self.assertEqual(pause[0].get("data-play"), h["play"])
+
+    def test_every_photograph_used_is_credited(self):
+        credits = (self.out / build.lang_dir(self.shared, "en") / "credits.html").read_text(encoding="utf-8")
+        for key, ph in self.shared["photos"].items():
+            self.assertIn(ph["page"].replace("&", "&amp;"), credits, key)
 
     def test_sitemap_lists_every_page_once(self):
         sitemap = (self.out / "sitemap.xml").read_text(encoding="utf-8")

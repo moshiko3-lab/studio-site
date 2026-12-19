@@ -17,7 +17,16 @@
     "h1": "Banana, dona y wakeboard en Venao",
     "lead_html": "Desde la arena de Playa Venao, <span data-assumed>todos los días de 9:00 a 17:00</span>.",
     "plate_alt": "Playa Venao vista desde un jardín sobre la playa: una palmera, una isla verde en la bahía y el mar abierto",
-    "rider_alt": "Un rider de wakeboard en el aire, agarrado a la manija, con la tabla bajo los pies"
+    "rider_alt": "Un rider de wakeboard en el aire, agarrado a la manija, con la tabla bajo los pies",
+    "tube_alt": "Dos niños con chaleco salvavidas sobre una dona azul en el aire, con el pelo al viento",
+    "banana_alt": "Personas con chaleco salvavidas sobre una banana amarilla",
+    "marks": {
+      "banana": "Banana",
+      "tube": "dona",
+      "wake": "wakeboard"
+    },
+    "pause": "Pausar el movimiento",
+    "play": "Reanudar el movimiento"
   },
   "pick": {
     "h2": "Elige tu paseo",

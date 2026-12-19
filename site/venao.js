@@ -1,11 +1,14 @@
 /* Marea Playa Venao: the page's own behaviour, beside the scroll-craft engine (sc/scrollcraft.js, unchanged).
    1. mounts the engine (reveals, the calm act's line cue);
-   2. hero pointer depth (fine pointers only);
+   2. THE HERO: three rides take turns in front of Playa Venao (wakeboard, tube, banana), each with its own
+      entrance and exit in depth, spray when it lands, the ride's word lit in the h1, the scene tilting under
+      the pointer and drifting slowly on its own; one button pauses all of it and the ticker;
    3. the ticker in the bar, which runs faster the faster you scroll;
    4. THE THROTTLE: a tow lane fixed to the bottom of the screen. Scroll position is where the boat is,
       scroll speed is how fast it goes (shown in knots). Past 32 knots the banana capsizes and the riders
       fly into the water, then climb back on. The water rises and the boat grows during the wipeout act.
-   Under reduced motion: no ticker, no bounce, no spray, no capsize; the boat still marks your place. */
+   Under reduced motion: the wakeboarder alone and still, no ticker, no bounce, no spray, no capsize;
+   the boat still marks your place. */
 (function () {
   'use strict';
 
@@ -22,20 +25,235 @@
   var lerp = function (a, b, t) { return a + (b - a) * t; };
   var easeOut = function (t) { t = clamp(t, 0, 1); return 1 - Math.pow(1 - t, 3); };
 
-  // ---------------------------------------------------------------- hero pointer depth
+  // ---------------------------------------------------------------- the hero: three rides in turn
   var hero = document.querySelector('.hero');
-  var rig = hero && hero.querySelector('.hero__rig');
-  var word = hero && hero.querySelector('.hero__word');
-  var ptr = { x: 0, y: 0, tx: 0, ty: 0, on: false };
-  if (hero && fine && !reduce) {
-    hero.addEventListener('pointermove', function (e) {
-      var r = hero.getBoundingClientRect();
-      ptr.tx = ((e.clientX - r.left) / r.width) * 2 - 1;
-      ptr.ty = ((e.clientY - r.top) / r.height) * 2 - 1;
-      ptr.on = true;
-    });
-    hero.addEventListener('pointerleave', function () { ptr.tx = 0; ptr.ty = 0; });
-  }
+  var paused = false;
+  (function rides() {
+    if (!hero || reduce) return;
+    var figs = {};
+    Array.prototype.forEach.call(hero.querySelectorAll('.ride-fig'), function (f) { figs[f.getAttribute('data-ride')] = f; });
+    if (!figs.wake || !figs.tube || !figs.banana) return;
+    var marks = {};
+    Array.prototype.forEach.call(hero.querySelectorAll('.hero__mark'), function (m) { marks[m.getAttribute('data-ride')] = m; });
+    var layers = [hero.querySelector('.hero__layer--plate'), hero.querySelector('.hero__layer--land')];
+    var word = hero.querySelector('.hero__word');
+    var fly = hero.querySelector('.hero__fly');
+    var spray = hero.querySelector('.hero__spray');
+    var btn = hero.querySelector('.hero__pause');
+    var cv = hero.querySelector('.hero__fx');
+    var cx = cv && cv.getContext('2d');
+    var dir = rtl ? -1 : 1;
+    var ORDER = ['wake', 'tube', 'banana'];
+    var IN = 1100, HOLD = 2900, OUT = 850, STEP = IN + HOLD, LEAD = 450, HOP = 1250;
+    var TAU = 6.2832;
+    // The page's own entrance (CSS) brings the wakeboarder in once; the cycle picks him up from there.
+    var START = 1750 - IN;
+    var T = 0, wraps = 0;
+
+    // the wakeboarder's CSS entrance hands over to the script when it ends
+    function handOver(el) { if (el) el.addEventListener('animationend', function () { el.style.animation = 'none'; }); }
+    handOver(fly); handOver(spray);
+
+    var rest = function () { return { x: 0, y: 0, rx: 0, ry: 0, rz: 0, s: 1, o: 1 }; };
+    var backOut = function (t) { t = clamp(t, 0, 1); var c = 1.6; return 1 + (c + 1) * Math.pow(t - 1, 3) + c * Math.pow(t - 1, 2); };
+    var easeIn = function (t) { t = clamp(t, 0, 1); return t * t; };
+    var sin = Math.sin;
+
+    // x, y: fractions of the ride's own box; rx, ry, rz: degrees; s: scale; o: opacity
+    var MOVES = {
+      wake: {
+        enter: function (p, q) { var e = backOut(p);
+          q.x = -1.1 * (1 - e); q.y = 0.55 * (1 - e) - 0.22 * sin(Math.PI * clamp(p, 0, 1)); q.rz = -22 * (1 - e); q.ry = -40 * (1 - e);
+          q.s = 0.86 + 0.14 * e; q.o = clamp(p * 3, 0, 1); },
+        hold: function (t, q, r) { q.y += r * 0.016 * sin(t * TAU / 1700); q.rz += r * 2.2 * sin(t * TAU / 1700 + 0.6); q.ry += r * 6 * sin(t * TAU / 5200); },
+        leave: function (p, q) { var e = easeIn(p);
+          q.x += 1.7 * e; q.y += -0.55 * e; q.rz += 24 * e; q.ry += 36 * e; q.o = 1 - clamp((p - 0.55) / 0.4, 0, 1); },
+        // where the water comes off it: [x, y] in the ride's box, before mirroring
+        land: [[0.28, 0.8], [0.52, 0.86]], wake: [0.2, 0.76]
+      },
+      tube: {
+        enter: function (p, q) { var e = backOut(p);
+          q.s = 0.3 + 0.7 * e; q.y = 0.55 * (1 - e) - 0.14 * sin(Math.PI * clamp(p, 0, 1)); q.x = -0.12 * (1 - e);
+          q.rx = 62 * (1 - e); q.rz = -10 * (1 - e); q.o = clamp(p * 2.5, 0, 1); },
+        hold: function (t, q, r) { q.y += r * 0.024 * sin(t * TAU / 1300); q.rz += r * 3.4 * sin(t * TAU / 2100); q.ry += r * 9 * sin(t * TAU / 3100); q.rx += r * 4 * sin(t * TAU / 2600 + 1); },
+        leave: function (p, q) { var e = easeIn(p);
+          q.s *= 1 + 1.3 * e; q.y += -0.95 * e; q.x += 0.45 * e; q.rz += 18 * e; q.rx += -24 * e; q.o = 1 - clamp((p - 0.5) / 0.45, 0, 1); },
+        land: [[0.12, 0.9], [0.5, 0.97], [0.88, 0.9]], wake: [0.5, 0.95]
+      },
+      banana: {
+        enter: function (p, q) { var e = easeOut(p), a = sin(Math.PI * clamp(p, 0, 1));
+          q.x = -1.25 * (1 - e); q.y = 0.3 * (1 - e) - 0.55 * a; q.ry = -50 * (1 - e); q.rz = -4 - 12 * a * (1 - p);
+          q.rx = 14 * (1 - e); q.s = 0.9 + 0.1 * e; q.o = clamp(p * 2.5, 0, 1); },
+        // a hop over the chop every 1.25 s: nose up on the way up, level at the top, nose down to land
+        hold: function (t, q, r) { var h = (t % HOP) / HOP, j = sin(Math.PI * h);
+          q.y += r * -0.42 * j; q.rz += -4 + r * -7 * Math.cos(Math.PI * h); q.ry += r * 6 * sin(t * TAU / 4400); q.rx += r * 6 * j; },
+        leave: function (p, q) { var e = easeIn(p);
+          q.x += 1.8 * e; q.y += -0.3 * e; q.ry += 34 * e; q.rz += -6 * e; q.o = 1 - clamp((p - 0.6) / 0.35, 0, 1); },
+        land: [[0.1, 0.9], [0.4, 0.95], [0.7, 0.95], [0.95, 0.85]], wake: [0.04, 0.8]
+      }
+    };
+
+    // ---- spray particles on the hero's own canvas
+    var parts = [], cw = 0, ch = 0, dpr = 1, boxes = {};
+    function measure() {
+      cw = hero.offsetWidth; ch = hero.offsetHeight; dpr = Math.min(window.devicePixelRatio || 1, 1.5);
+      if (cv) { cv.width = Math.round(cw * dpr); cv.height = Math.round(ch * dpr); }
+      ORDER.forEach(function (k) { var f = figs[k]; boxes[k] = { l: f.offsetLeft, t: f.offsetTop, w: f.offsetWidth, h: f.offsetHeight }; });
+    }
+    function at(k, q, pt) {
+      var b = boxes[k], fx = dir === 1 ? pt[0] : 1 - pt[0];
+      return [b.l + b.w * (0.5 + (fx - 0.5) * q.s) + q.x * b.w * dir + q.px, b.t + b.h * (0.6 + (pt[1] - 0.6) * q.s) + q.y * b.h + q.py];
+    }
+    function emit(x, y, n, o) {
+      for (var i = 0; i < n && parts.length < 320; i++) {
+        var a = o.a0 + Math.random() * (o.a1 - o.a0), v = o.v0 + Math.random() * (o.v1 - o.v0);
+        parts.push({ x: x + (Math.random() - 0.5) * o.spread, y: y + (Math.random() - 0.5) * o.spread * 0.4,
+          vx: Math.cos(a) * v, vy: -Math.sin(a) * v, r: 0.8 + Math.random() * o.r, life: 0, max: 0.5 + Math.random() * 0.6 });
+      }
+    }
+    function splash(k, q) {
+      var b = boxes[k];
+      MOVES[k].land.forEach(function (pt) {
+        var p = at(k, q, pt);
+        emit(p[0], p[1], 26, { a0: 0.35, a1: 2.8, v0: 140, v1: 420 + b.w * 0.3, spread: b.w * 0.12, r: 2.6 });
+      });
+    }
+
+    // ---- the pointer, and the slow drift that keeps the scene alive on touch screens
+    var ptr = { x: 0, y: 0, tx: 0, ty: 0 };
+    if (fine) {
+      hero.addEventListener('pointermove', function (e) {
+        var r = hero.getBoundingClientRect();
+        ptr.tx = clamp(((e.clientX - r.left) / r.width) * 2 - 1, -1, 1);
+        ptr.ty = clamp(((e.clientY - r.top) / r.height) * 2 - 1, -1, 1);
+      });
+      hero.addEventListener('pointerleave', function () { ptr.tx = 0; ptr.ty = 0; });
+    }
+
+    // ---- pause: stops the rides, the drift and the ticker; the pointer still tilts the scene
+    if (btn) {
+      btn.hidden = false;
+      var label = btn.querySelector('.vh');
+      btn.addEventListener('click', function () {
+        paused = !paused;
+        btn.setAttribute('data-state', paused ? 'paused' : 'playing');
+        label.textContent = btn.getAttribute(paused ? 'data-play' : 'data-pause');
+      });
+    }
+
+    var lit = null;
+    function light(k) {
+      if (k === lit) return;
+      ORDER.forEach(function (r) { if (marks[r]) marks[r].classList.toggle('is-on', r === k); });
+      lit = k;
+    }
+
+    var visible = true, running = false, last = 0, landed = {};
+    function pose(k, T) {
+      // which turn is this ride on, and where in it
+      var idx = ORDER.indexOf(k), q = rest();
+      q.o = 0;
+      var n = Math.floor((T - START) / STEP);
+      for (var turn = n; turn >= n - 1; turn--) {
+        if (turn < 0 || ((turn % 3) + 3) % 3 !== idx) continue;
+        var u = T - START - turn * STEP;            // time since this turn's entrance began
+        if (u < 0) continue;
+        var m = MOVES[k];
+        q = rest();
+        if (u < IN) {
+          if (turn === 0 && !wraps) { q.o = 1; }    // the CSS entrance is doing this one
+          else m.enter(u / IN, q);
+          q.phase = 'in'; q.p = u / IN;
+        } else if (u < STEP - LEAD + OUT) {
+          var t = u - IN;
+          m.hold(t, q, smooth(t / 700));
+          if (u >= STEP - LEAD) { m.leave((u - STEP + LEAD) / OUT, q); q.phase = 'out'; } else { q.phase = 'hold'; q.t = t; }
+        } else { q.o = 0; }
+        q.turn = turn;
+        return q;
+      }
+      return q;
+    }
+
+    function frame(now) {
+      if (!visible) { running = false; return; }
+      var dt = Math.min(0.05, (now - (last || now)) / 1000); last = now;
+      if (!paused) T += dt * 1000;
+      ptr.x += (ptr.tx - ptr.x) * 0.07; ptr.y += (ptr.ty - ptr.y) * 0.07;
+
+      var drift = paused ? 0 : 1;
+      var dy = sin(T * TAU / 7000), dx = sin(T * TAU / 9000 + 0.7);
+      // the photograph and the word: one piece and a slower piece
+      var bx = -ptr.x * 12 + dy * 5 * drift, by = -ptr.y * 8 + dx * 3 * drift;
+      layers.forEach(function (l) { if (l) l.style.translate = bx.toFixed(2) + 'px ' + by.toFixed(2) + 'px'; });
+      if (word) word.style.translate = (bx * 0.45).toFixed(2) + 'px ' + (by * 0.45).toFixed(2) + 'px';
+
+      var cur = Math.floor((T - START) / STEP);
+      if (T >= START) light(ORDER[((cur % 3) + 3) % 3]); else light('wake');
+
+      ORDER.forEach(function (k) {
+        var q = pose(k, T), f = figs[k], b = boxes[k];
+        q.px = -ptr.x * 26; q.py = -ptr.y * 16;
+        q.ry += ptr.x * 9 + dy * 4 * drift; q.rx += -ptr.y * 7 + dx * 2.5 * drift;
+        if (q.o <= 0.001) {
+          if (f.style.visibility !== 'hidden') { f.style.visibility = 'hidden'; f.style.opacity = '0'; }
+          return;
+        }
+        f.style.visibility = 'visible';
+        f.style.opacity = q.o.toFixed(3);
+        f.style.transform = 'perspective(1100px) translate3d(' + (q.x * b.w * dir + q.px).toFixed(1) + 'px,' + (q.y * b.h + q.py).toFixed(1) + 'px,0)' +
+          ' rotateX(' + q.rx.toFixed(2) + 'deg) rotateY(' + (q.ry * dir).toFixed(2) + 'deg) rotateZ(' + (q.rz * dir).toFixed(2) + 'deg) scale(' + q.s.toFixed(3) + ')';
+        if (k === 'wake' && spray && (q.turn > 0 || wraps)) {
+          var sp = q.phase === 'in' ? clamp((q.p - 0.45) / 0.4, 0, 1) : 1;
+          spray.style.opacity = (0.9 * sp).toFixed(3); spray.style.scale = (0.55 + 0.45 * sp).toFixed(3);
+        }
+        // spray: a burst when it lands, a trail while it runs
+        if (!paused && cx) {
+          var key = k + q.turn;
+          if (q.phase === 'in' && q.p > 0.5 && !landed[key] && (q.turn > 0 || wraps)) { landed[key] = 1; splash(k, q); }
+          if (k === 'banana' && q.phase === 'hold' && q.t > 600) {
+            var hop = Math.floor(q.t / HOP);
+            if (!landed[key + 'h' + hop]) { landed[key + 'h' + hop] = 1; if (hop > 0) splash(k, q); }
+          }
+          if (q.phase === 'hold') {
+            var w = at(k, q, MOVES[k].wake), rate = k === 'tube' ? 70 : 50;
+            var back = k === 'tube' ? null : Math.PI * (dir === 1 ? 1 : 0);
+            if (Math.random() < rate * dt * 3) {
+              if (back === null) emit(w[0], w[1], 2, { a0: 0.2, a1: 2.9, v0: 60, v1: 220, spread: b.w * 0.5, r: 1.8 });
+              else emit(w[0], w[1], 2, { a0: back - dir * 0.15, a1: back - dir * 0.9, v0: 90, v1: 260, spread: b.w * 0.05, r: 1.8 });
+            }
+          }
+        }
+      });
+      if (T > START + STEP * 30) { T -= STEP * 30; landed = {}; wraps++; }   // keep the clock small; 30 turns is a whole number of cycles
+
+      if (cx && (parts.length || dirty)) {
+        cx.setTransform(dpr, 0, 0, dpr, 0, 0);
+        cx.clearRect(0, 0, cw, ch);
+        cx.fillStyle = 'rgb(247,243,232)';
+        var g = paused ? 0 : dt;
+        for (var i = parts.length - 1; i >= 0; i--) {
+          var pt = parts[i];
+          pt.life += g; pt.vy += 980 * g; pt.x += pt.vx * g; pt.y += pt.vy * g;
+          if (pt.life > pt.max) { parts.splice(i, 1); continue; }
+          cx.globalAlpha = 0.85 * (1 - pt.life / pt.max);
+          cx.beginPath(); cx.arc(pt.x, pt.y, pt.r, 0, TAU); cx.fill();
+        }
+        cx.globalAlpha = 1; dirty = parts.length > 0;
+      }
+      requestAnimationFrame(frame);
+    }
+    var dirty = false;
+    function go() { if (!running && visible) { running = true; last = 0; requestAnimationFrame(frame); } }
+
+    measure();
+    addEventListener('resize', measure, { passive: true });
+    if ('IntersectionObserver' in window) {
+      new IntersectionObserver(function (en) { visible = en[0].isIntersecting; go(); }).observe(hero);
+    }
+    hero.classList.add('is-cycling');
+    go();
+  })();
 
   // ---------------------------------------------------------------- ticker
   var track = document.querySelector('.ticker');
@@ -259,17 +477,9 @@
     if (wipeH && !reduce) wipeH.style.setProperty('--lean', Math.min(kn, 42) * 0.28 | 0);
 
     // ticker
-    if (track && runW && !reduce) {
+    if (track && runW && !reduce && !paused) {
       tickOff = (tickOff + (34 + kn * 16) * dt) % runW;
       track.style.transform = 'translateX(' + (rtl ? tickOff : -tickOff).toFixed(1) + 'px)';
-    }
-
-    // hero depth
-    if (rig && fine && !reduce && (ptr.on || ptr.x || ptr.y)) {
-      ptr.x += (ptr.tx - ptr.x) * 0.08; ptr.y += (ptr.ty - ptr.y) * 0.08;
-      if (Math.abs(ptr.x) < 0.001 && Math.abs(ptr.y) < 0.001 && !ptr.tx && !ptr.ty) { ptr.x = ptr.y = 0; ptr.on = false; }
-      rig.style.setProperty('--rx', (-ptr.x * 22).toFixed(2)); rig.style.setProperty('--ry', (-ptr.y * 14).toFixed(2));
-      word.style.setProperty('--wx', (-ptr.x * 6).toFixed(2)); word.style.setProperty('--wy', (-ptr.y * 4).toFixed(2));
     }
 
     // what the lane is actually painting, for the verification harness

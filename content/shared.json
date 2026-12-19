@@ -75,7 +75,7 @@
       "adapted": true
     },
     "banana": {
-      "use": "banana section and the boat in the speed lane, cut out",
+      "use": "banana section, the banana in the hero and the boat in the speed lane, cut out",
       "file": "v/banana-1280.webp",
       "w": 1280,
       "h": 712,
@@ -149,6 +149,14 @@
       "licence_url": "https://creativecommons.org/publicdomain/zero/1.0/",
       "page": "https://commons.wikimedia.org/wiki/File:Wakeboard-Tequesquitengo.jpg",
       "use": "wakeboard section"
+    },
+    "tubeair": {
+      "use": "the tube in the hero, cut out, makers' marks removed",
+      "by": "Bernard Spragg. NZ",
+      "licence": "CC0 1.0",
+      "licence_url": "https://creativecommons.org/publicdomain/zero/1.0/",
+      "page": "https://commons.wikimedia.org/wiki/File:Girls_just_want_to_have_fun._(17917999004).jpg",
+      "adapted": true
     }
   },
   "hero_word": "VENAO",

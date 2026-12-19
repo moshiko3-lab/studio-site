@@ -17,7 +17,16 @@
     "h1": "Banana, tube and wakeboard at Venao",
     "lead_html": "From the sand at Playa Venao, <span data-assumed>every day 9:00 to 17:00</span>.",
     "plate_alt": "Playa Venao from a garden above the beach: a palm, a green island in the bay and the open sea",
-    "rider_alt": "A wakeboarder in the air, holding the tow handle, the board under his feet"
+    "rider_alt": "A wakeboarder in the air, holding the tow handle, the board under his feet",
+    "tube_alt": "Two kids in life jackets on a blue tube in the air, hair flying",
+    "banana_alt": "Riders in life jackets on a yellow banana",
+    "marks": {
+      "banana": "Banana",
+      "tube": "tube",
+      "wake": "wakeboard"
+    },
+    "pause": "Pause the motion",
+    "play": "Play the motion"
   },
   "pick": {
     "h2": "Pick your ride",
